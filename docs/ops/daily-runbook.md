@@ -19,6 +19,8 @@
 
 ## 毎日の流れ
 
+GitHub の操作（プルリクエストの作成・CIの確認・マージ）は、`mcp__github__` のツールがあればそれを使い、なければ `gh` コマンドを使う（`gh pr create --base main`、`gh run list --branch <ブランチ>`、`gh pr merge <番号> --merge`）。`gh auth status` が失敗と表示しても、`gh api` などの実際の操作は使えることがある。まず試す。
+
 作業はセッションに指定された作業ブランチで行う。`main` から始める：
 `git fetch origin main && git checkout -B <作業ブランチ> origin/main && npm ci`
 
