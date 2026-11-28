@@ -15,7 +15,7 @@ export const SITE = {
     'exQdm5sAERYM9CTM8nw4zn4RQOzJbqzZEYvfNjPhWlM',
   ],
   /** キャッシュを更新したいときに上げる */
-  assetVersion: { css: '20261118a', js: '20261118a' },
+  assetVersion: { css: '20261128a', js: '20261118a' },
 } as const;
 
 export type NavItem = { href: string; label: string; mobileOnly?: boolean };
@@ -25,6 +25,7 @@ export const NAV: NavItem[] = [
   { href: '/courses.html', label: 'コース・料金' },
   { href: '/sumida.html', label: '墨田区の方へ' },
   { href: '/teacher.html', label: '講師紹介' },
+  { href: '/schedule.html', label: '開催日程', mobileOnly: true },
   { href: '/family.html', label: 'ご家族の方へ', mobileOnly: true },
   { href: '/online.html', label: 'オンラインのはじめ方', mobileOnly: true },
   { href: '/faq.html', label: 'よくある質問' },
@@ -33,6 +34,7 @@ export const NAV: NavItem[] = [
 
 export const FOOT_MENU: NavItem[] = [
   { href: '/courses.html', label: 'コース・料金' },
+  { href: '/schedule.html', label: '開催日程' },
   { href: '/sumida.html', label: '墨田区の方へ' },
   { href: '/teacher.html', label: '講師紹介' },
   { href: '/online.html', label: 'オンラインのはじめ方' },

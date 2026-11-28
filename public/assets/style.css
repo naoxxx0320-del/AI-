@@ -475,3 +475,10 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .c-spec>div{display:contents}
 .c-spec .k{color:var(--ink-faint);font-weight:700;white-space:nowrap}
 .c-spec .v{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* 開催日程 */
+.c-spec dt,.c-spec dd{margin:0}
+.ev-card .ev-date{margin:0 0 6px;font-weight:700;color:var(--accent-ink);font-size:1.05rem;font-variant-numeric:tabular-nums}
+.ev-card h3 a{color:inherit}
+.ev-card .c-spec{margin-top:14px}
+.ev-card .c-spec{background:transparent;border:0;padding:0}
