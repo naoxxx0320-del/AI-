@@ -1,6 +1,13 @@
 ---
 import Base, { type Props } from '../layouts/Base.astro';
-import body from '../bodies/index.html?raw';
+import raw from '../bodies/index.html?raw';
+import { upcoming, eventCards } from '../lib/events';
+
+// 日程が決まっている講座があるときだけ「次の開催日」を出す（最大2件）
+const next = upcoming().slice(0, 2);
+const body = raw.replace('<!--EVENTS-->', next.length
+  ? `<section id="schedule" aria-labelledby="ev-title"><div class="wrap"><div class="sec-head"><span class="kicker">開催日程</span><h2 id="ev-title">次の開催日</h2></div>${eventCards(next)}<p class="center mt-md"><a class="text-link" href="schedule.html">すべての日程を見る</a></p></div></section>`
+  : '');
 
 const meta = {
   "title": "墨田区のシニア向けAI・スマホ教室｜すみだAI教室",

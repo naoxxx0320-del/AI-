@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  # 毎朝ビルドし直し、終わった開催日を自動で表示から外す（日本時間 4:07）
+  schedule:
+    - cron: '7 19 * * *'
 
 permissions:
   contents: read
