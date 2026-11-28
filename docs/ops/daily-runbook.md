@@ -19,6 +19,12 @@
 
 ## 毎日の流れ
 
+GitHub の操作（プルリクエストの作成・CIの確認・マージ）は、`mcp__github__` のツールがあればそれを使う。なければ `gh api` の REST を使う（`gh pr create` などの GraphQL を使うコマンドは使えない）：
+- 作成：`gh api repos/naoxxx0320-del/AI-/pulls -f title='…' -f head='<作業ブランチ>' -f base=main -f body='…' -q .number`
+- CI：`gh run list --branch <作業ブランチ> --limit 1 --json status,conclusion,headSha`
+- マージ：`gh api -X PUT repos/naoxxx0320-del/AI-/pulls/<番号>/merge -f merge_method=merge -f sha=<HEADのSHA>`
+- デプロイ：`gh run list --branch main --limit 1 --json status,conclusion,headSha`
+
 作業はセッションに指定された作業ブランチで行う。`main` から始める：
 `git fetch origin main && git checkout -B <作業ブランチ> origin/main && npm ci`
 
