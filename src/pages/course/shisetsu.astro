@@ -1,6 +1,10 @@
 ---
 import Base, { type Props } from '../../layouts/Base.astro';
-import body from '../../bodies/course/shisetsu.html?raw';
+import raw from '../../bodies/course/shisetsu.html?raw';
+import { courseEventsSection } from '../../lib/events';
+
+// 日程が決まっている回があるときだけ、申し込みの案内の前に開催日を出す
+const body = raw.replace('<section class="cta-band"', courseEventsSection('shisetsu') + '<section class="cta-band"');
 
 const meta = {
   "title": "施設・団体向けAI出張講座・研修｜すみだAI教室",

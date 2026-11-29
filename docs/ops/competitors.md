@@ -35,3 +35,25 @@
 - Start AI の報道: https://www.digitaltoday.co.kr/jp/view/100921/chatgpt-new-hobby-after-retirement-japan-seniors-ai-learning-boom
 - OpenAI: https://openai.com/ja-JP/index/helping-older-adults-use-ai-in-everyday-life/
 - ジモティー（日本カルチャー協会）: https://jmty.jp/yamanashi/les-pc/article-1f9i33
+
+## 2026-11-30 週次調査（WebSearch）
+
+| 種類 | 例 | 形式・料金 | 見えた工夫 |
+|---|---|---|---|
+| 自治体（新宿区） | 「町会・自治会のためのスマートフォン等出張サポート支援事業」 | 町会・自治会の希望する場所に出向き、要望に沿った内容で講座 | 町会単位の出張講座を区の事業として行っている |
+| 自治体（墨田区） | 高齢者デジタルデバイド解消事業（老人クラブ向けスマホ講習、大学・民間と連携）、区内のスマホ定期相談会（1対1・30分・100円、令和7年3月までの資料） | 区の高齢者福祉課が「墨田区 スマホ相談会 スマホ教室」で検索するよう案内 | 区の講座は「相談会」「教室」という言葉で探されている |
+| 自治体（町田市） | 公民館の生成AI講座（2026年1月10日） | 公民館の講座として募集 | 生成AIの講座が公民館の定番になりつつある |
+| 民間（一般向け） | ビジネス向けの生成AI超入門講座（オンライン・3時間・11,000円・定員10名、2026年12月23日） | 「趣味が中心の方向けではない」と明記 | 対象を絞って明記している。シニアの暮らし向けは別の需要 |
+
+### 示唆
+1. **町会向けの出張講座は、他区では区の事業になっている**。墨田区で同じ事業は検索で見つからなかった。町会・シニアクラブ講座（course/chokai.html）は、町会の役員が探す言葉（「町会 スマホ講座」「出張」）で見つかるようにしておく価値がある。
+2. **「相談会」という言葉**。区は「スマホ相談会」と呼んでいる。当教室の個別相談（オンライン）を「相談」という言葉でも探せるようにするのは、事実の範囲でできる改善の候補。
+3. **詐欺の話題**：警察庁は2026年から「ニセ警察詐欺」を独立した手口として注意を呼びかけている（検索結果の表示から。本文は未確認）。記事にするなら警察庁のページを開いて中身を確かめてから。
+4. 検索語「シニア 詐欺メール 見分け方」の上位はブログ・ニュース記事で、公的機関の資料は少なかった。当教室の安心・安全カテゴリの記事は、公的な出典つきで差別化できる。
+
+### 出典（検索結果）
+- 新宿区 町会・自治会向け出張サポート: https://www.city.shinjuku.lg.jp/content/000427294.pdf
+- 墨田区 スマホ講座: https://www.city.sumida.lg.jp/kenko_fukushi/koureisya_kaigohoken/oiwai_ikigai_syakaisanka/sumaho.files/sumaho.pdf
+- 町田市 生成AI講座: https://www.city.machida.tokyo.jp/bunka/bunka_geijutsu/cul/chuokominkan/eventkozakoenkai/rinyuaru_manabinotu-ru.files/seiseiai_chirashi.pdf
+- 一般向け生成AI講座: https://www.sbbit.jp/eventinfo/detail/91310
+- 警察庁 ニセ警察詐欺: https://www.npa.go.jp/bureau/safetylife/sos47/index.html
