@@ -1,6 +1,10 @@
 ---
 import Base, { type Props } from '../../layouts/Base.astro';
-import body from '../../bodies/course/seikatsu.html?raw';
+import raw from '../../bodies/course/seikatsu.html?raw';
+import { courseEventsSection } from '../../lib/events';
+
+// 日程が決まっている回があるときだけ、申し込みの案内の前に開催日を出す
+const body = raw.replace('<section class="cta-band"', courseEventsSection('seikatsu') + '<section class="cta-band"');
 
 const meta = {
   "title": "暮らしに役立つAIの継続講座｜すみだAI教室",

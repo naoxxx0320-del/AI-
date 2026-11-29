@@ -50,15 +50,15 @@ const esc = (s: string) =>
   s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const yen = (n: number) => (n === 0 ? '無料' : `${n.toLocaleString('ja-JP')}円`);
 
-/** 日程カードの一覧。予定がなければ空文字 */
-export function eventCards(list: EventItem[], now = new Date()): string {
+/** 日程カードの一覧。予定がなければ空文字。prefix はページから見たサイト直下への相対パス（course/ 配下なら "../"） */
+export function eventCards(list: EventItem[], now = new Date(), prefix = ''): string {
   if (!list.length) return '';
   const cards = list.map((e) => {
     const closed = e.deadline ? toDate(e.deadline) < now : false;
     const where = e.mode === 'online' ? 'オンライン（ご自宅から）' : esc(`${e.place?.name ?? ''}（${e.place?.address ?? ''}）`);
     return `<div class="p-card ev-card">
   <p class="ev-date"><time datetime="${e.start}${JST}">${fmtDate(e.start)} ${fmtTime(e.start)}〜${fmtTime(e.end)}</time></p>
-  <h3><a href="course/${esc(e.course)}.html">${esc(e.title)}</a></h3>
+  <h3><a href="${prefix}course/${esc(e.course)}.html">${esc(e.title)}</a></h3>
   <dl class="c-spec">
     <div><dt class="k">場所</dt><dd class="v">${where}</dd></div>
     <div><dt class="k">料金</dt><dd class="v">${yen(e.price)}（税込）</dd></div>
@@ -69,6 +69,13 @@ export function eventCards(list: EventItem[], now = new Date()): string {
 </div>`;
   });
   return `<div class="grid-2 ev-list">${cards.join('\n')}</div>`;
+}
+
+/** コース詳細ページ用：そのコースの開催予定（最大4件）。予定がなければ空文字 */
+export function courseEventsSection(course: string, now = new Date()): string {
+  const list = upcoming(now).filter((e) => e.course === course).slice(0, 4);
+  if (!list.length) return '';
+  return `<section id="schedule" aria-labelledby="ev-title"><div class="wrap"><div class="sec-head"><span class="kicker">開催日程</span><h2 id="ev-title">このコースの開催日</h2></div>${eventCards(list, now, '../')}<p class="center mt-md"><a class="text-link" href="../schedule.html">すべての日程を見る</a></p></div></section>\n`;
 }
 
 /** Event の構造化データ（@graph に入れる配列） */
