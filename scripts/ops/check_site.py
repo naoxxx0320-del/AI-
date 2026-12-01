@@ -88,8 +88,13 @@ for f in pages:
     if p.h1 != 1: problems.append(f'{rel}: h1 が{p.h1}個')
     if p.imgs_noalt: problems.append(f'{rel}: alt のない画像が{p.imgs_noalt}枚')
     for j in p.jsonld:
-        try: json.loads(j)
-        except Exception as e: problems.append(f'{rel}: 構造化データが壊れている（{e}）')
+        try: data = json.loads(j)
+        except Exception as e: problems.append(f'{rel}: 構造化データが壊れている（{e}）'); continue
+        for node in (data.get('@graph', [data]) if isinstance(data, dict) else []):
+            if isinstance(node, dict) and node.get('@type') == 'BreadcrumbList':
+                pos = [i.get('position') for i in node.get('itemListElement', [])]
+                if pos != list(range(1, len(pos) + 1)):
+                    problems.append(f'{rel}: パンくずの構造化データの番号が順番になっていない（{pos}）')
     noindex = 'noindex' in p.robots
     if not noindex and p.canon and p.canon not in urls:
         problems.append(f'{rel}: サイトマップに載っていない（{p.canon}）')
