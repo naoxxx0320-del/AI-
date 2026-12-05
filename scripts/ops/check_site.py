@@ -95,6 +95,9 @@ for f in pages:
                 pos = [i.get('position') for i in node.get('itemListElement', [])]
                 if pos != list(range(1, len(pos) + 1)):
                     problems.append(f'{rel}: パンくずの構造化データの番号が順番になっていない（{pos}）')
+    m_og = re.search(r'<meta property="og:image" content="https://sumida-ai\.jp(/[^"]+)"', html)
+    if m_og and not (DIST / m_og.group(1).lstrip('/')).exists():
+        problems.append(f'{rel}: SNS用の画像がない（{m_og.group(1)}）')
     noindex = 'noindex' in p.robots
     if not noindex and p.canon and p.canon not in urls:
         problems.append(f'{rel}: サイトマップに載っていない（{p.canon}）')
