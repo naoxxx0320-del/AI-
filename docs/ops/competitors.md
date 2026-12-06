@@ -57,3 +57,27 @@
 - 町田市 生成AI講座: https://www.city.machida.tokyo.jp/bunka/bunka_geijutsu/cul/chuokominkan/eventkozakoenkai/rinyuaru_manabinotu-ru.files/seiseiai_chirashi.pdf
 - 一般向け生成AI講座: https://www.sbbit.jp/eventinfo/detail/91310
 - 警察庁 ニセ警察詐欺: https://www.npa.go.jp/bureau/safetylife/sos47/index.html
+
+## 2026-12-07 週次調査（WebSearch）
+
+| 種類 | 例 | 形式・料金 | 見えた工夫 |
+|---|---|---|---|
+| 自治体（新宿区） | 町会・自治会向け「スマホ出張サポート」 | 1回1.5時間・15人程度まで、2025年7月〜2026年3月、参加者はスマホ持参（検索結果の要約から。本文は未確認） | 時間・人数・期間をはっきり示している |
+| 自治体（葛飾区） | テクノプラザかつしかの生成AI実践セミナー（2026年12月16日・無料・定員30名） | 中小企業向けの実務寄り | 区の施設でも生成AIの講座が増えている。シニア向けではない |
+| 自治体（文京区） | ミドル・シニア講座（おおむね50歳以上） | 令和8年度の募集は終了 | 50歳以上を「ミドル・シニア」とまとめて呼んでいる |
+| 携帯会社 | ドコモの年末年始の注意喚起（2025年12月） | 長期休暇は偽SMSやメッセージアプリを使った詐欺が増えやすいと案内 | 季節に合わせた注意喚起 |
+| 報道・解説 | 帰省のときに親のスマホの防犯設定を見直す記事（BCN、2026年7月など） | OSの更新、知らない番号の着信、不審なアプリの確認 | 「帰省＝家族で親のスマホを点検する機会」という切り口 |
+
+### 示唆
+1. **年末年始の帰省前は、家族向けの話題が効く**。「帰省のときに親のスマホを一緒に見直す」は、ご家族の方へのページ（/family.html）と相性がよい。ただし機種ごとの設定名は変わるので、記事にするなら操作の細部に頼らない書き方にする。
+2. **ニセ警察詐欺は、警察庁が具体的な「警察がしないこと」を示している**（12/7 に npa.go.jp の「ニセ警察詐欺に注意！」「ニセ警察官とのビデオ通話」の本文を開いて確認）。公的な出典つきで書ける。
+3. 新宿区の町会向け出張講座は「1.5時間・15人程度」。当教室の町会講座（90分〜・人数は相談）と近い形。比べられても困らない書き方になっている。
+
+### 出典（検索結果）
+- 新宿区 町会・自治会向け出張サポート: https://www.city.shinjuku.lg.jp/content/000427294.pdf
+- 葛飾区 生成AI実践セミナー: https://j-net21.smrj.go.jp/snavi2/articles/197003
+- 文京区 ミドル・シニア講座: https://www.city.bunkyo.lg.jp/b017/p003238.html
+- ドコモ 年末年始の注意喚起: https://www.docomo.ne.jp/info/notice/page/251225_00.html
+- BCN 親のスマホの防犯設定: https://www.bcnretail.com/market/detail/20260702_640095.html
+- 警察庁 ニセ警察詐欺に注意！: https://www.npa.go.jp/bureau/safetylife/sos47/new-topics/241218/02.html
+- 警察庁 ニセ警察官とのビデオ通話: https://www.npa.go.jp/bureau/safetylife/sos47/new-topics/241218/06.html
