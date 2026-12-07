@@ -98,6 +98,8 @@ for f in pages:
     m_og = re.search(r'<meta property="og:image" content="https://sumida-ai\.jp(/[^"]+)"', html)
     if m_og and not (DIST / m_og.group(1).lstrip('/')).exists():
         problems.append(f'{rel}: SNS用の画像がない（{m_og.group(1)}）')
+    if m_og and rel.startswith('/blog/') and m_og.group(1).startswith('/assets/og/') and not m_og.group(1).endswith(rel.rsplit('/', 1)[-1].replace('.html', '.jpg')):
+        problems.append(f'{rel}: SNS用の画像が別の記事のものになっている（{m_og.group(1)}）')
     noindex = 'noindex' in p.robots
     if not noindex and p.canon and p.canon not in urls:
         problems.append(f'{rel}: サイトマップに載っていない（{p.canon}）')
