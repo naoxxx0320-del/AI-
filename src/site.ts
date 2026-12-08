@@ -15,7 +15,7 @@ export const SITE = {
     'exQdm5sAERYM9CTM8nw4zn4RQOzJbqzZEYvfNjPhWlM',
   ],
   /** キャッシュを更新したいときに上げる */
-  assetVersion: { css: '20261128a', js: '20261118a' },
+  assetVersion: { css: '20261209a', js: '20261118a' },
 } as const;
 
 export type NavItem = { href: string; label: string; mobileOnly?: boolean };
