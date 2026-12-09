@@ -2,11 +2,19 @@
 import Base, { type Props } from '../layouts/Base.astro';
 import raw from '../bodies/index.html?raw';
 import { upcoming, eventCards } from '../lib/events';
+import blogIndex from '../bodies/blog/index.html?raw';
 
 // 日程が決まっている講座があるときだけ「次の開催日」を出す（最大2件）
 const next = upcoming().slice(0, 2);
 const body = raw.replace('<!--EVENTS-->', next.length
   ? `<section id="schedule" aria-labelledby="ev-title"><div class="wrap"><div class="sec-head"><span class="kicker">開催日程</span><h2 id="ev-title">次の開催日</h2></div>${eventCards(next)}<p class="center mt-md"><a class="text-link" href="schedule.html">すべての日程を見る</a></p></div></section>`
+  : '');
+
+// ブログ一覧の先頭（新しい順）から3本を「新しい記事」として出す。記事を足せば自動で入れ替わる
+const latest = (blogIndex.match(/<a class="post-card[\s\S]*?<\/a>/g) ?? []).slice(0, 3)
+  .map((c) => c.replace(/href="(?!https?:|\/|\.\.)/, 'href="blog/').replace(/<h2>([\s\S]*?)<\/h2>/, '<h3>$1</h3>'));
+const bodyWithPosts = body.replace('<!--NEWPOSTS-->', latest.length
+  ? `<section class="alt" aria-labelledby="new-posts-title"><div class="wrap"><div class="sec-head"><span class="kicker">ブログ</span><h2 id="new-posts-title">新しい記事</h2></div><div class="grid-3">${latest.join('')}</div><p class="center mt-md"><a class="text-link" href="blog/">記事をすべて見る</a></p></div></section>`
   : '');
 
 const meta = {
@@ -27,4 +35,4 @@ const meta = {
   "path": "/"
 } satisfies Props;
 ---
-<Base {...meta}><Fragment set:html={body} /></Base>
+<Base {...meta}><Fragment set:html={bodyWithPosts} /></Base>
