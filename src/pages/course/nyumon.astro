@@ -2,9 +2,10 @@
 import Base, { type Props } from '../../layouts/Base.astro';
 import raw from '../../bodies/course/nyumon.html?raw';
 import { courseEventsSection } from '../../lib/events';
+import { relatedSection } from '../../lib/posts';
 
 // 日程が決まっている回があるときだけ、申し込みの案内の前に開催日を出す
-const body = raw.replace('<section class="cta-band"', courseEventsSection('nyumon') + '<section class="cta-band"');
+const body = raw.replace('<section class="cta-band"', relatedSection(['ai-tanomikata-kata', 'ai-saisho-no-10pun', 'ai-yougo-jiten'], false) + courseEventsSection('nyumon') + '<section class="cta-band"');
 
 const meta = {
   "title": "シニア向けAI・ChatGPT入門講座｜全4回｜すみだAI教室",
