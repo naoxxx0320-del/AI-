@@ -2,9 +2,10 @@
 import Base, { type Props } from '../../layouts/Base.astro';
 import raw from '../../bodies/course/web-seisaku.html?raw';
 import { courseEventsSection } from '../../lib/events';
+import { relatedSection } from '../../lib/posts';
 
 // 日程が決まっている回があるときだけ、申し込みの案内の前に開催日を出す
-const body = raw.replace('<section class="cta-band"', courseEventsSection('web-seisaku') + '<section class="cta-band"');
+const body = raw.replace('<section class="cta-band"', relatedSection(['ai-website-3jikan', 'ai-tanomikata-kata'], true) + courseEventsSection('web-seisaku') + '<section class="cta-band"');
 
 const meta = {
   "title": "AIでホームページを作る個別講座｜すみだAI教室",
