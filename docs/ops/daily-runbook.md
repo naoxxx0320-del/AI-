@@ -32,7 +32,7 @@ GitHub の操作（プルリクエストの作成・CIの確認・マージ）�
 
 1. `npm run verify && python3 -I scripts/ops/check_site.py` を実行する。「要対応」があれば、その日はそれを最優先で直す。
 2. `docs/ops/log/` の直近7日分を読み、前の日にやったこと・残したことを確かめる。
-3. 検索での見え方：`docs/ops/queries.md` の検索語から3つ選び（毎日ずらす）、WebSearch で検索して、sumida-ai.jp が結果に出たかを1行ずつ追記する。WebSearch は Google の順位そのものではないので、傾向を見る参考にとどめる。
+3. 検索での見え方：`docs/ops/queries.md` の検索語から3つ選び（毎日ずらす）、WebSearch で検索して、sumida-ai.jp が結果に出たかを1行ずつ追記する。WebSearch は Google の順位そのものではないので、傾向を見る参考にとどめる。`site:sumida-ai.jp` で出なくても、Google に未登録とは言い切れない（Google での状態は Search Console で運営者に見てもらう。手順は `docs/ops/drafts/2026-12-16-search-console.md`）。
 4. 曜日ごとの追加作業（日本時間）：
    - **月曜**：他の教室と話題の調査。WebSearch で「シニア AI講座」「墨田区 スマホ教室」「高齢者 生成AI 講座」などを調べ、`docs/ops/competitors.md` に新しくわかったことと示唆を追記する。季節の話題（年末年始、確定申告、詐欺の新しい手口など）を `docs/ops/blog-plan.md` の候補に足す。
    - **木曜**：本番の2ページ（トップと、その週に変えたページ）を Lighthouse（スマホ想定）で測り、結果をログに書く。`npx -y lighthouse@13.6.0 <URL> --form-factor=mobile --only-categories=performance,accessibility,seo,best-practices --chrome-flags="--headless --no-sandbox" --output=json --output-path=<scratchpad>/lh.json`（Chrome は `CHROME_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` などを `ls /opt/pw-browsers` で確かめて指定）。
