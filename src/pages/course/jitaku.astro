@@ -2,9 +2,10 @@
 import Base, { type Props } from '../../layouts/Base.astro';
 import raw from '../../bodies/course/jitaku.html?raw';
 import { courseEventsSection } from '../../lib/events';
+import { relatedSection } from '../../lib/posts';
 
 // 日程が決まっている回があるときだけ、申し込みの案内の前に開催日を出す
-const body = raw.replace('<section class="cta-band"', courseEventsSection('jitaku') + '<section class="cta-band"');
+const body = raw.replace('<section class="cta-band"', relatedSection(['ai-shashin-kiku', 'ai-koe-de-tsukau', 'kisei-oya-denwa'], false) + courseEventsSection('jitaku') + '<section class="cta-band"');
 
 const meta = {
   "title": "墨田区の出張スマホ・AI個人レッスン｜すみだAI教室",
