@@ -100,3 +100,23 @@
 - 墨田区 スマホ講座・助成の資料: https://www.city.sumida.lg.jp/kenko_fukushi/koureisya_kaigohoken/oiwai_ikigai_syakaisanka/sumaho.files/sumaho.pdf
 - 江東区 高齢者スマートフォン教室・相談会: https://www.city.koto.lg.jp/211102/sumaho.html
 - 警視庁 特殊詐欺: https://www.keishicho.metro.tokyo.lg.jp/kurashi/tokushu/furikome/furikome.html
+
+## 2026-12-21 週次調査（WebSearch）
+
+| 種類 | 例 | 形式・料金 | 見えた工夫 |
+|---|---|---|---|
+| 自治体（杉並区） | 実践型・デジタルスキル講座 生成AIコース（オンライン、無料、2027年2月の木曜に全6回、申込は2026年12月9日〜2027年2月25日） | 在宅ワークに関心のある人向け。有償版Officeの入ったパソコンが必要 | 「働く力」としての生成AI。シニア向けではない |
+| 国の機関 | 中小企業基盤整備機構「はじめて触る生成AIの活用講座」（虎ノ門、2027年2月、22,000円、定員20名） | 事業者向け | — |
+| 国税庁 | スマホとマイナンバーカードで e-Tax。ID・パスワード方式は令和7年10月1日から新規発行停止（検索結果の要約から。本文は未確認） | — | 確定申告は「マイナンバーカード方式」が中心になっている |
+| 県警（茨城・愛知） | LINEで「電話番号や認証コードを教えて」と知人を装う手口、「警察がLINEで取調べ」は詐欺（検索結果の要約から） | — | LINEの受信拒否設定と通報の案内 |
+
+### 示唆
+1. **区の生成AI講座は「働く人向け」が多い**。暮らしの中でAIを使いたいシニア向けは、区の講座ではまだ少ない。当教室の立ち位置（くらしで使う・安心）は変えなくてよい。
+2. **1〜2月の話題**：確定申告（スマホとマイナンバーカード）。ただし国税庁のページはこの環境で開けるか分からない。記事にするなら「書類の整理をAIに手伝ってもらう」にとどめ、税の手続きや判断は税務署へと書く（記事の計画8番の注意どおり）。
+3. **LINEの乗っ取り・なりすまし**は年始の挨拶の時期に話題になりやすい。警察庁のページで中身を確かめられれば記事の候補（今は未確認）。
+
+### 出典（検索結果）
+- 杉並区 生成AIコース: https://www.city.suginami.tokyo.jp/s121/event/30486.html
+- 中小機構 生成AI活用講座: https://j-net21.smrj.go.jp/snavi2/articles/194395
+- 国税庁 スマホ・マイナポータル・e-Tax: https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu//smartphone-mynaportal-etax/
+- 茨城県警 シルバーニュース: https://www.pref.ibaraki.jp/kenkei/a01_safety/security/documents/r07-02_silver-news.pdf
