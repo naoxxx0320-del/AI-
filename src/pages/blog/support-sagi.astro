@@ -1,0 +1,22 @@
+---
+import Base, { type Props } from '../../layouts/Base.astro';
+import body from '../../bodies/blog/support-sagi.html?raw';
+
+const meta = {
+  "title": "「ウイルスに感染」の画面は詐欺【サポート詐欺】｜すみだAI教室",
+  "description": "インターネットを見ていたら突然「ウイルスに感染しました」「今すぐお電話を」。それはお金をだまし取るサポート詐欺のウソの画面です。警察庁が示す対策（電話しない・画面を閉じる・電源を切る）を、やさしい言葉でまとめました。",
+  "canonical": "https://sumida-ai.jp/blog/support-sagi.html",
+  "og": {
+    "type": "article",
+    "title": "画面に「ウイルスに感染しました」と出たら【サポート詐欺】",
+    "description": "画面に出た電話番号にはかけない。電話しなければ被害にあいません。警察庁が示す対策をまとめました。",
+    "url": "https://sumida-ai.jp/blog/support-sagi.html",
+    "image": "https://sumida-ai.jp/assets/og/support-sagi.jpg"
+  },
+  "jsonld": [
+    "{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"EducationalOrganization\",\n      \"@id\": \"https://sumida-ai.jp/#org\",\n      \"name\": \"すみだAI教室\",\n      \"alternateName\": [\n        \"AIプロジェクトチーム\",\n        \"墨田区のAI教室\"\n      ],\n      \"url\": \"https://sumida-ai.jp/\",\n      \"description\": \"シニア（高齢者）向けのオンライン・出張AI教室。専門用語を使わず、ゆっくり、何度でも教えます。\",\n      \"areaServed\": [\n        {\n          \"@type\": \"AdministrativeArea\",\n          \"name\": \"東京都墨田区\"\n        }\n      ],\n      \"telephone\": \"+81-80-4885-5430\",\n      \"email\": \"naoxxx0320@gmail.com\"\n    },\n    {\n      \"@type\": \"BreadcrumbList\",\n      \"itemListElement\": [\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 1,\n          \"name\": \"ホーム\",\n          \"item\": \"https://sumida-ai.jp/\"\n        },\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 2,\n          \"name\": \"ブログ\",\n          \"item\": \"https://sumida-ai.jp/blog/\"\n        },\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 3,\n          \"name\": \"安心・安全\",\n          \"item\": \"https://sumida-ai.jp/blog/c/anshin.html\"\n        },\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 4,\n          \"name\": \"「ウイルスに感染」と出たら\",\n          \"item\": \"https://sumida-ai.jp/blog/support-sagi.html\"\n        }\n      ]\n    },\n    {\n      \"@type\": \"Article\",\n      \"headline\": \"画面に「ウイルスに感染しました」と出たら【サポート詐欺】\",\n      \"description\": \"ウソのウイルス感染の画面で電話をかけさせるサポート詐欺の手口と、警察庁が示す対策を解説。\",\n      \"articleSection\": \"安心・安全\",\n      \"datePublished\": \"2026-12-22\",\n      \"dateModified\": \"2026-12-22\",\n      \"inLanguage\": \"ja\",\n      \"image\": \"https://sumida-ai.jp/assets/og/support-sagi.jpg\",\n      \"author\": {\n        \"@id\": \"https://sumida-ai.jp/#org\"\n      },\n      \"publisher\": {\n        \"@id\": \"https://sumida-ai.jp/#org\"\n      },\n      \"mainEntityOfPage\": \"https://sumida-ai.jp/blog/support-sagi.html\",\n      \"citation\": [\n        \"https://www.npa.go.jp/bureau/safetylife/sos47/case/support/\"\n      ]\n    }\n  ]\n}"
+  ],
+  "path": "/blog/support-sagi.html"
+} satisfies Props;
+---
+<Base {...meta}><Fragment set:html={body} /></Base>

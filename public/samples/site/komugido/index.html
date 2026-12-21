@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>こむぎ堂（架空）｜作例｜すみだAI教室</title>
+<meta name="description" content="すみだAI教室がAIで作ったお店のサイトの作例です。こむぎ堂は架空のパン屋です。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  :root{
+    --cream:#F3EBDD; --cream-deep:#E8DCC6; --brown:#6B4A2F; --brown-deep:#4A3220;
+    --wheat:#C98B4A; --ink:#3B2A1D; --ink-soft:#6E5A49; --white:#FFFDF8;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;background:var(--cream);color:var(--ink);line-height:1.85;font-size:18px}
+  a{color:inherit}
+  .demo-bar{background:#FFF3C4;color:#5A4500;text-align:center;font-size:15px;padding:10px 16px;border-bottom:1px solid #E6D38A}
+  .demo-bar a{color:#5A4500;font-weight:700}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  header .head{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+  .logo{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700;color:var(--brown);letter-spacing:.08em}
+  .logo .bun{width:44px;height:32px;background:var(--wheat);border-radius:50% 50% 45% 45%;position:relative}
+  .logo .bun::before,.logo .bun::after{content:"";position:absolute;top:9px;width:3px;height:12px;background:var(--cream);border-radius:2px;transform:rotate(20deg)}
+  .logo .bun::before{left:14px}.logo .bun::after{left:25px}
+  header nav a{margin-left:18px;text-decoration:none;color:var(--brown);font-size:16px}
+  .hero{text-align:center;padding:56px 0 72px;position:relative;overflow:hidden}
+  .hero .circle{position:absolute;border-radius:50%;background:var(--cream-deep)}
+  .hero .c1{width:340px;height:340px;left:-120px;top:-60px}
+  .hero .c2{width:240px;height:240px;right:-70px;bottom:-80px;background:#EAD7BC}
+  .hero .wrap{position:relative}
+  .hero .kicker{display:inline-block;background:var(--brown);color:var(--cream);border-radius:999px;padding:4px 18px;font-size:15px;letter-spacing:.1em}
+  .hero h1{font-size:clamp(30px,6vw,54px);color:var(--brown-deep);line-height:1.4;margin:18px 0 14px}
+  .hero p{color:var(--ink-soft);max-width:30em;margin:0 auto}
+  .btn{display:inline-block;margin-top:26px;background:var(--brown);color:var(--white);text-decoration:none;font-weight:700;padding:14px 32px;border-radius:999px}
+  section{padding:68px 0}
+  .white{background:var(--white)}
+  h2{text-align:center;font-size:clamp(24px,4vw,32px);color:var(--brown-deep);margin-bottom:34px}
+  h2::before{content:"";display:block;width:36px;height:36px;margin:0 auto 10px;border:3px dashed var(--wheat);border-radius:50%}
+  .points{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .point{background:var(--white);border-radius:28px;padding:30px 24px;text-align:center;border:2px solid var(--cream-deep)}
+  .white .point{background:var(--cream)}
+  .point .n{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--wheat);color:var(--white);font-weight:700;font-size:22px}
+  .point h3{margin:14px 0 6px;font-size:20px;color:var(--brown)}
+  .point p{color:var(--ink-soft);font-size:16px}
+  .breads{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .breads li{display:flex;gap:16px;align-items:flex-start;background:var(--white);border-radius:20px;padding:20px;border:2px solid var(--cream-deep)}
+  .dot{flex:none;width:44px;height:44px;border-radius:50%;margin-top:2px}
+  .d1{background:#EBD5AE}.d2{background:#8C5A3C}.d3{background:#D9A441}.d4{background:#B7C78E}
+  .breads h3{font-size:19px;color:var(--brown)}
+  .breads p{font-size:16px;color:var(--ink-soft)}
+  .price{display:inline-block;margin-top:6px;font-size:15px;color:#8A6D4F;background:#FBF1E6;border-radius:6px;padding:1px 8px}
+  .info{background:var(--white);border-radius:28px;padding:10px 28px;max-width:680px;margin:0 auto;border:2px solid var(--cream-deep)}
+  .info dl{display:grid;grid-template-columns:8em 1fr}
+  .info dt,.info dd{padding:16px 0;border-bottom:1px dashed var(--cream-deep)}
+  .info dt{color:var(--brown);font-weight:700}
+  .info dl > :nth-last-child(-n+2){border-bottom:none}
+  .blank{color:#8A6D4F;background:#FBF1E6;border-radius:6px;padding:1px 8px;font-size:16px}
+  footer{background:var(--brown-deep);color:#E8DCC6;text-align:center;font-size:15px;padding:26px 20px}
+  @media (max-width:760px){
+    header nav{display:none}
+    .points,.breads{grid-template-columns:1fr}
+    .info dl{grid-template-columns:1fr}
+    .info dt{border-bottom:none;padding-bottom:0}
+    .info dd{padding-top:4px}
+  }
+</style>
+</head>
+<body>
+<div class="demo-bar">これは<a href="/samples/">すみだAI教室の作例</a>です。「こむぎ堂」は架空のお店で、住所・電話番号もありません。</div>
+
+<header>
+  <div class="wrap head">
+    <div class="logo"><span class="bun" aria-hidden="true"></span>こむぎ堂</div>
+    <nav aria-label="ページ内のメニュー"><a href="#kodawari">こだわり</a><a href="#pan">パンの種類</a><a href="#info">お店の情報</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <span class="circle c1" aria-hidden="true"></span><span class="circle c2" aria-hidden="true"></span>
+    <div class="wrap">
+      <span class="kicker">商店街のパン屋</span>
+      <h1>今朝の焼きたてを、<br>ひとつから。</h1>
+      <p>毎朝いちばんに焼いたパンを、商店街の小さなお店でお待ちしています。ご近所のおやつにも、朝ごはんにも。</p>
+      <a class="btn" href="#pan">パンの種類を見る</a>
+    </div>
+  </div>
+
+  <section id="kodawari" class="white">
+    <div class="wrap">
+      <h2>こむぎ堂の3つのこだわり</h2>
+      <div class="points">
+        <div class="point"><span class="n">1</span><h3>朝いちばんに焼く</h3><p>その日の朝に焼いたパンを並べます。焼きあがりの香りもお楽しみください。</p></div>
+        <div class="point"><span class="n">2</span><h3>国産の小麦を使う</h3><p>国内で育った小麦を使って、もっちりとした食感に仕上げています。</p></div>
+        <div class="point"><span class="n">3</span><h3>子どもも食べやすい甘さ</h3><p>甘さはひかえめ。小さなお子さんから、ご年配の方まで食べやすい味です。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pan">
+    <div class="wrap">
+      <h2>パンの種類</h2>
+      <ul class="breads">
+        <li><span class="dot d1" aria-hidden="true"></span><div><h3>食パン</h3><p>ふんわり、しっとり。トーストすると外はさっくり。</p><span class="price">ここに値段を入れる</span></div></li>
+        <li><span class="dot d2" aria-hidden="true"></span><div><h3>あんぱん</h3><p>なめらかなこしあんを、やわらかい生地でつつみました。</p><span class="price">ここに値段を入れる</span></div></li>
+        <li><span class="dot d3" aria-hidden="true"></span><div><h3>カレーパン</h3><p>辛さひかえめのカレーを包んで、からりと揚げています。</p><span class="price">ここに値段を入れる</span></div></li>
+        <li><span class="dot d4" aria-hidden="true"></span><div><h3>季節のパン</h3><p>その季節の素材を使ったパン。何が並ぶかはお店でどうぞ。</p><span class="price">ここに値段を入れる</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="info" class="white">
+    <div class="wrap">
+      <h2>お店の情報</h2>
+      <div class="info">
+        <dl>
+          <dt>店名</dt><dd>こむぎ堂（架空のお店です）</dd>
+          <dt>住所</dt><dd><span class="blank">ここに住所を入れる</span></dd>
+          <dt>営業時間</dt><dd><span class="blank">ここに営業時間を入れる</span></dd>
+          <dt>定休日</dt><dd><span class="blank">ここに定休日を入れる</span></dd>
+          <dt>電話</dt><dd><span class="blank">ここに電話番号を入れる</span></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© こむぎ堂（架空）　｜　この作例は <a href="/samples/komugido.html">すみだAI教室がAIで作りました（作り方を見る）</a></footer>
+</body>
+</html>
