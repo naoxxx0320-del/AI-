@@ -41,6 +41,7 @@ export const FOOT_MENU: NavItem[] = [
   { href: '/family.html', label: 'ご家族の方へ' },
   { href: '/faq.html', label: 'よくある質問' },
   { href: '/blog/', label: 'ブログ' },
+  { href: '/samples/', label: 'AIで作ったサイトの作例' },
 ];
 
 export const FOOT_ABOUT: NavItem[] = [
