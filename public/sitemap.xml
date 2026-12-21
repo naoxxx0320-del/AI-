@@ -25,7 +25,7 @@
   <url><loc>https://sumida-ai.jp/blog/ai-kurashi-katsuyo.html</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://sumida-ai.jp/blog/ai-ryoko-plan.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://sumida-ai.jp/blog/ai-kenko-sodan.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://sumida-ai.jp/course/web-seisaku.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://sumida-ai.jp/course/web-seisaku.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://sumida-ai.jp/course/taiken.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://sumida-ai.jp/course/anshin.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://sumida-ai.jp/course/nyumon.html</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
@@ -42,9 +42,11 @@
   <url><loc>https://sumida-ai.jp/blog/ai-shigoto-mail.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://sumida-ai.jp/blog/ai-gijiroku.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://sumida-ai.jp/blog/ai-shiryo-tatakidai.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://sumida-ai.jp/blog/ai-website-3jikan.html</loc><lastmod>2026-09-02</lastmod><priority>0.6</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://sumida-ai.jp/blog/ai-website-3jikan.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://sumida-ai.jp/blog/ai-tanomikata-kata.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://sumida-ai.jp/blog/ai-saisho-no-10pun.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://sumida-ai.jp/blog/ai-uso-hallucination.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://sumida-ai.jp/blog/ai-nengajo.html</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://sumida-ai.jp/samples/</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://sumida-ai.jp/samples/tsumugi-kinzoku.html</loc><lastmod>2026-12-21</lastmod><priority>0.5</priority><changefreq>monthly</changefreq></url>
 </urlset>

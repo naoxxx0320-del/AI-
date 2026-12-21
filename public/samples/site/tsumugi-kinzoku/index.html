@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>つむぎ金属工業（架空）｜作例｜すみだAI教室</title>
+<meta name="description" content="すみだAI教室がAIで作ったコーポレートサイトの作例です。つむぎ金属工業は架空の会社です。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  :root{
+    --navy:#1F3A5F; --navy-deep:#142740; --copper:#B87333; --copper-soft:#E9CDB4;
+    --paper:#F6F2EC; --ink:#1E2328; --ink-soft:#4B535C; --line:#DED6CB;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;background:var(--paper);color:var(--ink);line-height:1.8;font-size:18px;padding-bottom:76px}
+  a{color:inherit}
+  .demo-bar{background:#FFF3C4;color:#5A4500;text-align:center;font-size:15px;padding:10px 16px;border-bottom:1px solid #E6D38A}
+  .demo-bar a{color:#5A4500;font-weight:700}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{background:var(--navy);color:#fff}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+  .logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;letter-spacing:.04em}
+  .mark{width:38px;height:38px;border:3px solid var(--copper);border-radius:50%;position:relative}
+  .mark::after{content:"";position:absolute;inset:8px;border:3px solid #fff;border-radius:50%}
+  .head nav a{color:#fff;text-decoration:none;margin-left:20px;font-size:16px}
+  .head nav a:hover{color:var(--copper-soft)}
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-deep) 100%);color:#fff;position:relative;overflow:hidden}
+  .hero::before,.hero::after{content:"";position:absolute;border:2px solid rgba(184,115,51,.45);border-radius:50%}
+  .hero::before{width:420px;height:420px;right:-120px;top:-140px}
+  .hero::after{width:260px;height:260px;right:60px;bottom:-130px}
+  .hero .wrap{position:relative;padding:72px 20px 84px}
+  .hero .kicker{color:var(--copper-soft);font-weight:700;letter-spacing:.12em;font-size:15px}
+  .hero h1{font-size:clamp(30px,5.4vw,52px);line-height:1.35;margin:12px 0 20px}
+  .hero h1 span{color:var(--copper)}
+  .hero p{max-width:34em;color:#DCE3EC}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-block;padding:14px 26px;border-radius:6px;font-weight:700;text-decoration:none;font-size:17px}
+  .btn-copper{background:var(--copper);color:#fff}
+  .btn-line{border:2px solid #fff;color:#fff}
+  section{padding:72px 0}
+  .alt{background:#fff}
+  .sec-kicker{color:var(--copper);font-weight:700;letter-spacing:.12em;font-size:15px}
+  h2{font-size:clamp(24px,3.6vw,34px);margin:6px 0 28px;color:var(--navy)}
+  h2::after{content:"";display:block;width:56px;height:4px;background:var(--copper);margin-top:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--copper);border-radius:6px;padding:26px 22px}
+  .alt .card{background:var(--paper)}
+  .card .no{font-size:34px;font-weight:700;color:var(--copper);line-height:1}
+  .card h3{font-size:20px;margin:12px 0 8px;color:var(--navy)}
+  .card p{color:var(--ink-soft);font-size:17px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .proc{border:2px solid var(--navy);border-radius:6px;padding:22px 16px;text-align:center;background:#fff}
+  .proc .icon{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;background:var(--navy);position:relative}
+  .proc .icon::after{content:"";position:absolute;inset:16px;border:3px solid var(--copper);transform:rotate(45deg)}
+  .proc h3{font-size:20px;color:var(--navy)}
+  .proc p{font-size:16px;color:var(--ink-soft);margin-top:6px}
+  ul.equip{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px}
+  ul.equip li{padding:12px 0 12px 28px;border-bottom:1px dashed var(--line);position:relative}
+  ul.equip li::before{content:"";position:absolute;left:4px;top:24px;width:12px;height:3px;background:var(--copper)}
+  table{width:100%;border-collapse:collapse;background:#fff}
+  th,td{text-align:left;padding:16px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{width:28%;color:var(--navy);white-space:nowrap}
+  .blank{color:#8A6D4F;background:#FBF1E6;padding:2px 8px;border-radius:4px;font-size:16px}
+  .contact{background:var(--navy);color:#fff;text-align:center}
+  .contact h2{color:#fff}
+  .contact h2::after{margin:14px auto 0}
+  .contact p{color:#DCE3EC}
+  .contact .btns{justify-content:center}
+  footer{background:var(--navy-deep);color:#AFC0D3;font-size:15px;text-align:center;padding:24px 20px}
+  .callbar{position:fixed;left:0;right:0;bottom:0;display:none;background:var(--copper);text-align:center;padding:10px 16px;box-shadow:0 -2px 10px rgba(0,0,0,.15)}
+  .callbar a{display:block;color:#fff;font-weight:700;text-decoration:none;font-size:18px;padding:6px}
+  @media (max-width:820px){
+    .head nav{display:none}
+    .grid3,.grid4{grid-template-columns:1fr}
+    ul.equip{grid-template-columns:1fr}
+    th{width:auto;display:block;border-bottom:none;padding-bottom:0}
+    td{display:block;padding-top:6px}
+    .callbar{display:block}
+  }
+  @media (min-width:821px){ body{padding-bottom:0} }
+</style>
+</head>
+<body>
+<div class="demo-bar">これは<a href="/samples/">すみだAI教室の作例</a>です。「つむぎ金属工業」は架空の会社で、住所・電話番号もありません。</div>
+
+<header>
+  <div class="wrap head">
+    <div class="logo"><span class="mark" aria-hidden="true"></span>つむぎ金属工業</div>
+    <nav aria-label="ページ内のメニュー">
+      <a href="#strength">強み</a><a href="#process">できる加工</a><a href="#equip">設備</a><a href="#company">会社概要</a><a href="#contact">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <p class="kicker">墨田区の町工場</p>
+      <h1>一個から、<br><span>ていねいに</span>つくります。</h1>
+      <p>切削・曲げ・溶接・仕上げまで。図面がなくても、まずはご相談ください。小さな部品ひとつから、近所の町工場として向き合います。</p>
+      <div class="btns">
+        <a class="btn btn-copper" href="#contact">お問い合わせ</a>
+        <a class="btn btn-line" href="#process">できる加工を見る</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="strength">
+    <div class="wrap">
+      <p class="sec-kicker">STRENGTH</p>
+      <h2>つむぎ金属工業の3つの強み</h2>
+      <div class="grid3">
+        <div class="card"><div class="no">01</div><h3>小さなロットでも受けます</h3><p>試作の1個、補修用の数個から。「この数で頼んでいいのかな」と迷わずにご相談ください。</p></div>
+        <div class="card"><div class="no">02</div><h3>図面がなくても相談にのります</h3><p>手書きのメモや、壊れた部品の現物からでも大丈夫。一緒に形を決めていきます。</p></div>
+        <div class="card"><div class="no">03</div><h3>近所なので打ち合わせに行けます</h3><p>近くの会社さんなら、こちらからうかがいます。現物を見ながら話すのがいちばん早いからです。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="alt">
+    <div class="wrap">
+      <p class="sec-kicker">PROCESS</p>
+      <h2>できる加工</h2>
+      <div class="grid4">
+        <div class="proc"><div class="icon" aria-hidden="true"></div><h3>切削</h3><p>金属のかたまりから、削って形をつくります。</p></div>
+        <div class="proc"><div class="icon" aria-hidden="true"></div><h3>曲げ</h3><p>板を曲げて、箱やカバーの形にします。</p></div>
+        <div class="proc"><div class="icon" aria-hidden="true"></div><h3>溶接</h3><p>部品どうしをつなぎ合わせます。</p></div>
+        <div class="proc"><div class="icon" aria-hidden="true"></div><h3>仕上げ</h3><p>バリ取りや磨きで、手ざわりを整えます。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="equip">
+    <div class="wrap">
+      <p class="sec-kicker">EQUIPMENT</p>
+      <h2>おもな設備</h2>
+      <ul class="equip">
+        <li>NC旋盤</li>
+        <li>フライス盤</li>
+        <li>プレスブレーキ（曲げ）</li>
+        <li>TIG溶接機</li>
+        <li>ボール盤</li>
+        <li>研磨機</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="company" class="alt">
+    <div class="wrap">
+      <p class="sec-kicker">COMPANY</p>
+      <h2>会社概要</h2>
+      <table>
+        <tr><th scope="row">会社名</th><td>つむぎ金属工業（架空の会社です）</td></tr>
+        <tr><th scope="row">所在地</th><td><span class="blank">ここに住所を入れる</span></td></tr>
+        <tr><th scope="row">電話</th><td><span class="blank">ここに電話番号を入れる</span></td></tr>
+        <tr><th scope="row">設立</th><td><span class="blank">ここに設立年を入れる</span></td></tr>
+        <tr><th scope="row">事業内容</th><td>金属部品の切削・曲げ・溶接・仕上げ加工</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <p class="sec-kicker">CONTACT</p>
+      <h2>お問い合わせ</h2>
+      <p>「こんなものは作れますか」というご相談だけでも大歓迎です。</p>
+      <div class="btns">
+        <a class="btn btn-copper" href="#contact">電話で相談する（作例のため番号はありません）</a>
+        <a class="btn btn-line" href="#contact">メールで相談する</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© つむぎ金属工業（架空）　｜　この作例は <a href="/samples/tsumugi-kinzoku.html">すみだAI教室がAIで作りました（作り方を見る）</a></footer>
+
+<div class="callbar"><a href="#contact">電話で相談する</a></div>
+</body>
+</html>

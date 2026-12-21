@@ -1,0 +1,87 @@
+---
+import Base, { type Props } from '../../layouts/Base.astro';
+import { SITE } from '../../site';
+import { samples, pageUrl, thumbUrl, absolute, fmtDate } from '../../lib/samples';
+
+const url = `${SITE.url}/samples/`;
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'AIで作ったサイトの作例', item: url },
+      ],
+    },
+    {
+      '@type': 'ItemList',
+      itemListElement: samples.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: absolute(pageUrl(s)), name: `${s.name}（架空）｜${s.industry}` })),
+    },
+  ],
+};
+const meta = {
+  title: 'AIで作ったサイトの作例｜すみだAI教室',
+  description: 'AIに頼んで作ったコーポレートサイトの作例集です。業種ごとに、使った指示文（プロンプト）と、直してもらったところをそのまま公開しています。会社はすべて架空です。',
+  path: '/samples/',
+  canonical: url,
+  og: {
+    type: 'website',
+    title: 'AIで作ったサイトの作例｜すみだAI教室',
+    description: 'AIに頼んで作ったコーポレートサイトの作例集。使った指示文（プロンプト）もそのまま公開しています。',
+    url,
+    image: samples.length ? absolute(thumbUrl(samples[0])) : `${SITE.url}/assets/og-image.png`,
+  },
+  jsonld: [JSON.stringify(graph, null, 2)],
+} satisfies Props;
+---
+<Base {...meta}>
+<div class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="パンくず">
+      <ol><li><a href="../">ホーム</a></li><li>AIで作ったサイトの作例</li></ol>
+    </nav>
+    <span class="kicker">作例</span>
+    <h1><span class="nb">AIで作った</span><span class="nb">サイトの作例</span></h1>
+    <p class="lead">AIに頼んで作ったコーポレートサイトを、業種ごとに1つずつ公開しています。<strong>使った指示文（プロンプト）と、あとから直してもらったところ</strong>もそのまま載せています。まねして、ご自分のサイトづくりに使ってください。</p>
+    <p class="note mt-md">作例の会社・住所・電話番号はすべて架空です。</p>
+  </div>
+</div>
+
+<section aria-labelledby="samples-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">作例の一覧</span>
+      <h2 id="samples-title">新しい順に {samples.length} 件</h2>
+    </div>
+    <div class="grid-3">
+      {samples.map((s) => (
+        <a class="post-card reveal" href={pageUrl(s).slice(1).replace('samples/', '')}>
+          <img src={thumbUrl(s)} alt={`${s.name}（架空）の作例サイトの画面`} width="1200" height="630" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line)">
+          <span class="cat cat-tsukuru">{s.industry}</span>
+          <h3>{s.name}（架空）</h3>
+          <p class="excerpt">{s.summary}</p>
+          <time datetime={s.date}>{fmtDate(s.date)}</time>
+          <span class="more">作り方とプロンプトを見る →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="alt" aria-labelledby="how-title">
+  <div class="wrap-narrow">
+    <div class="sec-head">
+      <span class="kicker">作り方</span>
+      <h2 id="how-title">どの作例も、同じ4つの手順で作っています</h2>
+    </div>
+    <ol>
+      <li><strong>載せることを書き出す</strong>：会社の強み、できること、連絡先など</li>
+      <li><strong>指示文を書いてAIに渡す</strong>：色や雰囲気、「作り話を入れない」決まりも書く</li>
+      <li><strong>できたものを見て、直してほしいところを伝える</strong>：スマホでも必ず見る</li>
+      <li><strong>事実を自分で入れて、公開する</strong>：住所・電話・実績はAIに作らせない</li>
+    </ol>
+    <p class="mt-md">公開までの流れは、ブログの<a class="text-link" href="../blog/ai-website-3jikan.html">AIで自分のWebサイトを3時間で公開する</a>にまとめています。講師と一緒に作りたい方は<a class="text-link" href="../course/web-seisaku.html">AIでWebサイト作成コース</a>（3時間・30,000円・パソコンが必要）へどうぞ。</p>
+  </div>
+</section>
+</Base>

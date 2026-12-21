@@ -116,6 +116,16 @@ for u in urls:
     if not url_to_file(u).exists(): problems.append(f'サイトマップのURLがビルドにない: {u}')
 
 # 2. 開催日のデータ
+# 作例（AIで作ったサンプルサイト）：本体・サムネイルがあること、架空の表示と noindex があること
+for smp in json.loads((ROOT / 'src/data/samples.json').read_text(encoding='utf-8')).get('samples', []):
+    sp = DIST / 'samples' / 'site' / smp['slug'] / 'index.html'
+    if not sp.exists():
+        problems.append(f"作例 {smp['slug']}: サイト本体がない（public/samples/site/{smp['slug']}/index.html）"); continue
+    sh = sp.read_text(encoding='utf-8')
+    if 'noindex' not in sh: problems.append(f"作例 {smp['slug']}: noindex がない（架空の会社が検索に出てしまう）")
+    if '架空' not in sh: problems.append(f"作例 {smp['slug']}: 「架空」の表示がない")
+    if not (DIST / 'assets' / 'samples' / f"{smp['slug']}.jpg").exists():
+        problems.append(f"作例 {smp['slug']}: サムネイルがない（node scripts/ops/make_sample_thumb.cjs）")
 ev = json.loads((ROOT / 'src/data/events.json').read_text(encoding='utf-8')).get('events', [])
 now = datetime.datetime.now(JST)
 past = [e for e in ev if datetime.datetime.fromisoformat(e['end']).replace(tzinfo=JST) < now]
