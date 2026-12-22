@@ -13,7 +13,7 @@ const body = raw.replace('<!--EVENTS-->', next.length
 // ブログ一覧の先頭（新しい順）から3本を「新しい記事」として出す。記事を足せば自動で入れ替わる
 const latest = latestCards(3, 'blog/');
 const bodyWithPosts = body.replace('<!--NEWPOSTS-->', latest.length
-  ? `<section class="alt" aria-labelledby="new-posts-title"><div class="wrap"><div class="sec-head"><span class="kicker">ブログ</span><h2 id="new-posts-title">新しい記事</h2></div><div class="grid-3">${latest.join('')}</div><p class="center mt-md"><a class="text-link" href="blog/">記事をすべて見る</a></p></div></section>`
+  ? `<section class="alt" aria-labelledby="new-posts-title"><div class="wrap"><div class="sec-head"><h2 id="new-posts-title">新しい記事</h2></div><div class="grid-3">${latest.join('')}</div><p class="center mt-md"><a class="text-link" href="blog/">記事をすべて見る</a></p></div></section>`
   : '');
 
 const meta = {
@@ -30,7 +30,6 @@ const meta = {
   "jsonld": [
     "{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"EducationalOrganization\",\n      \"@id\": \"https://sumida-ai.jp/#org\",\n      \"name\": \"すみだAI教室\",\n      \"alternateName\": [\"AIプロジェクトチーム\", \"墨田区のAI教室\", \"すみだAIきょうしつ\"],\n      \"url\": \"https://sumida-ai.jp/\",\n      \"description\": \"シニア（高齢者）向けのオンライン・出張AI教室。専門用語を使わず、ゆっくり、何度でも教えます。\",\n      \"areaServed\": [\n        {\"@type\": \"AdministrativeArea\", \"name\": \"東京都墨田区\"},\n        {\"@type\": \"AdministrativeArea\", \"name\": \"東京都\"},\n        {\"@type\": \"Country\", \"name\": \"日本（オンライン）\"}\n      ],\n      \"telephone\": \"+81-80-4885-5430\",\n      \"email\": \"naoxxx0320@gmail.com\",\n      \"knowsAbout\": [\"生成AI\", \"ChatGPT\", \"スマートフォン\", \"シニア向けデジタル教育\", \"詐欺対策\"]\n    },\n    {\n      \"@type\": \"WebSite\",\n      \"@id\": \"https://sumida-ai.jp/#website\",\n      \"url\": \"https://sumida-ai.jp/\",\n      \"name\": \"すみだAI教室\",\n      \"alternateName\": [\"すみだAIきょうしつ\", \"墨田区のAI教室\", \"AIプロジェクトチーム\"],\n      \"inLanguage\": \"ja\",\n      \"publisher\": {\"@id\": \"https://sumida-ai.jp/#org\"}\n    }\n  ]\n}"
   ],
-  "headExtra": "<style>\n/* ---- トップページだけで使う部分 ---- */\n.merit-note{margin-top:32px;background:var(--surface);border-radius:22px;padding:24px 28px;\n  box-shadow:0 4px 16px var(--shadow);border-left:6px solid var(--leaf)}\n.merit-note p{font-size:.99rem;line-height:1.9;color:var(--ink-soft)}\n.merit-note strong{color:var(--ink)}\n@media (max-width:620px){.merit-note{padding:22px 20px}}\n</style>",
   "path": "/"
 } satisfies Props;
 ---

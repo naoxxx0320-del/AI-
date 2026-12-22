@@ -130,6 +130,15 @@ ev = json.loads((ROOT / 'src/data/events.json').read_text(encoding='utf-8')).get
 now = datetime.datetime.now(JST)
 past = [e for e in ev if datetime.datetime.fromisoformat(e['end']).replace(tzinfo=JST) < now]
 future = [e for e in ev if e not in past]
+# 見出しの書体に、使っている文字がそろっているか（足りないとその字だけ別の書体になる）
+_font = set((ROOT / 'public/assets/fonts/maru-900.txt').read_text(encoding='utf-8'))
+_need = set()
+for _p in (ROOT / 'dist').rglob('*.html'):
+    if 'samples/site' in _p.as_posix(): continue
+    for _h in re.findall(r'<h[12][^>]*>(.*?)</h[12]>', _p.read_text(encoding='utf-8'), re.S):
+        _need |= {c for c in re.sub(r'<[^>]+>|&[a-z#0-9]+;', '', _h) if not c.isspace()}
+_miss = ''.join(sorted(_need - _font - set('→')))
+if _miss: problems.append(f'見出しの書体にない文字がある: {_miss}（python3 scripts/ops/make_font.py を実行する）')
 notes.append(f'開催日: これからの予定 {len(future)}件、終了 {len(past)}件（終了分は表示から自動で外れる。データからの削除は任意）')
 if not future: notes.append('開催日が1件もない。運営者から日程をもらえたら src/data/events.json に登録する')
 
