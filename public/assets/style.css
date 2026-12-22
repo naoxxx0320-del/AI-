@@ -700,7 +700,7 @@ input[name="botcheck"]{display:none}
 @media (max-width:28.75em){.site-header .bar{gap:8px}.brand{gap:7px}.brand-mark{width:36px;height:36px}
   .nav-toggle{padding:0 10px}.tel-btn{padding:0 13px}}
 
-@media (max-width:22em){p .nb,li .nb,td .nb{display:inline}.ticket{flex-direction:column}.ticket-link{flex:none;min-height:52px;border-left:0;border-top:2px dashed rgba(10,28,74,.45)}.ticket-link br{display:none}
+@media (max-width:22em){main .nb{display:inline}.ticket{flex-direction:column}.ticket-link{flex:none;min-height:52px;border-left:0;border-top:2px dashed rgba(10,28,74,.45)}.ticket-link br{display:none}
   .c-card,.p-card,.card{padding:22px 18px}.price{white-space:normal}}
 
 /* 余白の補助クラスは、後から書いた箱の margin に負けないよう最後に置き直す */
