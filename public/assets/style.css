@@ -9,7 +9,7 @@
 /* ---- 1. トークン ---- */
 :root{
   --paper:#FFFFFF;        /* 地 */
-  --paper-2:#F5F7FA;      /* 交互の節の地 */
+  --paper-2:#F7F4EF;      /* 交互の節の地。冷たい灰色でなく、温かみのある生成り */
   --surface:#FFFFFF;      /* 箱の地 */
   --ink:#15202E;          /* 本文 */
   --ink-soft:#44566B;     /* 補足 */
@@ -23,12 +23,12 @@
   --danger:#B3261E; --danger-soft:#FDECEA;   /* アクセントの塗りに載る文字 */
   --ok:#1E6B4F;
   --ok-soft:#E6F2EC;
-  --line:#DCE3EB;         /* 区切り線 */
-  --line-soft:#EBEFF4;
+  --line:#E3DED6;         /* 区切り線 */
+  --line-soft:#EFEBE5;
 
   --r-s:8px; --r:12px; --r-l:16px;
-  --sh:0 1px 2px rgba(21,32,46,.05), 0 6px 18px rgba(21,32,46,.06);
-  --sh-lift:0 2px 6px rgba(21,32,46,.07), 0 14px 32px rgba(21,32,46,.10);
+  --sh:0 1px 2px rgba(48,38,24,.04), 0 8px 24px rgba(48,38,24,.06);
+  --sh-lift:0 2px 6px rgba(48,38,24,.06), 0 16px 36px rgba(48,38,24,.10);
   --wrap:1160px;
   --tap:52px;             /* 押せる高さの下限 */
 
@@ -482,3 +482,65 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .ev-card h3 a{color:inherit}
 .ev-card .c-spec{margin-top:14px}
 .ev-card .c-spec{background:transparent;border:0;padding:0}
+
+
+/* ---- 22. やわらかい奥行き（2026-12 見直し） ----
+   参考：UI/UX Pro Max の「高齢の方向け」指針（落ち着いた青＋温かい中間色、
+   大きな文字、押しやすさ、紫やピンクのグラデーションは使わない）と
+   「Soft UI Evolution」（薄い影、角丸、200〜250msの控えめな動き）。
+   色の組み合わせと文字の大きさは変えず、平らすぎた面に奥行きを足す。 */
+
+/* 箱：薄い影をつけ、線は控えめに */
+.card,.p-card,.c-card,.uc,.post-card,.next-card,.v-card,.wcard,.step,.pc,
+details.faq,.t-facts,.table-wrap{box-shadow:var(--sh);border-color:var(--line-soft)}
+/* 押せる箱は、指やマウスを載せると少し浮く */
+.post-card,.next-card,.pc,.bub{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.post-card:hover,.next-card:hover,.pc:hover,.bub:hover{transform:translateY(-3px);box-shadow:var(--sh-lift)}
+
+/* 見出しの小さなラベルに短い線を添える */
+.sec-head .kicker::before,.kicker::before{content:"";display:inline-block;width:22px;height:2px;
+  margin-right:10px;vertical-align:middle;background:currentColor;border-radius:2px}
+
+/* ボタン：主ボタンに柔らかい影、載せると少し浮く */
+.btn{transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease}
+.btn-primary{box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 24%,transparent)}
+.btn-primary:hover,.tel-btn:hover{transform:translateY(-1px)}
+.btn-ghost,.btn.ghost{background:var(--surface)}
+.tel-btn{border-radius:999px;transition:background .2s ease,transform .2s ease}
+.bottombar a{border-radius:999px}
+
+/* トップの最初の画面：淡い青と生成りの光を敷く */
+.hero{background:
+  radial-gradient(55% 65% at 92% 12%,var(--accent-soft) 0%,transparent 70%),
+  radial-gradient(45% 55% at 0% 100%,var(--warm-soft) 0%,transparent 72%),
+  var(--paper)}
+.demo{box-shadow:var(--sh-lift);border-color:var(--line-soft);padding:26px}
+.demo-row:not(.ai) p{background:var(--paper-2);border-radius:var(--r) var(--r) var(--r) 4px;padding:12px 14px}
+.demo-row.ai p{border-radius:4px var(--r) var(--r) var(--r)}
+.offer{border:1px solid color-mix(in srgb,var(--warm) 18%,transparent)}
+
+/* 下層ページの見出し：上から淡い色が溶ける */
+.page-hero{background:linear-gradient(180deg,var(--paper-2) 0%,var(--paper) 100%);border-bottom-color:var(--line-soft)}
+
+/* 手順の番号を大きく */
+.step::before{width:42px;height:42px;font-size:1.05rem;
+  box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 22%,transparent)}
+
+/* 4枚の例は 3＋1 にならないよう 2×2 に */
+.ugrid:has(>:nth-child(4):last-child){grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+
+/* 申し込みの帯：同じ青の中で、ほんの少し濃淡をつける */
+.cta-band{background:linear-gradient(135deg,var(--accent) 0%,color-mix(in srgb,var(--accent) 82%,#061F3F) 100%)}
+.cta-band .btn-primary{box-shadow:0 6px 18px rgba(0,0,0,.18)}
+
+/* 記事の見出し：左の太い線で、どこから話が変わるかを見つけやすく */
+.article h2{border-bottom:none;border-left:6px solid var(--accent);padding:.15em 0 .15em .7em;
+  background:linear-gradient(90deg,var(--accent-soft),transparent 85%);border-radius:0 var(--r-s) var(--r-s) 0}
+.point,.article .point,.warn,.article .warn{border-left-width:5px}
+
+/* よくある質問：開いたものは縁を青に */
+details.faq[open]{border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+
+
+/* 余白の補助クラスは、後から書いた箱の margin に負けないよう最後に置き直す */
+.mt-md{margin-top:18px} .mt-lg{margin-top:32px}
