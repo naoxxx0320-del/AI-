@@ -2,33 +2,39 @@
 /* ============================================================
    すみだAI教室 — デザインシステム
    「AIを、もっと身近に。大人のための、やさしい学び。」
-   白とオフホワイトの地、濃紺の本文、深い青のアクセント。
-   余白・見出し・区切り線で整理し、影と装飾は最小限にする。
+   隅田川の花火の夜が主題。夜空の藍、花火の金と朱、白い地。
+   絵は public/assets/art/（scripts/ops/make_art.py ほか自作）。
    ============================================================ */
+
+/* 見出しの書体。使う文字だけに絞った約90KB（scripts/ops/make_font.py） */
+@font-face{font-family:"Maru";src:url(fonts/maru-900.woff2) format("woff2");font-weight:900;font-display:swap}
 
 /* ---- 1. トークン ---- */
 :root{
   --paper:#FFFFFF;        /* 地 */
-  --paper-2:#F7F4EF;      /* 交互の節の地。冷たい灰色でなく、温かみのある生成り */
+  --paper-2:#EDF4FF;      /* 交互の節の地。川の水の色 */
   --surface:#FFFFFF;      /* 箱の地 */
-  --ink:#15202E;          /* 本文 */
-  --ink-soft:#44566B;     /* 補足 */
-  --ink-faint:#5A6879;    /* 注記 */
-  --accent:#0F4C96;       /* 深い青。塗りと見出しの差し色 */
-  --accent-ink:#0B3C78;   /* 淡い地に文字として置く青 */
-  --accent-soft:#E9F0FA;  /* 青の淡い面 */
-  --warm:#A8501B;         /* 体験料金など、少量の温かみ */
-  --warm-soft:#FBF0E8;
+  --ink:#0F1D3D;          /* 本文 */
+  --ink-soft:#3D4E70;     /* 補足 */
+  --ink-faint:#55648A;    /* 注記 */
+  --accent:#17408A;       /* 深い青。塗りと見出しの差し色 */
+  --accent-ink:#123470;   /* 淡い地に文字として置く青 */
+  --accent-soft:#DFEBFF;  /* 青の淡い面 */
+  --warm:#B8351A;         /* 体験料金など、少量の温かみ */
+  --warm-soft:#FFEDE6;
   --on-accent:#FFFFFF;
   --danger:#B3261E; --danger-soft:#FDECEA;   /* アクセントの塗りに載る文字 */
   --ok:#1E6B4F;
   --ok-soft:#E6F2EC;
-  --line:#E3DED6;         /* 区切り線 */
-  --line-soft:#EFEBE5;
+  --line:#CFDCEF;         /* 区切り線 */
+  --line-soft:#E2EAF6;
+
+  --night:#0A1C4A; --gold:#FFC94D; --cta:#C9371A; --cta-h:#A92B12;
+  --display:"Maru","Hiragino Maru Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP",Meiryo,sans-serif;
 
   --r-s:8px; --r:12px; --r-l:16px;
-  --sh:0 1px 2px rgba(48,38,24,.04), 0 8px 24px rgba(48,38,24,.06);
-  --sh-lift:0 2px 6px rgba(48,38,24,.06), 0 16px 36px rgba(48,38,24,.10);
+  --sh:0 1px 2px rgba(15,29,61,.04), 0 8px 24px rgba(15,29,61,.06);
+  --sh-lift:0 2px 6px rgba(15,29,61,.06), 0 16px 36px rgba(15,29,61,.10);
   --wrap:1160px;
   --tap:52px;             /* 押せる高さの下限 */
 
@@ -483,64 +489,219 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .ev-card .c-spec{margin-top:14px}
 .ev-card .c-spec{background:transparent;border:0;padding:0}
 
+/* ============================================================
+   22. 花火の夜（2026-12 デザイン刷新）
+   ============================================================ */
+h1,h2,.brand-name,.foot-brand{font-family:var(--display);font-weight:900;letter-spacing:.01em;font-feature-settings:"palt"}
+.sec-head h2,.sec-head h1,.how h2,.host h2,.honest h2{font-size:clamp(1.75rem,4.2vw,2.75rem);line-height:1.35}
+.article h2,.post-card h2,.next-card h2{letter-spacing:.01em}
 
-/* ---- 22. やわらかい奥行き（2026-12 見直し） ----
-   参考：UI/UX Pro Max の「高齢の方向け」指針（落ち着いた青＋温かい中間色、
-   大きな文字、押しやすさ、紫やピンクのグラデーションは使わない）と
-   「Soft UI Evolution」（薄い影、角丸、200〜250msの控えめな動き）。
-   色の組み合わせと文字の大きさは変えず、平らすぎた面に奥行きを足す。 */
+/* 夜の面：中の色をまとめて「暗い地」用に差し替える */
+.night,.page-hero,.cta-band,.site-footer{
+  --paper:#0A1C4A; --paper-2:#122A62; --surface:#16306C; --ink:#FFFFFF; --ink-soft:#D5E1F8; --ink-faint:#B4C5E8;
+  --accent:#9CC4FF; --accent-ink:#BBD6FF; --accent-soft:#21407F; --on-accent:#0A1C4A;
+  --warm:#FFC94D; --warm-soft:#2A2F55; --line:#3B5796; --line-soft:#2A4480;
+  background-color:var(--night);color:var(--ink)}
 
-/* 箱：薄い影をつけ、線は控えめに */
-.card,.p-card,.c-card,.uc,.post-card,.next-card,.v-card,.wcard,.step,.pc,
-details.faq,.t-facts,.table-wrap{box-shadow:var(--sh);border-color:var(--line-soft)}
-/* 押せる箱は、指やマウスを載せると少し浮く */
-.post-card,.next-card,.pc,.bub{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
-.post-card:hover,.next-card:hover,.pc:hover,.bub:hover{transform:translateY(-3px);box-shadow:var(--sh-lift)}
+/* ボタン：申し込みは、どのページでも朱色 */
+.btn,.tel-btn,.bottombar a{border-radius:999px;transition:background-color .15s,border-color .15s,color .15s}
+.btn-primary,.tel-btn,.bottombar .c1,.pc .go,.cta-band .btn-primary{background:var(--cta);color:#fff}
+.btn-primary:hover,.tel-btn:hover,.cta-band .btn-primary:hover{background:var(--cta-h)}
+.btn-ghost,.btn.ghost{border-color:var(--accent);background:var(--surface)}
+.night .btn-ghost,.cta-band .btn-ghost{background:rgba(10,28,74,.55);color:#fff;border-color:#fff}
+.night .btn-ghost:hover,.cta-band .btn-ghost:hover{background:#fff;color:#0A1C4A;border-color:#fff}
+.btn-lg{min-height:62px;font-size:1.12rem}
 
-/* 見出しの小さなラベルに短い線を添える */
-.sec-head .kicker::before,.kicker::before{content:"";display:inline-block;width:22px;height:2px;
-  margin-right:10px;vertical-align:middle;background:currentColor;border-radius:2px}
+/* トップの最初の画面 */
+.hero.night{position:relative;overflow:hidden;padding:0;display:grid;align-items:center;
+  min-height:clamp(660px,49vw,900px)}
+.hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 100%}
+.hero .wrap{position:relative;padding:clamp(40px,4vw,64px) 0 clamp(110px,11vw,190px)}
+.hero-text{max-width:min(37rem,46vw)}
+.hero .kicker{color:var(--gold);letter-spacing:.04em;font-size:1rem;margin:0}
+.hero h1{font-size:clamp(2.15rem,4.5vw,3.9rem);line-height:1.28;margin-top:12px}
+.hero .lead{color:#E6EEFF;max-width:29em}
+.hero .note{color:#E6EEFF}
 
-/* ボタン：主ボタンに柔らかい影、載せると少し浮く */
-.btn{transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease}
-.btn-primary{box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 24%,transparent)}
-.btn-primary:hover,.tel-btn:hover{transform:translateY(-1px)}
-.btn-ghost,.btn.ghost{background:var(--surface)}
-.tel-btn{border-radius:999px;transition:background .2s ease,transform .2s ease}
-.bottombar a{border-radius:999px}
+/* 体験の券 */
+.ticket{--n:11px;display:flex;align-items:stretch;margin-top:26px;color:#0A1C4A;text-decoration:none;max-width:33rem;
+  background:var(--gold);border-radius:14px;
+  -webkit-mask:radial-gradient(circle var(--n) at calc(100% - 11.5rem) 0,#0000 98%,#000) top/100% 51% no-repeat,
+    radial-gradient(circle var(--n) at calc(100% - 11.5rem) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle var(--n) at calc(100% - 11.5rem) 0,#0000 98%,#000) top/100% 51% no-repeat,
+    radial-gradient(circle var(--n) at calc(100% - 11.5rem) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.ticket-main{flex:1;padding:14px 18px 14px 24px;display:flex;flex-direction:column;justify-content:center}
+.ticket-k{font-weight:700;font-size:.98rem;line-height:1.5}
+.ticket-v{font-weight:700;font-size:1.1rem;line-height:1.1;font-family:var(--display);white-space:nowrap}
+.ticket-v b{font-size:2.9rem;font-weight:900;margin-right:2px;font-variant-numeric:tabular-nums}
+.ticket-v .sep{margin:0 10px;opacity:.5}
+.ticket-link{flex:0 0 11.5rem;display:grid;place-items:center;text-align:center;padding:12px;color:#0A1C4A;
+  font-weight:700;font-size:.98rem;line-height:1.6;text-underline-offset:4px;text-decoration:underline;
+  border-left:2px dashed rgba(10,28,74,.45)}
+.ticket:hover .ticket-link,.ticket-link:hover{text-decoration-thickness:3px}
+.ticket-link:focus-visible{outline-color:#0A1C4A;outline-offset:-6px}
+.ticket-wide{max-width:none;margin:0 0 26px}
+.ticket-wide .ticket-main{flex-direction:row;align-items:center;justify-content:space-between;gap:8px 24px;padding:20px 30px;flex-wrap:wrap}
+.ticket-wide .ticket-k{font-size:1.25rem}
+.ticket-wide small{display:block;font-size:.95rem;font-weight:500}
+.ticket-wide .ticket-v b{font-size:3.6rem}
 
-/* トップの最初の画面：淡い青と生成りの光を敷く */
-.hero{background:
-  radial-gradient(55% 65% at 92% 12%,var(--accent-soft) 0%,transparent 70%),
-  radial-gradient(45% 55% at 0% 100%,var(--warm-soft) 0%,transparent 72%),
-  var(--paper)}
-.demo{box-shadow:var(--sh-lift);border-color:var(--line-soft);padding:26px}
-.demo-row:not(.ai) p{background:var(--paper-2);border-radius:var(--r) var(--r) var(--r) 4px;padding:12px 14px}
-.demo-row.ai p{border-radius:4px var(--r) var(--r) var(--r)}
-.offer{border:1px solid color-mix(in srgb,var(--warm) 18%,transparent)}
+/* こう頼むと、こう返ってきます */
+.talk{display:grid;grid-template-columns:1fr 1fr;border-radius:24px;overflow:hidden;background:var(--accent-soft)}
+.talk-pic{display:flex;flex-direction:column;background:#17408A;color:#fff}
+.talk-pic img{width:100%;flex:1;min-height:0;object-fit:cover;display:block}
+.talk-cap{padding:22px 30px 26px}
+.talk-cap h3{font-size:1.4rem;margin:10px 0 6px}
+.talk-cap .tag{background:var(--gold);color:#0A1C4A}
+.talk-log{padding:clamp(24px,3.4vw,46px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.say .who{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px;color:var(--ink-soft)}
+.say p{padding:18px 22px;border-radius:22px;font-size:1.08rem;line-height:1.85}
+.say.you{padding-left:9%}.say.you .who{text-align:right}
+.say.you p{background:#17408A;color:#fff;border-bottom-right-radius:5px}
+.say.ai{padding-right:9%}.say.ai p{background:var(--surface);border-top-left-radius:5px}
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,38px);margin-top:clamp(30px,4vw,48px)}
+.use img{width:100%;border-radius:20px;display:block;margin-bottom:18px}
+.use h3{font-size:1.22rem;margin:10px 0 12px}
+.use q{display:block;quotes:"「" "」";font-weight:700;color:var(--accent-ink);background:var(--accent-soft);
+  padding:13px 18px;border-radius:16px 16px 16px 4px;line-height:1.7}
+.use q::before{content:open-quote}.use q::after{content:close-quote}
+.use p{color:var(--ink-soft);margin-top:12px;font-size:1rem}
 
-/* 下層ページの見出し：上から淡い色が溶ける */
-.page-hero{background:linear-gradient(180deg,var(--paper-2) 0%,var(--paper) 100%);border-bottom-color:var(--line-soft)}
+/* 正直にお伝えします */
+.honest{background:var(--gold);color:#0A1C4A;padding:clamp(40px,5vw,64px) 0}
+.honest .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 48px;align-items:center}
+.honest p{font-size:1.1rem;line-height:1.95}
+.honest h2{font-size:clamp(1.6rem,3.4vw,2.3rem)}
 
-/* 手順の番号を大きく */
-.step::before{width:42px;height:42px;font-size:1.05rem;
-  box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 22%,transparent)}
+/* 教え方 */
+.how{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px 48px}
+.how h2 .nb{display:block}
+.how-list>div{padding:26px 0;border-top:2px solid var(--line)}
+.how-list>div:first-child{padding-top:4px;border-top:0}
+.how-list h3{font-size:1.3rem;color:var(--accent-ink);margin-bottom:8px}
+.how-list p{color:var(--ink-soft)}
 
-/* 4枚の例は 3＋1 にならないよう 2×2 に */
-.ugrid:has(>:nth-child(4):last-child){grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+/* 受講方法 */
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px)}
+.way{background:var(--surface);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.way>img{width:100%;display:block}
+.way-in{padding:26px clamp(20px,2.6vw,34px) 32px;display:flex;flex-direction:column;flex:1}
+.way h3{font-size:1.6rem;margin-bottom:8px}
+.way dl{margin:0 0 22px}
+.way dl>div{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.way dt{color:var(--ink-faint);font-size:.95rem}.way dd{margin:0;font-weight:700}
+.way-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto}
 
-/* 申し込みの帯：同じ青の中で、ほんの少し濃淡をつける */
-.cta-band{background:linear-gradient(135deg,var(--accent) 0%,color-mix(in srgb,var(--accent) 82%,#061F3F) 100%)}
-.cta-band .btn-primary{box-shadow:0 6px 18px rgba(0,0,0,.18)}
+/* 講師 */
+.host{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(26px,5vw,72px);align-items:center}
+.host img{width:100%;border-radius:24px;display:block}
+.host-nm{font-family:var(--display);font-weight:900;font-size:2rem;line-height:1.4;margin-top:24px}
+.host-nm span{display:block;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;font-size:1rem;font-weight:700;color:var(--accent-ink)}
+.host ul{margin:12px 0 26px;padding-left:1.3em;line-height:2}
+.host li::marker{color:var(--cta)}
 
-/* 記事の見出し：左の太い線で、どこから話が変わるかを見つけやすく */
-.article h2{border-bottom:none;border-left:6px solid var(--accent);padding:.15em 0 .15em .7em;
-  background:linear-gradient(90deg,var(--accent-soft),transparent 85%);border-radius:0 var(--r-s) var(--r-s) 0}
-.point,.article .point,.warn,.article .warn{border-left-width:5px}
+/* 手順の番号は、屋形船の提灯 */
+.steps{gap:clamp(22px,3vw,38px)}
+.step{background:none;border:0;border-radius:0;padding:0}
+.step::before{width:54px;height:58px;border-radius:46%;background:
+    linear-gradient(#0A1C4A,#0A1C4A) top/24px 6px no-repeat,linear-gradient(#0A1C4A,#0A1C4A) bottom/24px 6px no-repeat,var(--cta);
+  color:#fff;font-family:var(--display);font-size:1.45rem;font-weight:900;margin-bottom:16px}
+.step h3{font-size:1.25rem}.step p{font-size:1rem}
 
-/* よくある質問：開いたものは縁を青に */
-details.faq[open]{border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+/* 箱と一覧 */
+.card,.p-card,.c-card,.uc,.next-card,.v-card,.wcard,.post-card,.pc{border-radius:20px;border-color:var(--line)}
+.alt .card,.alt .p-card,.alt .c-card,.alt .post-card,.alt .pc{border-color:transparent}
+.post-card,.pc,.bub,.next-card{transition:border-color .15s,background-color .15s}
+.post-card:hover,.pc:hover,.next-card:hover{border-color:var(--accent);transform:none;box-shadow:none}
+.post-card .cat{align-self:flex-start}
+.table-wrap{border-radius:20px}
+td[data-label="料金"]{font-weight:700;white-space:nowrap}
+.kicker{letter-spacing:.04em;font-size:.95rem}
 
+/* 下層ページの見出し：夜空に花火 */
+.page-hero{position:relative;overflow:hidden;border-bottom:0;padding:clamp(34px,5vw,64px) 0 clamp(38px,5vw,68px)}
+.page-hero:not(.photo-hero)::before{content:"";position:absolute;right:max(-40px,calc(50% - 700px));top:50%;width:560px;height:325px;
+  transform:translateY(-50%);background:url(art/hanabi.svg) center/contain no-repeat}
+.page-hero>.wrap,.page-hero>.wrap-narrow,.page-hero>.article{position:relative}
+.page-hero h1{font-size:clamp(1.8rem,4.2vw,2.9rem);line-height:1.38}
+.page-hero .kicker{color:var(--gold)}
+.breadcrumb li+li::before{color:var(--ink-faint)}
+@media (min-width:62em){.page-hero:not(.photo-hero) :is(h1,.lead){max-width:19em}.page-hero:not(.photo-hero) .lead{max-width:36em}}
+
+/* 墨田区のページ：写真を額に入れて右に。元の写真の四隅の白い部分は枠の外に出す */
+.photo-hero .ph-art{position:relative;overflow:hidden;border-radius:24px;width:min(1160px,92vw);height:clamp(260px,62vw,420px);margin:0 auto 26px}
+.ph-art img{position:absolute;right:-1%;top:0;width:122%;max-width:none;height:auto;transform:translateY(-3.6%)}
+@media (min-width:52em){.photo-hero{display:grid;align-items:center;min-height:620px}
+  .photo-hero .ph-art{position:absolute;top:36px;bottom:36px;right:max(4vw,calc(50% - 580px));width:clamp(280px,30vw,370px);height:auto;margin:0}
+  .photo-hero :is(h1,.lead){max-width:min(35rem,54vw)}}
+
+/* コースの札 */
+a.c-card{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:border-color .15s}
+a.c-card:hover{border-color:var(--accent)}
+.c-card .chip{min-height:32px;font-size:.85rem;padding:0 12px}
+.c-card h3{font-size:1.3rem;margin-top:14px}
+.c-card ul{padding-left:1.2em;margin:12px 0 18px;line-height:1.75}
+.c-card li::marker{color:var(--cta)}
+.c-card .price{font-family:var(--display);font-size:2.3rem;font-weight:900;margin-top:auto;flex-wrap:wrap}
+.c-card .c-more{margin-top:8px;color:var(--accent-ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.c-card.feature .c-tag{background:var(--cta);color:#fff}
+@media (min-width:64em){.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid-3:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 申し込みフォーム */
+fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}
+legend{padding:0;font-weight:700;margin-bottom:10px}
+form>div{margin-bottom:22px}
+.choice{margin:0}
+.info-row .t{display:block;font-size:.92rem;color:var(--ink-faint);line-height:1.5}
+.info-row .d{font-weight:700;font-size:1.1rem;overflow-wrap:anywhere}
+.info-row .ic svg{width:22px;height:22px}
+input[name="botcheck"]{display:none}
+.pc .go{border-radius:999px}
+
+/* 申し込みの帯：両側に花火 */
+.cta-band{background:url(art/hanabi-still.svg) left -230px center/560px no-repeat,url(art/hanabi-still.svg) right -190px center/560px no-repeat,#0A1C4A}
+.cta-band h2{color:#fff;font-size:clamp(1.8rem,4.4vw,3rem)}
+.cta-band p,.cta-band .sub{color:#E6EEFF}
+
+/* フッター */
+.site-footer{border-top:1px solid var(--line)}
+.site-footer .foot-links a:hover{color:#fff}
+.foot-brand{font-size:1.3rem}
+
+/* 記事 */
+.article h2{border-bottom:0;padding:0;font-size:1.65rem;line-height:1.45;margin-top:2.2em}
+.point,.article .point,.warn,.article .warn{border-left:0;border-radius:16px;padding:20px 24px}
+
+@media (max-width:64em){
+  /* 絵を上に、文字は川の深い藍の上に */
+  .hero.night{display:block;min-height:0;background:#081740}
+  .hero-art{position:static;display:block;height:clamp(215px,48vw,420px)}
+  .hero .wrap{padding:22px 0 44px}
+  .hero-text{max-width:40rem}
+  .hero h1{font-size:clamp(2.05rem,8.6vw,3.4rem);margin-top:6px}
+  .talk,.honest .wrap,.how,.host{grid-template-columns:minmax(0,1fr)}
+  .uses{grid-template-columns:minmax(0,1fr)}
+  .how h2 .nb{display:inline-block}
+  .page-hero:not(.photo-hero)::before{width:280px;height:163px;right:-128px;top:-44px;transform:none;opacity:.55}
+  .cta-band{background-size:360px;background-position:left -190px top 20px,right -170px bottom 20px}
+}
+@media (min-width:40em) and (max-width:64em){.use{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:26px;align-content:start}
+  .use img{grid-row:1/span 4;margin:0}.use .tag{justify-self:start}}
+@media (max-width:47.5em){.ways{grid-template-columns:minmax(0,1fr)}
+  .cta-band{background-image:none}
+  .ticket{--c:9rem;-webkit-mask:none;mask:none}.ticket-main{padding:12px 10px 12px 18px}.ticket-link{flex-basis:8.6rem;font-size:.9rem;padding:10px 8px}
+  .ticket-v b{font-size:2.35rem}.ticket-v .sep{margin:0 5px}
+  .ticket-wide{flex-direction:column}.ticket-wide .ticket-link{flex:none;border-left:0;border-top:2px dashed rgba(10,28,74,.45);min-height:52px}
+  .way dl>div{grid-template-columns:minmax(0,1fr);gap:0}
+  .way-links .btn{width:100%;padding-inline:14px}}
+
+.rel-links{padding-bottom:30px}
+@media (max-width:28.75em){.site-header .bar{gap:8px}.brand{gap:7px}.brand-mark{width:36px;height:36px}
+  .nav-toggle{padding:0 10px}.tel-btn{padding:0 13px}}
+
+@media (max-width:22em){main .nb{display:inline}.ticket{flex-direction:column}.ticket-link{flex:none;min-height:52px;border-left:0;border-top:2px dashed rgba(10,28,74,.45)}.ticket-link br{display:none}
+  .c-card,.p-card,.card{padding:22px 18px}.price{white-space:normal}}
 
 /* 余白の補助クラスは、後から書いた箱の margin に負けないよう最後に置き直す */
 .mt-md{margin-top:18px} .mt-lg{margin-top:32px}

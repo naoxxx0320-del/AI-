@@ -57,6 +57,8 @@ GitHub の操作（プルリクエストの作成・CIの確認・マージ）�
   3. 画面で見て、直したいところを1〜2個、ふつうの言葉の依頼として直す。直した依頼と理由を記録する
   4. `src/data/samples.json` に1件足す（prompt・revisions は実際に使ったものだけ）。`node scripts/ops/make_sample_thumb.cjs` でサムネイルを作る。サイトマップに `/samples/<slug>.html` を足し、`/samples/` の lastmod を今日にする
   5. 作例サイト・説明ページ・一覧を、明るい・暗い表示、375・768・1440pxで確かめる。`samples-plan.md` の「公開済み」に移す
+- 見出し（h1・h2）に新しい漢字が増えると `check_site.py` が「見出しの書体にない文字」と知らせる。そのときは `pip install fonttools brotli && python3 scripts/ops/make_font.py` で書体を作り直し、もう一度ビルドする。
+- 見た目の軸は「隅田川の花火の夜」（藍・金・朱・白）。絵は `scripts/ops/make_art.py` と `public/assets/art/`。特定の建物や商標の形は描かない。申し込みのボタンはどのページでも朱色。
 - 改善は小さく、1つずつ。見た目を変えるときは、明るい表示・暗い表示、画面幅375・768・1440pxで確かめる。
 - サイトマップの `lastmod` は、本文を変えたページだけ今日の日付にする。
 
