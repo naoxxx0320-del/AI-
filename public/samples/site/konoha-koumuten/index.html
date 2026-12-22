@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>このは工務店（架空）｜作例｜すみだAI教室</title>
+<meta name="description" content="すみだAI教室がAIで作った会社のサイトの作例です。このは工務店は架空の会社です。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  :root{--green:#1C4736;--deep:#12332A;--leaf:#7FB069;--wood:#D9A561;--bark:#8A5429;--pale:#EAF1E4;--ink:#1B2A23;--soft:#4A5C52;--white:#fff}
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+  body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;background:var(--white);color:var(--ink);line-height:1.85;font-size:18px;word-break:auto-phrase;overflow-wrap:break-word}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--wood);outline-offset:3px}
+  .demo-bar{background:#FFF3C4;color:#5A4500;text-align:center;font-size:15px;padding:10px 16px}
+  .demo-bar a{font-weight:700}
+  .wrap{width:min(1120px,100% - 40px);margin:0 auto}
+  h1,h2,h3{line-height:1.4;font-weight:800;text-wrap:balance}
+  h2{font-size:clamp(27px,4.2vw,40px);margin-bottom:34px}
+  .top{background:var(--green);color:#fff;overflow:hidden}
+  .head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;letter-spacing:.06em}
+  .logo svg{width:34px;height:34px}
+  nav a{margin-left:26px;text-decoration:none;font-size:17px;display:inline-block;padding:8px 0}
+  nav a:hover{text-decoration:underline;text-underline-offset:6px}
+  .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px;align-items:center;padding:26px 0 0}
+  h1{font-size:clamp(30px,3.7vw,44px);line-height:1.42}
+  h1 span{display:block}
+  .hero p{color:#DDE9DF;margin:20px 0 28px;max-width:26em}
+  .btn{display:inline-flex;align-items:center;min-height:58px;padding:12px 32px;border-radius:10px;background:var(--wood);color:#2A1807;font-weight:800;text-decoration:none;font-size:19px}
+  .btn:hover{background:#E8BB7E}
+  .house{display:block;width:100%;height:auto}
+  .band{padding:clamp(60px,8vw,100px) 0}
+  .menu{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px}
+  .menu{counter-reset:m}
+  .menu li{counter-increment:m;border-top:3px solid var(--green);padding:20px 0 34px;display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:14px}
+  .menu li::before{content:counter(m);width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;font-size:22px;font-weight:800;display:grid;place-items:center}
+  .menu p{grid-column:2}
+  .hint{margin:-22px 0 26px;color:var(--soft)}
+  .menu h3{align-self:center;font-size:23px;margin-bottom:6px}
+  .menu p{color:var(--soft)}
+  .care{background:var(--pale)}
+  .care .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:30px 60px}
+  .care dl>div{padding:22px 0;border-bottom:1px solid #BFD0B9}
+  .care dl>div:first-child{padding-top:4px}
+  .care dt{font-size:22px;font-weight:800;color:var(--green)}
+  .care dd{margin:4px 0 0;color:var(--soft)}
+  .flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:f}
+  .flow li{counter-increment:f;background:var(--wood);padding:22px 22px 26px;border-radius:6px;color:#2A1807;background-image:repeating-radial-gradient(ellipse 160% 34% at 30% 115%,#0000 0 13px,rgba(138,84,41,.22) 14px 16px)}
+  .flow li::before{content:counter(f);display:block;font-size:44px;font-weight:800;line-height:1.1}
+  .flow h3{font-size:22px;margin:6px 0}
+  .flow p{font-size:17px;line-height:1.75}
+  .info{background:var(--deep);color:#fff}
+  .info dl>div{display:grid;grid-template-columns:12em minmax(0,1fr);gap:4px 20px;padding:18px 0;border-bottom:1px solid #35594C}
+  .info dt{color:#BFD6C5}.info dd{margin:0}
+  .blank{display:inline-block;border:2px dashed #8FB59C;border-radius:6px;padding:2px 14px;color:#E4F0E6}
+  footer{background:var(--deep);color:#CFE0D3;text-align:center;font-size:15px;padding:10px 20px 34px}
+  @media (max-width:860px){
+    nav{display:none}
+    h1{font-size:min(8.6vw,50px)}
+    .hero,.care .wrap{grid-template-columns:minmax(0,1fr)}
+    .menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+    .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:560px){
+    .menu,.flow{grid-template-columns:minmax(0,1fr)}
+    .btn{width:100%;justify-content:center}
+    .info dl>div{grid-template-columns:minmax(0,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="demo-bar">これは<a href="/samples/">すみだAI教室の作例</a>です。「このは工務店」は架空の会社で、住所・電話番号もありません。</div>
+
+<div class="top">
+  <header class="wrap head">
+    <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#7FB069" d="M6 34C2 14 16 4 36 4c1 20-8 33-27 30z"/><path stroke="#1C4736" stroke-width="2.600" fill="none" stroke-linecap="round" d="M5 37C12 24 20 16 29 11M15 24V14M20 19h9"/></svg>このは工務店</div>
+    <nav aria-label="ページ内のメニュー"><a href="#menu">頼めること</a><a href="#care">大切にしていること</a><a href="#flow">工事の流れ</a><a href="#info">会社の情報</a></nav>
+  </header>
+  <main class="wrap hero">
+    <div>
+      <h1><span>長く住む家だから、</span><span>気になる所から直す。</span></h1>
+      <p>台所の使いにくさ、廊下の段差、窓のすきま風。家の困りごとを、小さな修理から引き受ける町の工務店です。</p>
+      <a class="btn" href="#menu">頼めることを見る</a>
+    </div>
+    <svg class="house" viewBox="0 0 700 600" role="img" aria-label="縦に切って中の部屋が見える家の絵。2階に寝室と和室、1階に台所、お風呂、手すりのある玄関があり、直せる場所に1から6の番号が付いています">
+      <circle cx="590" cy="96" r="44" fill="#F2D479"/>
+      <path fill="#2C6049" d="M-20 560Q80 440 190 520T420 500t300 40v80H-20z"/>
+      <path fill="#0F2C23" d="M-20 556h740v44H-20z"/>
+      <!-- 壁 -->
+      <path fill="#8A5429" d="M96 250h508v310H96z"/>
+      <!-- 屋根裏 -->
+      <path fill="#6B3F1D" d="M350 62L614 250H86z"/><path fill="#C98F4C" d="M350 100L556 246H144z"/>
+      <path stroke="#8A5429" stroke-width="11" fill="none" d="M350 100v146M350 160l-104 86M350 160l104 86"/>
+      <path fill="#12332A" d="M350 34L660 254l-22 24L350 74 62 278l-22-24z"/><path fill="#2C6049" d="M350 34L660 254l-8 9L350 50 48 263l-8-9z"/>
+      <path fill="#A9B7AE" d="M498 96h40v74l-40-28z"/>
+      <!-- 2階 寝室 -->
+      <path fill="#F3E3C4" d="M108 262h236v134H108z"/>
+      <path fill="#BFE0EC" d="M136 284h66v58h-66z"/><path fill="none" stroke="#8A5429" stroke-width="6" d="M136 284h66v58h-66zM169 284v58"/>
+      <path fill="#8A5429" d="M212 330h12v66h-12zM322 356h10v40h-10z"/><path fill="#fff" d="M224 352h100v28H224z"/><path fill="#7FB069" d="M254 348h70q8 0 8 8v24h-78z"/><rect x="226" y="340" width="30" height="16" rx="7" fill="#fff"/>
+      <path stroke="#8A5429" stroke-width="3" d="M286 262v22"/><path fill="#F2D479" d="M270 300q0-18 16-18t16 18z"/>
+      <!-- 2階 和室 -->
+      <path fill="#E9D8AE" d="M356 262h236v134H356z"/><path fill="#9DB36B" d="M356 382h236v14H356z"/><path stroke="#6F8646" stroke-width="3" d="M434 382v14M513 382v14"/>
+      <path fill="#FFFBEF" d="M372 280h104v102H372z"/><path fill="none" stroke="#8A5429" stroke-width="4" d="M372 280h104v102H372zM424 280v102M372 306h104M372 332h104M372 358h104M398 280v102M450 280v102"/>
+      <path fill="#8A5429" d="M494 350h84v7h-84zM502 357h7v25h-7zM563 357h7v25h-7z"/><path fill="#3F7F9B" d="M527 334h18v10q0 6-6 6h-6q-6 0-6-6z"/>
+      <path fill="#fff" d="M520 276h32v48h-32z"/><path stroke="#1C4736" stroke-width="3.500" stroke-linecap="round" d="M536 284v30M529 292h14M530 303h12"/>
+      <!-- 1階 台所 -->
+      <path fill="#F8EDD6" d="M108 408h196v140H108z"/><path fill="#fff" d="M108 440h196v40H108z"/><path stroke="#DCCDAE" stroke-width="2" d="M108 460h196M140 440v40M172 440v40M204 440v40M236 440v40M268 440v40"/>
+      <path fill="#1C4736" d="M108 486h196v62H108z"/><path fill="#D9A561" d="M104 480h200v9H104z"/><path stroke="#0F2C23" stroke-width="3" d="M158 489v59M210 489v59M258 489v59"/>
+      <path fill="none" stroke="#7D8C86" stroke-width="6" stroke-linecap="round" d="M150 480v-24q0-10 10-10t10 10v5"/>
+      <path fill="#B8452B" d="M216 456h46v24h-46z"/><path stroke="#B8452B" stroke-width="5" stroke-linecap="round" d="M208 462h62"/><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" d="M232 448q-6-7 0-14M246 448q-6-7 0-14"/>
+      <path fill="#C98F4C" d="M116 412h92v22h-92z"/><path stroke="#8A5429" stroke-width="3" d="M162 412v22"/>
+      <!-- 1階 お風呂 -->
+      <path fill="#CDE8EE" d="M316 408h132v140H316z"/><path stroke="#AFD4DD" stroke-width="2" d="M316 436h132M316 464h132M316 492h132M349 408v140M382 408v140M415 408v140"/>
+      <path fill="#fff" d="M326 500h112v32q0 16-16 16h-80q-16 0-16-16z"/><path fill="#8CCBDB" d="M334 500h96v9h-96z"/>
+      <circle cx="362" cy="478" r="15" fill="#F2CFB2"/><path fill="#D5D9DD" d="M347 477q0-17 15-17t15 17q-15-8-30 0z"/><path fill="#fff" d="M350 456h24v8h-24z"/><path fill="#F2CFB2" d="M342 502q0-16 20-16t20 16z"/><path fill="none" stroke="#1B2A23" stroke-width="2.200" stroke-linecap="round" d="M355 480q2.500-3 5 0M365 480q2.500-3 5 0M358 486q4 4 8 0"/>
+      <path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" d="M402 490q-8-10 0-20t0-20M422 486q-8-10 0-20"/>
+      <!-- 1階 玄関 -->
+      <path fill="#F3E3C4" d="M460 408h132v140H460z"/><path fill="#8A5429" d="M528 428h54v120h-54z"/><path fill="#D9A561" d="M534 434h42v114h-42z"/><path fill="#BFE0EC" d="M542 442h26v44h-26z"/><circle cx="541" cy="500" r="4" fill="#12332A"/>
+      <path fill="#C98F4C" d="M460 530h50v18h-50z"/>
+      <path stroke="#8A5429" stroke-width="7" stroke-linecap="round" d="M472 486h44M480 486v10M508 486v10"/>
+      <circle cx="488" cy="446" r="14" fill="#F2CFB2"/><circle cx="488" cy="430" r="7" fill="#9AA39E"/><path fill="#9AA39E" d="M474 445q0-15 14-15t14 15q-14-7-28 0z"/><path fill="#B8452B" d="M474 530q-3-66 14-68 17 2 14 68z"/><path stroke="#B8452B" stroke-width="8" stroke-linecap="round" d="M494 474l12 10"/>
+      <!-- 庭と職人 -->
+      <path fill="#7FB069" d="M20 548q-18-34 10-50-4-34 24-32 28-2 24 32 26 18 6 50z"/><path stroke="#6B3F1D" stroke-width="7" d="M53 560v-52"/>
+      <path fill="#2F6E8C" d="M632 560q-4-62 20-66 26 4 22 66z"/><circle cx="653" cy="474" r="17" fill="#F2CFB2"/><path fill="#F2D479" d="M633 470q0-22 20-22t20 22z"/><path stroke="#F2D479" stroke-width="5" stroke-linecap="round" d="M630 470h40"/><path fill="none" stroke="#1B2A23" stroke-width="2.200" stroke-linecap="round" d="M643 477q2.500-3 5 0M654 477q2.500-3 5 0M647 483q4 4 8 0"/>
+      <path stroke="#2F6E8C" stroke-width="10" stroke-linecap="round" fill="none" d="M638 508q-14 8-14 26"/><path fill="#B8452B" d="M606 536h34v24h-34z"/><path fill="none" stroke="#B8452B" stroke-width="4" d="M614 536q0-8 9-8t9 8"/>
+      <g font-family="Hiragino Sans,Noto Sans JP,sans-serif"><g transform="translate(132 522)"><circle r="21" fill="#fff" stroke="#12332A" stroke-width="4"/><text y="9" text-anchor="middle" font-size="26" font-weight="800" fill="#12332A">1</text></g><g transform="translate(338 432)"><circle r="21" fill="#fff" stroke="#12332A" stroke-width="4"/><text y="9" text-anchor="middle" font-size="26" font-weight="800" fill="#12332A">2</text></g><g transform="translate(520 470)"><circle r="21" fill="#fff" stroke="#12332A" stroke-width="4"/><text y="9" text-anchor="middle" font-size="26" font-weight="800" fill="#12332A">3</text></g><g transform="translate(169 313)"><circle r="21" fill="#fff" stroke="#12332A" stroke-width="4"/><text y="9" text-anchor="middle" font-size="26" font-weight="800" fill="#12332A">4</text></g><g transform="translate(248 186)"><circle r="21" fill="#fff" stroke="#12332A" stroke-width="4"/><text y="9" text-anchor="middle" font-size="26" font-weight="800" fill="#12332A">5</text></g><g transform="translate(318 312)"><circle r="21" fill="#fff" stroke="#12332A" stroke-width="4"/><text y="9" text-anchor="middle" font-size="26" font-weight="800" fill="#12332A">6</text></g></g>
+    </svg>
+  </main>
+</div>
+
+<section class="band" id="menu"><div class="wrap">
+  <h2>頼めること</h2>
+  <p class="hint">番号は、上の家の絵の番号と同じです。</p>
+  <ul class="menu">
+    <li><h3>台所</h3><p>流し台の高さや、棚の位置を使いやすく。水もれの修理も。</p></li>
+    <li><h3>お風呂</h3><p>浴そうの入れ替え、床や壁の張り替えなど。</p></li>
+    <li><h3>手すりと段差</h3><p>玄関や廊下、階段に。つける高さは一緒に決めます。</p></li>
+    <li><h3>窓</h3><p>すきま風や、開け閉めの重さが気になる窓の調整と交換。</p></li>
+    <li><h3>屋根と雨もり</h3><p>どこから入っているかを調べて、直し方をご説明します。</p></li>
+    <li><h3>壁紙と床</h3><p>1部屋だけ、1面だけの張り替えも。</p></li>
+  </ul>
+</div></section>
+
+<section class="band care" id="care"><div class="wrap">
+  <h2>大切に<br>していること</h2>
+  <dl>
+    <div><dt>小さな修理からでも引き受けます</dt><dd>戸の立てつけや、棚ひとつのことでもお声がけください。</dd></div>
+    <div><dt>工事の前に、家を見て話を聞きます</dt><dd>困っている場所を一緒に見ながら、どう直すかを相談します。</dd></div>
+    <div><dt>工事中のことを、毎日お知らせします</dt><dd>今日やったことと明日の予定を、その日のうちにお伝えします。</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="flow"><div class="wrap">
+  <h2>頼んでから、工事が終わるまで</h2>
+  <ol class="flow">
+    <li><h3>相談</h3><p>困っていることを、そのままお話しください。</p></li>
+    <li><h3>家を見る</h3><p>うかがって、直す場所を一緒に確かめます。</p></li>
+    <li><h3>見積もり</h3><p>工事の内容と金額を紙にしてお渡しします。</p></li>
+    <li><h3>工事</h3><p>終わったら、仕上がりを一緒に見て回ります。</p></li>
+  </ol>
+</div></section>
+
+<section class="band info" id="info"><div class="wrap">
+  <h2>会社の情報</h2>
+  <dl>
+    <div><dt>会社名</dt><dd>このは工務店（架空の会社です）</dd></div>
+    <div><dt>住所</dt><dd><span class="blank">ここに住所を入れる</span></dd></div>
+    <div><dt>電話</dt><dd><span class="blank">ここに電話番号を入れる</span></dd></div>
+    <div><dt>建設業の許可番号</dt><dd><span class="blank">ここに許可番号を入れる</span></dd></div>
+    <div><dt>見積もりの費用</dt><dd><span class="blank">ここに費用を入れる</span></dd></div>
+    <div><dt>工事の保証</dt><dd><span class="blank">ここに保証の内容を入れる</span></dd></div>
+  </dl>
+</div></section>
+<footer>© このは工務店（架空）　｜　この作例は <a href="/samples/konoha-koumuten.html">すみだAI教室がAIで作りました（作り方を見る）</a></footer>
+</body>
+</html>
