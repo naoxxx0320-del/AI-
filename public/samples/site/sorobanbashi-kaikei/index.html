@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>そろばん橋会計事務所（架空）｜作例｜すみだAI教室</title>
+<meta name="description" content="すみだAI教室がAIで作った事務所のサイトの作例です。そろばん橋会計事務所は架空の事務所です。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  :root{color-scheme:light;--navy:#15264A;--ink:#17202F;--soft:#4A566B;--bead:#C8662B;--bead-d:#8F4116;--line:#C9D0DC;--red:#C5483B;
+    --min:"Hiragino Mincho ProN","Yu Mincho","BIZ UDPMincho","Noto Serif JP",serif}
+  *{box-sizing:border-box;margin:0;min-width:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-size:18px;line-height:1.9;color:var(--ink);background:#fff;word-break:auto-phrase;overflow-wrap:break-word}
+  a{color:inherit}ul{list-style:none;padding:0}
+  :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  .demo-bar{background:#FFF3C4;color:#5A4500;text-align:center;font-size:15px;line-height:1.7;padding:9px 16px}.demo-bar a{font-weight:700}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  h1,h2,h3{font-family:var(--min);font-weight:700;line-height:1.5}
+  h2{font-size:clamp(28px,4vw,42px);color:var(--navy);margin-bottom:28px}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:22px}
+  .logo{font:700 24px/1.4 var(--min);color:var(--navy);letter-spacing:.06em}
+  nav a{margin-left:28px;text-decoration:none;font-size:17px;padding:8px 0;display:inline-block}nav a:hover{text-decoration:underline;text-underline-offset:7px}
+  .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,70px);align-items:center;padding-block:34px 90px}
+  h1{font-size:clamp(30px,3.3vw,48px);color:var(--navy)}h1 span{display:block}
+  .hero p{margin:20px 0 30px;color:var(--soft)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:10px 32px;background:var(--navy);color:#fff;font-weight:700;font-size:19px;text-decoration:none}
+  .btn:hover{background:#0B162F}
+  /* そろばん */
+  .soro{background:linear-gradient(#2C211B,#17110D);border-radius:10px;padding:18px;box-shadow:0 26px 50px -24px rgba(21,38,74,.6)}
+  .in{display:grid;grid-template-columns:repeat(5,1fr);position:relative;background:#F4EEE3;border-radius:3px;height:366px;overflow:hidden}
+  .in::after{content:"";position:absolute;left:0;right:0;top:100px;height:14px;background:linear-gradient(#3A2C23,#1C1410)}
+  .col{position:relative}.col::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:linear-gradient(90deg,#B99B66,#E7D2A2,#A58450)}
+  .col:nth-child(2)::after,.col:nth-child(5)::after{content:"";position:absolute;z-index:3;left:50%;top:104px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#F4EEE3}
+  .bead{position:absolute;left:4%;width:92%;height:46px;border:0;padding:0;cursor:pointer;background:linear-gradient(#E99A5E,var(--bead) 46%,var(--bead-d) 54%,#B35A24);clip-path:polygon(24% 0,76% 0,100% 50%,76% 100%,24% 100%,0 50%);transition:top .16s ease-out}
+  .bead:hover{filter:brightness(1.1)}.bead:focus-visible{outline:none;filter:brightness(1.35) saturate(1.2)}
+  .hero .how{margin:0 0 14px;color:#F4EEE3;font-weight:700;text-align:center}
+  .kurai{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;color:#F4EEE3;font-weight:700;padding-top:8px}
+  .read{display:flex;justify-content:space-between;align-items:center;gap:16px;color:#F4EEE3;padding:12px 6px 0;margin-top:10px;border-top:1px solid #5A4A3E}
+  .read output{font:700 34px/1.2 var(--min);font-variant-numeric:tabular-nums}.read span{font-size:16px;margin-right:12px}
+  .read button{font:700 17px/1.4 inherit;font-family:inherit;min-height:50px;padding:6px 22px;border:2px solid #F4EEE3;background:none;color:#F4EEE3;cursor:pointer}.read button:hover{background:#F4EEE3;color:#17110D}
+  section{padding-block:clamp(60px,8vw,104px)}
+  .help{background:var(--navy);color:#fff}.help h2{color:#fff}
+  .help li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:4px 30px;padding:20px 0;border-top:1px solid #4A5D86;align-items:baseline}.help li:last-child{border-bottom:1px solid #4A5D86}
+  .help h3{font-size:26px}
+  .bring .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:30px 70px}
+  .bring li{font:700 25px/1.6 var(--min);padding:18px 0 18px 46px;border-bottom:1px solid var(--line);position:relative}
+  .bring li::before{content:"";position:absolute;left:0;top:27px;width:28px;height:18px;background:var(--bead);clip-path:polygon(24% 0,76% 0,100% 50%,76% 100%,24% 100%,0 50%)}
+  .yn{display:grid;grid-template-columns:1fr 1fr}.yn>div{padding:0 clamp(20px,4vw,56px) 0 0}.yn>div+div{border-left:2px solid var(--navy);padding:0 0 0 clamp(20px,4vw,56px)}
+  .yn h3{font-size:28px;color:var(--navy);margin-bottom:12px}.yn li{padding:12px 0;border-top:1px solid var(--line)}
+  /* 帳簿 */
+  .book{background:#EEF1F6}
+  .led{background:#fff;border:1px solid var(--red);border-top:4px double var(--red);position:relative}
+  .led>div{display:grid;grid-template-columns:13em minmax(0,1fr);border-bottom:1px solid #A9C3B4}.led>div:last-child{border:0}
+  .led dt{padding:15px 20px;border-right:3px double var(--red);font-weight:700}.led dd{margin:0;padding:15px 20px}
+  .blank{color:var(--soft);border-bottom:2px dashed var(--soft)}
+  footer{background:var(--navy);color:#D8DFEC;text-align:center;font-size:15px;padding:28px 20px}
+  @media (max-width:820px){nav{display:none}h1{font-size:min(9.5vw,50px)}.hero,.bring .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding-block:14px 70px}}
+  @media (max-width:560px){.btn{width:100%}.help li,.led>div{grid-template-columns:minmax(0,1fr)}.led dt{border-right:0;padding-bottom:0}.led dd{padding-top:4px}
+    .yn{grid-template-columns:minmax(0,1fr)}.yn>div,.yn>div+div{padding:0;border:0}.yn>div+div{margin-top:40px}.soro{margin-inline:-8px;padding:14px}.logo{font-size:21px}}
+  @media (prefers-reduced-motion:reduce){.bead{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo-bar">これは<a href="/samples/">すみだAI教室の作例</a>です。「そろばん橋会計事務所」は架空の事務所で、住所・電話番号もありません。</div>
+<header><div class="wrap"><div class="logo">そろばん橋会計事務所</div><nav aria-label="ページ内のメニュー"><a href="#help">お手伝い</a><a href="#bring">持ち物</a><a href="#yn">お約束</a><a href="#fee">料金</a></nav></div></header>
+<main>
+  <div class="wrap hero">
+    <div><h1><span>数字のことは、</span><span>隣に座って一緒に。</span></h1><p>帳簿づけから確定申告、相続の相談まで。むずかしい言葉を使わずに、机を並べてお手伝いする町の税理士事務所です。</p><a class="btn" href="#bring">はじめての方へ</a></div>
+    <div class="soro"><p class="how">玉を押してみてください。動きます。</p><div class="in" id="in"></div><div class="kurai" aria-hidden="true"><span>一万</span><span>千</span><span>百</span><span>十</span><span>一</span></div><div class="read"><div><span>いまの数</span><output id="out" aria-live="polite">12,345</output></div><button type="button" id="clr">ご破算</button></div></div>
+  </div>
+  <section class="help" id="help"><div class="wrap"><h2>お手伝いできること</h2><ul>
+    <li><h3>毎月の帳簿</h3><p>領収書の束をそのままお預かりして、帳簿にまとめます。</p></li>
+    <li><h3>確定申告</h3><p>書類をそろえるところから、申告書を出すところまで。</p></li>
+    <li><h3>給与の計算</h3><p>毎月のお給料と、年末の調整の計算をします。</p></li>
+    <li><h3>会社をつくるとき</h3><p>届け出の順番と、お金まわりの準備を一緒に決めます。</p></li>
+    <li><h3>相続の相談</h3><p>何から手をつけるかを、紙に書き出すところから。</p></li>
+  </ul></div></section>
+  <section class="bring" id="bring"><div class="wrap"><div><h2>はじめて来るときの持ち物</h2><p>そろっていなくても構いません。袋に入れたまま、そのままお持ちください。並べるところから一緒にします。</p></div><ul><li>通帳</li><li>領収書の束</li><li>去年の申告書の控え</li></ul></div></section>
+  <section id="yn" style="padding-top:0"><div class="wrap yn"><div><h3>やること</h3><ul><li>分かるまで、何度でも説明します</li><li>始める前に、料金を紙でお渡しします</li><li>預かった書類は、一覧にして返します</li></ul></div><div><h3>やらないこと</h3><ul><li>「必ず税金が安くなる」とは言いません</li><li>分からないまま、判を押していただきません</li><li>急がせて、契約をすすめません</li></ul></div></div></section>
+  <section class="book" id="fee"><div class="wrap"><h2>料金と事務所の情報</h2><dl class="led">
+    <div><dt>毎月の帳簿</dt><dd><span class="blank">ここに料金を入れる</span></dd></div>
+    <div><dt>確定申告</dt><dd><span class="blank">ここに料金を入れる</span></dd></div>
+    <div><dt>はじめての相談</dt><dd><span class="blank">ここに料金と時間を入れる</span></dd></div>
+    <div><dt>住所</dt><dd><span class="blank">ここに住所を入れる</span></dd></div>
+    <div><dt>電話</dt><dd><span class="blank">ここに電話番号を入れる</span></dd></div>
+    <div><dt>税理士の登録番号</dt><dd><span class="blank">ここに登録番号を入れる</span></dd></div>
+    <div><dt>所属の税理士会</dt><dd><span class="blank">ここに所属の会を入れる</span></dd></div>
+  </dl></div></section>
+</main>
+<footer>© そろばん橋会計事務所（架空）　｜　この作例は <a href="/samples/sorobanbashi-kaikei.html">すみだAI教室がAIで作りました（作り方を見る）</a></footer>
+<script>
+{
+  // 1けたを「五玉（1つで5）」と「一玉（1つで1）が4つ」で表す
+  const names = ['一万', '千', '百', '十', '一'], digits = [1, 2, 3, 4, 5], box = document.getElementById('in'), out = document.getElementById('out');
+  const cols = names.map((n, c) => {
+    const col = document.createElement('div'); col.className = 'col'; col.setAttribute('role', 'group'); col.setAttribute('aria-label', n + 'の位');
+    const beads = [0, 1, 2, 3, 4].map(i => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'bead';
+      b.setAttribute('aria-label', n + 'の位の' + (i ? '一玉 ' + i + 'つ目' : '五玉'));
+      b.onclick = () => { let five = digits[c] >= 5, one = digits[c] % 5; if (!i) five = !five; else one = one >= i ? i - 1 : i; digits[c] = (five ? 5 : 0) + one; draw(); };
+      col.append(b); return b;
+    });
+    box.append(col); return beads;
+  });
+  function draw() {
+    cols.forEach((beads, c) => {
+      const five = digits[c] >= 5, one = digits[c] % 5;
+      beads[0].style.top = (five ? 53 : 5) + 'px'; beads[0].setAttribute('aria-pressed', five);
+      for (let i = 1; i < 5; i++) { const up = i <= one; beads[i].style.top = (115 + (i - 1) * 48 + (up ? 0 : 56)) + 'px'; beads[i].setAttribute('aria-pressed', up); }
+    });
+    out.textContent = Number(digits.join('')).toLocaleString('ja-JP');
+  }
+  document.getElementById('clr').onclick = () => { digits.fill(0); draw(); };
+  draw();
+}
+</script>
+</body>
+</html>
