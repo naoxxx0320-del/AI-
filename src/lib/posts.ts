@@ -30,5 +30,5 @@ export function cardsFor(slugs: string[], prefix: string): string[] {
 export function relatedSection(slugs: string[], alt: boolean): string {
   const list = cardsFor(slugs, '../blog/');
   if (!list.length) return '';
-  return `<section${alt ? ' class="alt"' : ''} aria-labelledby="related-title"><div class="wrap"><div class="sec-head"><span class="kicker">ブログ</span><h2 id="related-title">このコースに関連する記事</h2></div><div class="grid-3">${list.join('')}</div><p class="center mt-md"><a class="text-link" href="../blog/">記事をすべて見る</a></p></div></section>\n`;
+  return `<section${alt ? ' class="alt"' : ''} aria-labelledby="related-title"><div class="wrap"><div class="sec-head"><h2 id="related-title">このコースに関連する記事</h2></div><div class="grid-3">${list.join('')}</div><p class="center mt-md"><a class="text-link" href="../blog/">記事をすべて見る</a></p></div></section>\n`;
 }

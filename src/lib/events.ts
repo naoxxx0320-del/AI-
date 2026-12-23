@@ -75,7 +75,7 @@ export function eventCards(list: EventItem[], now = new Date(), prefix = ''): st
 export function courseEventsSection(course: string, now = new Date()): string {
   const list = upcoming(now).filter((e) => e.course === course).slice(0, 4);
   if (!list.length) return '';
-  return `<section id="schedule" aria-labelledby="ev-title"><div class="wrap"><div class="sec-head"><span class="kicker">開催日程</span><h2 id="ev-title">このコースの開催日</h2></div>${eventCards(list, now, '../')}<p class="center mt-md"><a class="text-link" href="../schedule.html">すべての日程を見る</a></p></div></section>\n`;
+  return `<section id="schedule" aria-labelledby="ev-title"><div class="wrap"><div class="sec-head"><h2 id="ev-title">このコースの開催日</h2></div>${eventCards(list, now, '../')}<p class="center mt-md"><a class="text-link" href="../schedule.html">すべての日程を見る</a></p></div></section>\n`;
 }
 
 /** Event の構造化データ（@graph に入れる配列） */
