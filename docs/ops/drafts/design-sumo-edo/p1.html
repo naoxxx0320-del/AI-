@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>案1 番付</title>
+<style>
+@font-face{font-family:Sumo;src:url(f/p1-sumo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:UDM;font-weight:400;src:url(f/p1-t4.woff2) format("woff2");font-display:swap}
+@font-face{font-family:UDM;font-weight:700;src:url(f/p1-t7.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#12100E;--paper:#F8F7F3;--red:#C62F1B;--soft:#4B4640}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 19px/1.95 UDM,"BIZ UDPMincho","Hiragino Mincho ProN","Yu Mincho",serif;color:var(--ink);background:var(--paper);overflow-x:clip;overflow-wrap:break-word;word-break:auto-phrase;line-break:strict}
+a{color:inherit}ul,ol{list-style:none;padding:0}
+.s,h1,h2{font-family:Sumo,"Hiragino Mincho ProN",serif;font-weight:400;-webkit-text-stroke:.028em currentColor;paint-order:stroke fill;line-height:1.1}
+.v{writing-mode:vertical-rl;white-space:nowrap}.v u,.c u{text-decoration:none;text-combine-upright:all}
+:focus-visible{outline:4px solid var(--red);outline-offset:2px}
+.w{width:min(1220px,100% - 40px);margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px max(20px,2.4vw)}
+.logo{font-size:30px;text-decoration:none}
+nav{display:flex;gap:30px;align-items:center;font-size:17px}nav a{text-decoration:none;padding:8px 0}nav a:hover{text-decoration:underline;text-underline-offset:7px}
+nav .tel{font-weight:700;font-size:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:66px;padding:10px 36px;background:var(--red);color:#fff;font-weight:700;font-size:20px;line-height:1.4;text-decoration:none}
+.btn:hover{background:#9E2212}
+/* 番付 */
+.sheet{margin:0 max(20px,2.4vw);border:5px solid;outline:1px solid;outline-offset:-11px;padding:8px;display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,16.5vw,250px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:clamp(680px,calc(100svh - 104px),880px)}
+.mid{grid-column:2;grid-row:1;border-inline:3px solid;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 14px 16px}
+.mid h1{font-size:clamp(100px,min(14.6svh,9.6vw),140px);line-height:1;letter-spacing:-.05em;-webkit-text-stroke-width:.045em}
+.mid p{font-size:17px;line-height:1.75;font-weight:700;letter-spacing:.06em}
+.mid .try{font-size:30px;line-height:1.2;text-align:center}.mid .try b{font-size:50px;font-weight:400}
+.mid .btn{width:100%;padding:8px;min-height:62px;margin-top:10px}
+.half{grid-row:1;display:flex;flex-direction:row-reverse;container-type:size}
+.e{grid-column:3}.ws{grid-column:1}
+.half .d{flex:0 0 clamp(54px,5vw,74px);display:flex;flex-direction:column;align-items:center;padding:16px 0;gap:12px}
+.half .d b{font-size:clamp(46px,4.3vw,62px);font-weight:400}.half .d span{font-size:18px;font-weight:700;letter-spacing:.14em}
+.half a{flex:var(--f) 1 0;gap:4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;border-right:1px solid;text-decoration:none;padding:16px 0 14px;overflow:hidden}
+.half a small{font-size:17px;font-weight:700;line-height:1.3;letter-spacing:.06em;height:5.2em;display:flex;align-items:center;justify-content:center}
+.half a b{font-weight:400;font-size:calc(var(--z)*1cqh);line-height:1;letter-spacing:-.045em;-webkit-text-stroke-width:.042em;flex:1;display:flex;align-items:center}
+.half a i{font-style:normal;font-size:clamp(20px,2.9cqh,25px);line-height:1.1;height:6.4em;display:flex;align-items:center;justify-content:center}
+.half a:hover,.half a:focus-visible{background:var(--ink);color:var(--paper)}
+.lead{display:grid;grid-template-columns:auto minmax(0,30em);justify-content:center;gap:20px clamp(30px,6vw,90px);align-items:center;padding-block:clamp(60px,8vw,110px)}
+h2{font-size:clamp(46px,6.4vw,92px)}
+.sec{padding-block:clamp(70px,9vw,130px)}
+/* 講師 */
+.who{display:grid;grid-template-columns:minmax(0,6fr) auto minmax(0,5fr);gap:clamp(24px,4.5vw,70px);align-items:center;border-top:5px solid;padding-top:clamp(50px,6vw,84px)}
+.who img{width:100%;height:auto;display:block;filter:grayscale(1) contrast(1.12)}
+.who .nm{font-size:clamp(84px,9.8vw,142px);line-height:1;letter-spacing:-.02em}
+.who p+p{margin-top:1.2em}.who .n{font-size:16px;color:var(--soft)}
+/* 星取表 */
+.hoshi h2{margin-bottom:18px}.hoshi>.w>p{margin-bottom:34px}
+table{border-collapse:collapse;width:100%;border:4px solid}
+th,td{border:1px solid;padding:14px 16px;text-align:center;font-weight:400}
+thead th{font-weight:700;font-size:17px;line-height:1.5;border-bottom-width:4px}
+tbody th{text-align:left;font-size:clamp(25px,2.5vw,34px);line-height:1.25}tbody th a{text-decoration:none}tbody th a:hover{color:var(--red)}
+tbody th small{display:block;font:400 16px/1.6 UDM,serif;-webkit-text-stroke:0;color:var(--soft)}
+td svg{display:block;margin:auto;width:34px;height:34px}
+td.p{font-weight:700;font-size:clamp(20px,2vw,27px);white-space:nowrap}
+.key{display:flex;gap:26px;align-items:center;margin-top:18px;font-size:17px;flex-wrap:wrap}.key span{display:flex;align-items:center;gap:10px}.key svg{width:24px;height:24px}
+/* 禁じ手 */
+.kin{background:var(--ink);color:var(--paper)}
+.kin .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px clamp(40px,7vw,110px);align-items:center}
+.kin p{margin-top:28px;max-width:25em}
+.kin ul{display:flex;flex-direction:row-reverse}.kin li{border:2px solid var(--paper);margin-left:-2px;padding:24px clamp(12px,1.7vw,26px);font-size:clamp(50px,6.3vw,92px);line-height:1;height:4em;display:flex;align-items:center;justify-content:center}
+/* 終わり */
+.end{text-align:center}.end .t{display:inline-block;text-decoration:none;font-size:min(10.3vw,140px);line-height:1.15;white-space:nowrap}
+.lead h2,.hoshi h2{white-space:nowrap}.end p{margin:6px 0 28px}
+footer{border-top:5px solid;padding:26px 0;font-size:16px}
+@media(max-width:900px){body{font-size:18px}nav a:not(.tel){display:none}
+ .sheet{height:auto;grid-template-columns:minmax(0,1fr);margin-inline:12px}
+ .mid{grid-column:1;border-inline:0;border-bottom:3px solid;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:4px 16px;padding:18px 12px;align-items:center}
+ .mid h1{font-size:min(23vw,120px);grid-row:1/3}.mid p{grid-row:1/3;font-size:16.5px;height:auto}.mid .try{font-size:26px}.mid .try b{font-size:46px}.mid .btn{font-size:18px;margin:0}
+ .half{grid-column:1;grid-row:auto;height:470px}.e{border-bottom:3px solid}.half .d{flex-basis:46px}.half .d b{font-size:40px}.half .d span,.half a small{font-size:16px}
+ .lead,.kin .w{grid-template-columns:minmax(0,1fr)}.lead{justify-content:stretch}
+ .who{grid-template-columns:minmax(0,1fr) auto;gap:22px}.who .nm{font-size:min(21vw,130px)}.who div:last-child{grid-column:1/-1}
+ .btn{width:100%}.mid .btn{max-width:340px}.logo,nav .tel{white-space:nowrap}}
+@media(max-width:640px){.half{height:520px}.half a b{font-size:min(calc(var(--z)*.84cqh),14.4vw)}.half a i{font-size:19px;height:5.6em}header{padding:12px 14px}.logo{font-size:25px}nav .tel{font-size:18px}.mid{gap:4px 24px}.mid h1{font-size:min(21vw,100px)}.mid p{font-size:15px;letter-spacing:.02em}.mid .try{font-size:21px;white-space:nowrap}.mid .try b{font-size:37px}.mid .btn{font-size:16px;padding:4px 6px}thead{display:none}tbody tr{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:4px solid}tbody th{grid-column:1/3;border:0;padding:16px 14px 8px}td{border:0;padding:4px 8px 16px;font-size:15.5px;line-height:1.5}td::before{content:attr(data-l);display:block;margin-bottom:4px}td svg{width:28px;height:28px}td.p{grid-column:3;grid-row:1;padding:20px 12px 0 0;text-align:right;align-self:start}td.p::before{display:none}
+ .kin ul{justify-content:center}.kin li{padding-inline:min(3.4vw,14px);font-size:min(14.5vw,60px)}}
+@media(max-width:360px){.mid{grid-template-columns:auto minmax(0,1fr)}.mid p{display:none}.logo{font-size:21px}nav .tel{font-size:16px}}
+</style></head><body>
+<div class="mb"><a href="index.html">一覧へもどる</a><span>見本です</span><a href="p1.html" aria-current="page">案1 番付</a><a href="p2.html">案2 土俵</a><a href="p3.html">案3 幟</a></div><style>.mb{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;background:#fff;color:#222;font:700 15px/1.5 sans-serif;padding:7px 20px;border-bottom:1px solid #ccc}.mb span{font-weight:400;margin-right:auto}.mb a{color:#222;padding:5px 0}.mb a[aria-current]{text-decoration:none;border-bottom:3px solid}@media(max-width:560px){.mb{gap:0 14px;font-size:14px;padding:4px 12px}.mb span{display:none}}</style>
+<header id="top"><a class="logo s" href="#top">すみだAI教室</a><nav><a href="#who">講師</a><a href="#hoshi">料金と受け方</a><a href="#kin">AIの禁じ手</a><a class="tel" href="tel:08048855430">080-4885-5430</a></nav></header>
+<main class="sheet">
+ <div class="mid"><h1 class="v" aria-label="AI稽古"><u>AI</u>稽古</h1><p class="v">墨田区発<br>シニアのための<br><span><u>AI</u>・スマホ教室</span></p><div><div class="try s">体験 六十分<br><b>五百円</b></div><a class="btn" href="https://sumida-ai.jp/contact.html">体験を申し込む</a></div></div>
+ <div class="half e"><div class="d"><b class="s">東</b><span class="v">先生がうかがいます</span></div><a href="https://sumida-ai.jp/course/jitaku.html" style="--f:12;--z:13.6"><small class="v">六十分</small><b class="v s">自宅へ出張</b><i class="v s">四千四百円</i></a><a href="https://sumida-ai.jp/course/chokai.html" style="--f:11;--z:12.8"><small class="v">九十分から</small><b class="v s">町会へ出張</b><i class="v s">応相談</i></a><a href="https://sumida-ai.jp/course/shisetsu.html" style="--f:10;--z:12.2"><small class="v">ご相談</small><b class="v s">施設へ出張</b><i class="v s">応相談</i></a><a href="https://sumida-ai.jp/course/anshin.html" style="--f:9;--z:13.4"><small class="v">九十分</small><b class="v s">安心講座</b><i class="v s">二千円</i></a></div>
+ <div class="half ws"><div class="d"><b class="s">西</b><span class="v">オンラインで受けます</span></div><a href="https://sumida-ai.jp/course/kobetsu.html" style="--f:12;--z:17"><small class="v">六十分</small><b class="v s">個別相談</b><i class="v s">三千三百円</i></a><a href="https://sumida-ai.jp/course/seikatsu.html" style="--f:11;--z:16"><small class="v">月四回</small><b class="v s">生活活用</b><i class="v s">月五千五百円</i></a><a href="https://sumida-ai.jp/course/nyumon.html" style="--f:10;--z:9.6"><small class="v">全四回</small><b class="v s">やさしい<u>AI</u>入門</b><i class="v s">九千八百円</i></a><a href="https://sumida-ai.jp/course/web-seisaku.html" style="--f:9;--z:8.4"><small class="v">三時間</small><b class="v s">ホームページ作成</b><i class="v s">三万円</i></a></div>
+</main>
+<section class="w lead"><h2>何度でも、<br>稽古をつけます。</h2><p>専門用語は使いません。同じことを何度おたずねいただいても、同じようにお答えします。すでにお使いの機能は飛ばし、つまずいた所に時間を使います。</p></section>
+<section class="w who" id="who"><img src="img/teacher.jpg" width="1040" height="1040" alt="講師 竹内 直政"><p class="nm v s">竹内直政</p><div><p>職場でも「今さら聞けない」と黙ってしまう方をたくさん見てきました。でも、ひとつずつ一緒に触ってみると、必ず「なんだ、そういうことか」という顔になる。</p><p>あの瞬間が、私はいちばん好きです。</p><p>銀行でデジタル化の推進を担当。出張もオンラインも、同じ講師がうかがいます。</p><p class="n">※ 勤務先が当教室を運営・公認しているものではありません。</p></div></section>
+<section class="sec hoshi" id="hoshi"><div class="w"><h2>星取表で選ぶ</h2><p>受け方と料金を、ひと目で比べられます。すべて税込。入会金も教材費もいただきません。</p>
+<table><thead><tr><th scope="col">講座</th><th scope="col">出張</th><th scope="col">オンライン</th><th scope="col">スマホ1台で</th><th scope="col">料金</th></tr></thead><tbody><tr><th scope="row" class="s"><a href="https://sumida-ai.jp/course/taiken.html">はじめて体験<small>60分・初回のみ</small></a></th><td data-l="出張"><svg viewBox="0 0 34 34" role="img" aria-label="できます"><circle cx="17" cy="17" r="13" fill="none" stroke="#12100E" stroke-width="4"/></svg></td><td data-l="オンライン"><svg viewBox="0 0 34 34" role="img" aria-label="できます"><circle cx="17" cy="17" r="13" fill="none" stroke="#12100E" stroke-width="4"/></svg></td><td data-l="スマホ1台で"><svg viewBox="0 0 34 34" role="img" aria-label="できます"><circle cx="17" cy="17" r="13" fill="none" stroke="#12100E" stroke-width="4"/></svg></td><td class="p">500円</td></tr><tr><th scope="row" class="s"><a href="https://sumida-ai.jp/course/jitaku.html">自宅へ出張<small>60分・墨田区内は交通費込</small></a></th><td data-l="出張"><svg viewBox="0 0 34 34" role="img" aria-label="できます"><circle cx="17" cy="17" r="13" fill="none" stroke="#12100E" stroke-width="4"/></svg></td><td data-l="オンライン"><svg viewBox="0 0 34 34" role="img" aria-label="できません"><circle cx="17" cy="17" r="15" fill="#12100E"/></svg></td><td data-l="スマホ1台で"><svg viewBox="0 0 34 34" role="img" aria-label="できます"><circle cx="17" cy="17" r="13" fill="none" stroke="#12100E" stroke-width="4"/></svg></td><td class="p">4,400円</td></tr><tr><th scope="row" class="s"><a href="https://sumida-ai.jp/course/kobetsu.html">個別相談<small>60分</small></a></th><td data-l="出張"><svg viewBox="0 0 34 34" role="img" aria-label="できません"><circle cx="17" cy="17" r="15" fill="#12100E"/></svg></td><td data-l="オンライン"><svg viewBox="0 0 34 34" role="img" aria-label="できます"><circle cx="17" cy="17" r="13" fill="none" stroke="#12100E" stroke-width="4"/></svg></td><td data-l="スマホ1台で"><svg viewBox="0 0 34 34" role="img" aria-label="できます"><circle cx="17" cy="17" r="13" fill="none" stroke="#12100E" stroke-width="4"/></svg></td><td class="p">3,300円</td></tr><tr><th scope="row" class="s"><a href="https://sumida-ai.jp/course/anshin.html">安心講座<small>90分・詐欺や個人情報の守り方</small></a></th><td data-l="出張"><svg viewBox="0 0 34 34" role="img" aria-label="できます"><circle cx="17" cy="17" r="13" fill="none" stroke="#12100E" stroke-width="4"/></svg></td><td data-l="オンライン"><svg viewBox="0 0 34 34" role="img" aria-label="できます"><circle cx="17" cy="17" r="13" fill="none" stroke="#12100E" stroke-width="4"/></svg></td><td data-l="スマホ1台で"><svg viewBox="0 0 34 34" role="img" aria-label="できます"><circle cx="17" cy="17" r="13" fill="none" stroke="#12100E" stroke-width="4"/></svg></td><td class="p">2,000円</td></tr><tr><th scope="row" class="s"><a href="https://sumida-ai.jp/course/nyumon.html">やさしいAI入門<small>90分 × 全4回</small></a></th><td data-l="出張"><svg viewBox="0 0 34 34" role="img" aria-label="できません"><circle cx="17" cy="17" r="15" fill="#12100E"/></svg></td><td data-l="オンライン"><svg viewBox="0 0 34 34" role="img" aria-label="できます"><circle cx="17" cy="17" r="13" fill="none" stroke="#12100E" stroke-width="4"/></svg></td><td data-l="スマホ1台で"><svg viewBox="0 0 34 34" role="img" aria-label="できます"><circle cx="17" cy="17" r="13" fill="none" stroke="#12100E" stroke-width="4"/></svg></td><td class="p">9,800円</td></tr><tr><th scope="row" class="s"><a href="https://sumida-ai.jp/course/seikatsu.html">生活活用<small>90分 × 月4回</small></a></th><td data-l="出張"><svg viewBox="0 0 34 34" role="img" aria-label="できません"><circle cx="17" cy="17" r="15" fill="#12100E"/></svg></td><td data-l="オンライン"><svg viewBox="0 0 34 34" role="img" aria-label="できます"><circle cx="17" cy="17" r="13" fill="none" stroke="#12100E" stroke-width="4"/></svg></td><td data-l="スマホ1台で"><svg viewBox="0 0 34 34" role="img" aria-label="できます"><circle cx="17" cy="17" r="13" fill="none" stroke="#12100E" stroke-width="4"/></svg></td><td class="p">月 5,500円</td></tr><tr><th scope="row" class="s"><a href="https://sumida-ai.jp/course/web-seisaku.html">ホームページ作成<small>3時間・パソコンが必要</small></a></th><td data-l="出張"><svg viewBox="0 0 34 34" role="img" aria-label="できません"><circle cx="17" cy="17" r="15" fill="#12100E"/></svg></td><td data-l="オンライン"><svg viewBox="0 0 34 34" role="img" aria-label="できます"><circle cx="17" cy="17" r="13" fill="none" stroke="#12100E" stroke-width="4"/></svg></td><td data-l="スマホ1台で"><svg viewBox="0 0 34 34" role="img" aria-label="できません"><circle cx="17" cy="17" r="15" fill="#12100E"/></svg></td><td class="p">30,000円</td></tr><tr><th scope="row" class="s"><a href="https://sumida-ai.jp/course/chokai.html">町会・施設へ出張<small>90分〜・貸出用のタブレットあり</small></a></th><td data-l="出張"><svg viewBox="0 0 34 34" role="img" aria-label="できます"><circle cx="17" cy="17" r="13" fill="none" stroke="#12100E" stroke-width="4"/></svg></td><td data-l="オンライン"><svg viewBox="0 0 34 34" role="img" aria-label="できません"><circle cx="17" cy="17" r="15" fill="#12100E"/></svg></td><td data-l="スマホ1台で"><svg viewBox="0 0 34 34" role="img" aria-label="できます"><circle cx="17" cy="17" r="13" fill="none" stroke="#12100E" stroke-width="4"/></svg></td><td class="p">応相談</td></tr></tbody></table>
+<p class="key"><span><svg viewBox="0 0 34 34" role="img" aria-label="できます"><circle cx="17" cy="17" r="13" fill="none" stroke="#12100E" stroke-width="4"/></svg>受けられます</span><span><svg viewBox="0 0 34 34" role="img" aria-label="できません"><circle cx="17" cy="17" r="15" fill="#12100E"/></svg>受けられません</span></p></div></section>
+<section class="sec kin" id="kin"><div class="w"><div><h2>AIの禁じ手</h2><p>この四つは、AIの答えだけで決めないでください。AIは、知らないことでももっともらしく答えることがあります。便利な使い方と同じくらい、この線引きをお伝えしています。</p></div><ul class="s"><li class="v">お薬</li><li class="v">治療</li><li class="v">お金</li><li class="v">手続き</li></ul></div></section>
+<section class="sec end"><div class="w"><h2>まずは、ひと稽古。</h2><a class="t s" href="tel:08048855430">080-4885-5430</a><p>受付 9:00〜23:00。体験だけで終えていただいて構いません。</p><a class="btn" href="https://sumida-ai.jp/contact.html">体験を申し込む（60分 500円）</a></div></section>
+<footer><div class="w">すみだAI教室　運営：AIプロジェクトチーム</div></footer>
+</body></html>

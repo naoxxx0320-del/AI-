@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>案2 土俵</title>
+<style>
+@font-face{font-family:Sumo;src:url(f/p2-sumo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Zen;font-weight:500;src:url(f/p2-t5.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Zen;font-weight:700;src:url(f/p2-t7.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#1D130C;--clay:#C79C66;--pur:#46256A;--red:#C02C1A;--soft:#5B4A3C;--wood:#F3DFB6}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 18px/1.9 Zen,"Hiragino Sans","BIZ UDPGothic","Noto Sans JP",Meiryo,sans-serif;color:var(--ink);background:#fff;overflow-x:clip;overflow-wrap:break-word;word-break:auto-phrase;line-break:strict}
+a{color:inherit}ul,ol{list-style:none;padding:0}
+.s,h1,h2{font-family:Sumo,"Hiragino Mincho ProN",serif;font-weight:400;-webkit-text-stroke:.026em currentColor;line-height:1.18}
+.v{writing-mode:vertical-rl;white-space:nowrap}.v u{text-decoration:none;text-combine-upright:all}
+:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:66px;padding:10px 38px;border-radius:6px;background:var(--red);color:#fff;font-weight:700;font-size:20px;line-height:1.4;text-decoration:none}
+.btn:hover{background:#981F10}
+/* 水引幕と四房 */
+.maku{position:relative;z-index:3;background:var(--pur);color:#fff}
+.maku .w{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:14px}
+.logo{font-size:31px;text-decoration:none}
+nav{display:flex;gap:30px;align-items:center}nav a{text-decoration:none;font-weight:700;font-size:17px;padding:8px 0}nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:7px}nav .btn{min-height:50px;padding:6px 24px;color:#fff}
+.fusa{position:absolute;top:100%;width:46px;height:178px}
+.fusa:nth-of-type(1){left:2.2vw}.fusa:nth-of-type(2){left:calc(2.2vw + 62px)}.fusa:nth-of-type(3){right:calc(2.2vw + 62px)}.fusa:nth-of-type(4){right:2.2vw}
+/* 土俵 */
+.ring{position:relative;background:var(--clay);overflow:hidden;padding:44px 0 80px}
+.ring>img{position:absolute;left:50%;top:50%;width:max(1500px,104vw);height:auto;aspect-ratio:1;transform:translate(-50%,-47%);max-width:none}
+.ring .w{position:relative}
+.ring h1 span{display:inline-block}.ring h1{text-align:center;font-size:clamp(58px,7.6vw,112px)}
+.ring .lead{text-align:center;font-weight:700;font-size:19px;margin:8px auto 34px;max-width:44em}
+.bout{display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);align-items:center;max-width:1060px;margin-inline:auto}
+.side h2{font-size:38px;margin-bottom:14px;display:flex;align-items:baseline;gap:14px}.side h2 small{font:700 18px/1.4 Zen,sans-serif;-webkit-text-stroke:0}
+.east{grid-column:3;grid-row:1}.west{grid-column:1;grid-row:1}
+.east ul{display:grid;gap:9px}
+.east button{width:100%;font:700 19px/1.45 Zen,sans-serif;color:var(--ink);text-align:left;background:var(--wood);border:0;border-radius:5px;box-shadow:0 3px 0 #8F6535;min-height:60px;padding:10px 18px;cursor:pointer}
+.east button:hover{background:#FFF2D5}.east button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none;transform:translateY(3px)}
+.paper{background:#fff;border-radius:5px;box-shadow:0 14px 34px -14px rgba(60,32,8,.65);padding:24px 26px;min-height:400px}
+.paper .q{font-weight:700;padding-bottom:12px;margin-bottom:14px;border-bottom:2px solid var(--ink);line-height:1.65}
+.paper .a{white-space:pre-line;line-height:1.8;min-height:200px}
+.paper .t{margin-top:16px;padding:12px 16px;background:#F0E7F6;font-size:17px;line-height:1.7;border-radius:4px}.paper .t b{color:var(--pur)}
+.mid{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:center;gap:26px}
+.mid i{display:flex;gap:44px}.mid i::before,.mid i::after{content:"";width:13px;height:150px;background:#fff}
+.gun{position:relative;width:118px;height:216px;border:0;background:none;cursor:pointer;color:#fff;padding:0}
+.gun svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 8px rgba(60,32,8,.4))}
+.gun span{position:absolute;left:50%;top:22px;height:112px;transform:translateX(-50%);font-size:25px;line-height:1.1;display:flex;align-items:center}
+.gun:hover svg path:first-child{fill:#5E3790}
+.ring .go{display:none;margin-top:26px}.ring .n{text-align:center;font-size:16px;margin-top:26px;font-weight:700}
+/* 節 */
+.sec{padding-block:clamp(76px,9vw,132px)}
+h2{font-size:clamp(42px,5.4vw,78px)}
+/* 取組表 */
+.tori h2,.tori>.w>p{text-align:center}.tori>.w>p{margin:10px 0 40px}
+.tori li a{display:grid;grid-template-columns:minmax(0,1fr) 78px minmax(0,1fr);align-items:center;text-decoration:none;padding:22px 0;border-top:2px solid var(--ink)}
+.tori li:last-child a{border-bottom:2px solid var(--ink)}
+.tori a:hover{background:#F8EBD3}
+.tori .c{display:flex;justify-content:center;gap:14px}.tori .c::before,.tori .c::after{content:"";width:6px;height:46px;background:var(--clay)}
+.tori .k{grid-column:3;grid-row:1;font-weight:700;font-size:clamp(19px,1.8vw,23px);line-height:1.5}
+.tori .g{grid-column:1;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;align-items:center;text-align:right}
+.tori .g b{font-size:clamp(25px,2.6vw,36px);font-weight:400;line-height:1.25}.tori .g small{font-size:16px;color:var(--soft);grid-row:2}
+.tori .g strong{grid-row:1/3;grid-column:2;font-size:clamp(21px,2.1vw,29px);white-space:nowrap;min-width:5em}
+.tori .hd{display:grid;grid-template-columns:minmax(0,1fr) 78px minmax(0,1fr);font-size:30px;padding-bottom:10px}.tori .hd span:first-child{text-align:right;padding-right:calc(5em * .75)}.tori .hd span:last-child{grid-column:3}
+/* 禁じ手 */
+.kin{background:var(--pur);color:#fff}.kin .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px clamp(40px,7vw,110px);align-items:center}
+.kin p{margin-top:22px;max-width:26em}.kin ul{display:flex;gap:16px;flex-direction:row-reverse}
+.kin li{background:var(--wood);color:var(--ink);border-radius:5px;box-shadow:0 5px 0 #1F0D33;padding:46px 14px 24px;font-size:clamp(46px,5.2vw,74px);line-height:1;position:relative;height:4.5em;display:flex;align-items:center}
+.kin li::before{content:"";position:absolute;top:16px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--pur)}
+/* 講師 */
+.who{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:clamp(34px,6vw,90px);align-items:center}
+.who img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:clamp(16px,2vw,28px) solid;border-color:#E2C78E;display:block;background:#E2C78E}
+.who li{padding:13px 0;border-top:2px solid #E3D3BA}.who ul{margin:18px 0 14px}.who li:last-child{border-bottom:2px solid #E3D3BA}.who .n{font-size:16px;color:var(--soft)}
+.end{background:var(--clay);text-align:center}.end .t{display:inline-block;text-decoration:none;font-size:min(11.4vw,136px);line-height:1.2;white-space:nowrap}.end p{font-weight:700;margin:4px 0 26px}
+footer{background:var(--ink);color:#EADFD2;font-size:16px;padding:28px 0}
+@media(max-width:960px){nav a:not(.p){display:none}.ring .go{display:flex}.fusa{height:104px;width:28px}.fusa:nth-of-type(2){left:calc(2.2vw + 34px)}.fusa:nth-of-type(3){right:calc(2.2vw + 34px)}
+ .ring{padding-top:96px}.ring>img{top:0;width:1180px;transform:translate(-50%,-4%)}
+ .bout{grid-template-columns:minmax(0,1fr);gap:20px}.east,.west,.mid{grid-column:1;grid-row:auto}.east{order:1}.mid{order:2;flex-direction:row;justify-content:center;gap:20px}.west{order:3}
+ .east ul{grid-template-columns:1fr 1fr}.east button{font-size:17px;padding:9px 12px}
+ .mid i{transform:rotate(90deg);height:88px;width:60px;justify-content:center;gap:22px}.mid i::before,.mid i::after{height:84px;width:9px;flex:none}.gun{display:none}
+ .paper{min-height:0}.kin .w,.who{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:600px) and (max-width:960px){.ring>img{width:1500px;transform:translate(-50%,-9%)}}
+@media(max-width:680px){.logo{font-size:26px}.btn{width:100%;padding-inline:12px;font-size:19px}
+ .tori .hd{display:none}.tori li a{grid-template-columns:minmax(0,1fr);gap:8px;padding:18px 0}.tori .c{display:none}.tori .k,.tori .g{grid-column:1;grid-row:auto}.tori .k{color:var(--pur)}.tori .g{text-align:left}.tori .g strong{text-align:right}
+ .kin ul{gap:10px;justify-content:center}.kin li{font-size:min(13vw,52px);padding:40px 10px 18px}}
+</style></head><body>
+<div class="mb"><a href="index.html">一覧へもどる</a><span>見本です</span><a href="p1.html">案1 番付</a><a href="p2.html" aria-current="page">案2 土俵</a><a href="p3.html">案3 幟</a></div><style>.mb{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;background:#fff;color:#222;font:700 15px/1.5 sans-serif;padding:7px 20px;border-bottom:1px solid #ccc}.mb span{font-weight:400;margin-right:auto}.mb a{color:#222;padding:5px 0}.mb a[aria-current]{text-decoration:none;border-bottom:3px solid}@media(max-width:560px){.mb{gap:0 14px;font-size:14px;padding:4px 12px}.mb span{display:none}}</style>
+<div class="maku" id="top"><div class="w"><a class="logo s" href="#top">すみだAI教室</a><nav><a href="#tori">講座と料金</a><a href="#kin">AIの禁じ手</a><a href="#who">講師</a><a class="p" href="tel:08048855430">080-4885-5430</a><a class="btn" href="https://sumida-ai.jp/contact.html">体験を申し込む</a></nav></div><svg class="fusa" viewBox="0 0 46 178" aria-hidden="true"><path d="M23 0v34" stroke="#1D6655" stroke-width="7"/><path d="M9 66c0-20 5-34 14-34s14 14 14 34l5 106q-19 7-38 0z" fill="#2F8F79"/><path d="M10 66Q8.4 120 7.1 172M14 66Q12.9 120 12.0 172M18 66Q17.4 120 16.9 172M22 66Q21.9 120 21.8 172M26 66Q26.4 120 26.7 172M30 66Q30.8 120 31.5 172M34 66Q35.3 120 36.4 172" stroke="#1D6655" stroke-width="1.6" fill="none"/><path d="M8 62q15 7 30 0" stroke="#E9C46A" stroke-width="6" fill="none"/></svg><svg class="fusa" viewBox="0 0 46 178" aria-hidden="true"><path d="M23 0v34" stroke="#8C1B0D" stroke-width="7"/><path d="M9 66c0-20 5-34 14-34s14 14 14 34l5 106q-19 7-38 0z" fill="#C02C1A"/><path d="M10 66Q8.4 120 7.1 172M14 66Q12.9 120 12.0 172M18 66Q17.4 120 16.9 172M22 66Q21.9 120 21.8 172M26 66Q26.4 120 26.7 172M30 66Q30.8 120 31.5 172M34 66Q35.3 120 36.4 172" stroke="#8C1B0D" stroke-width="1.6" fill="none"/><path d="M8 62q15 7 30 0" stroke="#E9C46A" stroke-width="6" fill="none"/></svg><svg class="fusa" viewBox="0 0 46 178" aria-hidden="true"><path d="M23 0v34" stroke="#CFC7BC" stroke-width="7"/><path d="M9 66c0-20 5-34 14-34s14 14 14 34l5 106q-19 7-38 0z" fill="#FFFFFF"/><path d="M10 66Q8.4 120 7.1 172M14 66Q12.9 120 12.0 172M18 66Q17.4 120 16.9 172M22 66Q21.9 120 21.8 172M26 66Q26.4 120 26.7 172M30 66Q30.8 120 31.5 172M34 66Q35.3 120 36.4 172" stroke="#CFC7BC" stroke-width="1.6" fill="none"/><path d="M8 62q15 7 30 0" stroke="#E9C46A" stroke-width="6" fill="none"/></svg><svg class="fusa" viewBox="0 0 46 178" aria-hidden="true"><path d="M23 0v34" stroke="#000" stroke-width="7"/><path d="M9 66c0-20 5-34 14-34s14 14 14 34l5 106q-19 7-38 0z" fill="#1D130C"/><path d="M10 66Q8.4 120 7.1 172M14 66Q12.9 120 12.0 172M18 66Q17.4 120 16.9 172M22 66Q21.9 120 21.8 172M26 66Q26.4 120 26.7 172M30 66Q30.8 120 31.5 172M34 66Q35.3 120 36.4 172" stroke="#000" stroke-width="1.6" fill="none"/><path d="M8 62q15 7 30 0" stroke="#E9C46A" stroke-width="6" fill="none"/></svg></div>
+<main class="ring"><img src="img/dohyo.svg" width="1400" height="1400" alt=""><div class="w">
+ <h1><span>AIと、</span><span>ひと稽古。</span></h1><p class="lead">墨田区発、シニアのためのAI・スマホ教室です。東からたずねると、西のAIが答えます。</p>
+ <div class="bout">
+  <div class="side east"><h2>東<small>あなたが聞く</small></h2><ul id="qs"></ul></div>
+  <div class="mid"><i></i><button class="gun" type="button" id="next"><svg viewBox="0 0 118 216" aria-hidden="true"><path d="M59 3C28 3 6 18 6 44c0 16 10 24 10 36S6 100 6 114c0 24 22 36 53 36s53-12 53-36c0-14-10-22-10-34s10-20 10-36C112 18 90 3 59 3z" fill="#46256A" stroke="#E9C46A" stroke-width="5"/><path d="M53 150h12v52H53z" fill="#1D130C"/><path d="M59 200v14" stroke="#C02C1A" stroke-width="9"/></svg><span class="v s">次の一番</span></button></div>
+  <div class="side west"><h2>西<small>AIが答える</small></h2><div class="paper" aria-live="polite"><p class="q">来月、夫婦で温泉に2泊したいです。二人とも70代で、長い距離は歩けません。</p><p class="a">宿から送迎のある場所を中心に、3か所だけ回る案をご提案します。
+
+1日目　到着後すぐ入浴、夕食は宿で
+2日目　送迎のある庭園と、足湯
+3日目　朝はゆっくり、駅前で買い物</p><p class="t"><b>稽古のコツ</b>　「70代」「歩けない」と、事情を先に伝えます。宿の送迎は、予約の前に電話で確かめてください。</p></div></div>
+ </div>
+ <p class="go"><a class="btn" href="https://sumida-ai.jp/contact.html">体験を申し込む（60分 500円）</a></p><p class="n">※ 実際の画面ではありません。頼み方と返ってくる内容の例です。</p>
+</div></main>
+<section class="sec tori" id="tori"><div class="w"><h2>取組表</h2><p>東の困りごとに、西の講座が当たります。すべて税込。入会金も教材費もいただきません。</p>
+ <div class="hd s"><span>西</span><span></span><span>東</span></div><ul><li><a href="https://sumida-ai.jp/course/taiken.html"><span class="k">AIを一度もさわったことがない</span><span class="c"></span><span class="g"><b class="s">はじめて体験</b><small>60分・初回のみ</small><strong>500円</strong></span></a></li><li><a href="https://sumida-ai.jp/course/jitaku.html"><span class="k">自分のスマホを、家で見てほしい</span><span class="c"></span><span class="g"><b class="s">自宅へ出張</b><small>60分・交通費込</small><strong>4,400円</strong></span></a></li><li><a href="https://sumida-ai.jp/course/kobetsu.html"><span class="k">聞きたいことが1つある</span><span class="c"></span><span class="g"><b class="s">個別相談</b><small>60分・オンライン</small><strong>3,300円</strong></span></a></li><li><a href="https://sumida-ai.jp/course/anshin.html"><span class="k">あやしいメールや電話が心配</span><span class="c"></span><span class="g"><b class="s">安心講座</b><small>90分</small><strong>2,000円</strong></span></a></li><li><a href="https://sumida-ai.jp/course/nyumon.html"><span class="k">基礎から順番に習いたい</span><span class="c"></span><span class="g"><b class="s">やさしいAI入門</b><small>90分 × 全4回</small><strong>9,800円</strong></span></a></li><li><a href="https://sumida-ai.jp/course/seikatsu.html"><span class="k">毎週つづけて、暮らしに使いたい</span><span class="c"></span><span class="g"><b class="s">生活活用</b><small>90分 × 月4回</small><strong>月 5,500円</strong></span></a></li><li><a href="https://sumida-ai.jp/course/chokai.html"><span class="k">町会や施設のみんなで受けたい</span><span class="c"></span><span class="g"><b class="s">町会・施設へ出張</b><small>90分〜</small><strong>応相談</strong></span></a></li><li><a href="https://sumida-ai.jp/course/web-seisaku.html"><span class="k">自分のホームページを作りたい</span><span class="c"></span><span class="g"><b class="s">ホームページ作成</b><small>3時間・要パソコン</small><strong>30,000円</strong></span></a></li></ul></div></section>
+<section class="sec kin" id="kin"><div class="w"><div><h2>AIの禁じ手</h2><p>この四つは、AIの答えだけで決めないでください。AIは、知らないことでももっともらしく答えることがあります。便利な使い方と同じくらい、この線引きをお伝えしています。</p></div><ul class="s"><li class="v">お薬</li><li class="v">治療</li><li class="v">お金</li><li class="v">手続き</li></ul></div></section>
+<section class="sec" id="who"><div class="w who"><img src="img/teacher.jpg" width="1040" height="1040" alt="講師 竹内 直政"><div><h2>竹内 直政</h2><ul><li>銀行でデジタル化の推進を担当</li><li>デジタルが苦手な方に伝えることが本業</li><li>出張もオンラインも、同じ講師がうかがいます</li></ul><p>むずかしい言葉は使いません。何度でも聞いてください。それが私の仕事です。</p><p class="n" style="margin-top:14px">※ 勤務先が当教室を運営・公認しているものではありません。</p></div></div></section>
+<section class="sec end"><div class="w"><h2>お待ちしています。</h2><a class="t s" href="tel:08048855430">080-4885-5430</a><p>受付 9:00〜23:00。体験だけで終えていただいて構いません。</p><a class="btn" href="https://sumida-ai.jp/contact.html">体験を申し込む（60分 500円）</a></div></section>
+<footer><div class="w">すみだAI教室　運営：AIプロジェクトチーム</div></footer>
+<script>{
+const $=s=>document.querySelector(s),q=$('.q'),a=$('.a'),t=$('.t');
+const Q=[['温泉旅行を考えて',q.textContent,a.textContent,t.textContent.replace(/^稽古のコツ\s*/,'')],
+['入学祝いの手紙',"孫が小学校に入ります。お祝いに添える短い手紙を、下書きしてください。","ご入学おめでとう。\n\nランドセルを背負った姿を、早く見たいです。困ったことがあったら、いつでも電話してね。\n\nもう少しくだけた言い方にもできます。","そのまま写さず、思い出を一つ足すと、ご自分の手紙になります。"],
+['大根と鶏肉で一品',"冷蔵庫に大根と鶏肉があります。塩分ひかえめで、何か作れますか？","鶏と大根のやわらか煮はいかがですか。\n\n1　大根を1cmの厚さに切る\n2　鶏肉と一緒に、だしで20分煮る\n3　しょうゆは最後に小さじ2だけ","「2人分で」「柔らかく」と続けて頼むと、作り方を変えてくれます。"],
+['あやしいメールが来た',"「荷物を届けられませんでした」とメールが来ました。リンクを押してもいいですか？","押さないでください。\n\n宅配会社のふりをした、にせのメールがよくあります。いつも使っている公式の窓口で確かめましょう。","心配なときは、警察の相談電話 #9110 か、消費者ホットライン 188 へ。人に聞いてよい場面です。"],
+['薬を減らしてもいい？',"血圧が下がってきたので、薬を減らしてもいいですか？","それは、私がお答えしてよいことではありません。\n\n自己判断で減らさず、お医者さんか薬剤師さんに聞いてください。","これは禁じ手です。AIが「大丈夫です」と答えてしまうこともあります。お薬のことは、必ず人に確かめます。"]];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let run=0,cur=0;
+const show=async i=>{cur=i;const me=++run,[,x,y,z]=Q[i];document.querySelectorAll('#qs button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+ q.textContent=x;t.hidden=true;const end=()=>{a.textContent=y;const b=document.createElement('b');b.textContent='稽古のコツ';t.replaceChildren(b,'　'+z);t.hidden=false};
+ if(calm)return end();for(let n=2;n<y.length;n+=2){a.textContent=y.slice(0,n);await new Promise(r=>setTimeout(r,26));if(me!==run)return}end()};
+Q.forEach(([l],i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=l;b.setAttribute('aria-pressed',i===0);b.onclick=()=>show(i);li.append(b);$('#qs').append(li)});
+$('#next').onclick=()=>show((cur+1)%Q.length)}</script>
+</body></html>
