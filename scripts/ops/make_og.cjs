@@ -25,28 +25,28 @@ function readArticle(file) {
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 const b64 = (f, type) => `data:${type};base64,${fs.readFileSync(path.join(ROOT, f)).toString('base64')}`;
-const FOOT = '<div class="foot"><div class="mark">AI</div><div><div class="name">すみだAI教室</div><div class="op">運営：AIプロジェクトチーム</div></div></div>';
-// 見た目はサイトと同じ「花火の夜」。見出しの書体は public/assets/fonts のものを使う
+const FOOT = '<div class="foot"><div class="name">すみだAI教室</div><div class="op">運営：AIプロジェクトチーム</div></div>';
+// 見た目はサイトと同じ「土俵」。教室名とトップの題は筆の書体、記事の題は読みやすいゴシック
 const page = (body) => `<!doctype html><html lang="ja"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&display=block" rel="stylesheet">
 <style>
-@font-face{font-family:Maru;font-weight:900;src:url(${b64('public/assets/fonts/maru-900.woff2', 'font/woff2')}) format("woff2")}
+@font-face{font-family:Sumoji;src:url(${b64('public/assets/fonts/sumo.woff2', 'font/woff2')}) format("woff2")}
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;overflow:hidden;position:relative;background:#0A1C4A;color:#fff;font-family:'Noto Sans JP',sans-serif;font-weight:700}
-.fire{position:absolute;right:-60px;bottom:-34px;width:640px}
-.river{position:absolute;left:0;bottom:0;width:1200px}
-.in{position:absolute;inset:54px 64px 46px;display:flex;flex-direction:column;align-items:flex-start}
-.pill{font-size:28px;color:#0A1C4A;background:#FFC94D;border-radius:999px;padding:7px 28px}
-h1{font-family:Maru,'Noto Sans JP';font-weight:900;margin-top:30px;line-height:1.36;word-break:auto-phrase;text-wrap:balance;line-break:strict;font-feature-settings:"palt"}
-.sub{margin-top:12px;font-size:40px;color:#FFC94D}
-.foot{margin-top:auto;display:flex;align-items:center;gap:20px}
-.mark{width:68px;height:68px;border-radius:50%;background:#fff;color:#0A1C4A;font-size:28px;display:grid;place-items:center}
-.name{font-family:Maru;font-weight:900;font-size:36px;line-height:1.15}
-.op{font-size:20px;color:#D5E1F8;margin-top:4px}
-</style></head><body>${body}</body></html>`;
+body{width:1200px;height:630px;overflow:hidden;position:relative;background:#C79C66;color:#1D130C;font-family:'Noto Sans JP',sans-serif;font-weight:700}
+.ring{position:absolute;width:1400px;height:1400px;top:-385px}
+.maku{position:absolute;left:0;top:0;right:0;height:26px;background:#46256A}
+.in{position:absolute;inset:70px 70px 48px;display:flex;flex-direction:column;align-items:flex-start}
+.pill{font-size:28px;color:#fff;background:#46256A;border-radius:6px;padding:6px 24px}
+h1{font-weight:900;margin-top:28px;line-height:1.38;max-width:840px;word-break:auto-phrase;text-wrap:balance;line-break:strict}
+.sub{margin-top:12px;font-size:38px;color:#7E1A0B}
+.foot{margin-top:auto;display:flex;align-items:baseline;gap:22px}
+.fd,.name{font-family:Sumoji;font-weight:400;-webkit-text-stroke:.026em}.name{font-size:52px;line-height:1.1}
+.op{font-size:22px}
+.home{text-align:center;align-items:center;justify-content:center}.home h1{max-width:none;font-size:150px;line-height:1.15;margin:0;white-space:nowrap}.home p{font-size:36px;margin-top:22px}.home .name{font-size:58px;margin-bottom:12px}
+</style></head><body>${body}<div class="maku"></div></body></html>`;
+const ringImg = (left) => `<img class="ring" style="left:${left}px" src="${b64('public/assets/art/dohyo.svg', 'image/svg+xml')}" alt="">`;
 // サイト全体の画像（og-image.png）
-const homeHtml = () => page(`<img class="river" src="${b64('public/assets/art/hanabi-river.svg', 'image/svg+xml')}" alt="">
-<div class="in"><span class="pill">墨田区発・シニアのためのAI/スマホ教室</span><h1 style="font-size:70px">はじめてのAIを、<br>暮らしの楽しみに。</h1>${FOOT}</div>`);
+const homeHtml = () => page(`${ringImg(-100)}<div class="in home"><div class="name">すみだAI教室</div><h1 class="fd">AIと、ひと稽古。</h1><p>墨田区発・シニアのためのAI・スマホ教室</p></div>`);
 
 function html({ title, cat }) {
   // 【】の部分は2行目に回して小さく出す
@@ -54,7 +54,7 @@ function html({ title, cat }) {
   const main = m[1];
   const sub = m[2] || '';
   const size = main.length <= 14 ? 76 : main.length <= 22 ? 66 : 56;
-  return page(`<img class="fire" src="${b64('public/assets/art/hanabi-still.svg', 'image/svg+xml')}" alt="">
+  return page(`${ringImg(815)}
 <div class="in"><span class="pill">${esc(cat)}</span>
 <h1 style="font-size:${size}px">${esc(main)}</h1>${sub ? `<p class="sub">${esc(sub)}</p>` : ''}${FOOT}</div>`);
 }
@@ -68,7 +68,6 @@ function html({ title, cat }) {
   if (process.argv.includes('--home')) {
     await tab.setContent(homeHtml(), { waitUntil: 'networkidle' });
     await tab.evaluate(() => document.fonts.ready);
-    await tab.waitForTimeout(2800); // 花火が開ききるのを待つ
     await tab.screenshot({ path: path.join(ROOT, 'public/assets/og-image.png') });
     console.log('作成: public/assets/og-image.png');
   }
