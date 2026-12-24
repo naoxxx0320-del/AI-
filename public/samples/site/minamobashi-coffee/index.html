@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>みなも橋珈琲（架空）｜作例｜すみだAI教室</title>
+<meta name="description" content="すみだAI教室がAIで作った喫茶店のサイトの作例です。みなも橋珈琲は架空のお店です。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  @property --c{syntax:"<color>";inherits:true;initial-value:#6F3717}
+  :root{color-scheme:light;--c:#6F3717;--river:#CFDDE3;--river-d:#B4C9D2;--ink:#2A1710;--soft:#5A463C;--blue:#275A86;transition:--c .7s ease;
+    --maru:"Hiragino Maru Gothic ProN","Hiragino Maru Gothic Pro","BIZ UDPGothic","Yu Gothic Medium","Noto Sans JP",Meiryo,"Noto Sans CJK JP",IPAGothic,sans-serif}
+  *{box-sizing:border-box;margin:0;min-width:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:var(--maru);font-size:18px;line-height:1.95;color:var(--ink);background:var(--river);word-break:auto-phrase;overflow-wrap:break-word}
+  main{overflow-x:clip}
+  a{color:inherit}ul{list-style:none;padding:0}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+  .demo-bar{background:#FFF3C4;color:#5A4500;text-align:center;font-size:15px;line-height:1.7;padding:9px 16px}.demo-bar a{font-weight:700}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  h2{font-size:clamp(28px,3.6vw,40px);line-height:1.5;font-weight:700}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:22px}
+  .logo{font-size:23px;font-weight:700;letter-spacing:.08em}
+  nav a{margin-left:28px;text-decoration:none;font-size:17px;padding:8px 0;display:inline-block}nav a:hover{text-decoration:underline;text-underline-offset:7px}
+  /* いちばん上：カップと縦書き */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:0 clamp(40px,7vw,110px);padding-block:10px 90px;align-items:start}
+  .cup{margin-left:clamp(-150px,-9vw,0px);grid-row:1/3}
+  .cup svg{display:block;width:100%;height:auto;overflow:visible}
+  h1{writing-mode:vertical-rl;font-size:clamp(40px,4.7vw,66px);line-height:1.75;font-weight:700;letter-spacing:.1em;white-space:nowrap;margin-top:24px}h1 span{display:block}
+  .nb{display:inline-block}
+  .lead{grid-column:2;max-width:15em;margin-top:34px}
+  .ripple{transform-origin:300px 300px;transform:scale(.1);opacity:0}
+  .go .ripple{animation:r 1.5s ease-out}
+  @keyframes r{0%{transform:scale(.1);opacity:.55}100%{transform:scale(1);opacity:0}}
+  /* 焼き加減 */
+  .roast{background:#fff;padding:clamp(38px,5vw,60px) 0}
+  .roast .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:26px clamp(34px,6vw,80px);align-items:center}
+  .roast h2{margin-bottom:14px}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:60px;background:none;cursor:pointer;margin:0;display:block}
+  input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#9A5526,#6F3717 33%,#47210F 66%,#23100A)}
+  input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#9A5526,#6F3717 33%,#47210F 66%,#23100A)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:58px;margin-top:-22px;border:4px solid #fff;border-radius:50%;background:linear-gradient(97deg,transparent 45%,#fff9 46%,#fff9 53%,transparent 54%) var(--c);box-shadow:0 3px 10px #2a171066}
+  input[type=range]::-moz-range-thumb{width:38px;height:50px;border:4px solid #fff;border-radius:50%;background:linear-gradient(97deg,transparent 45%,#fff9 46%,#fff9 53%,transparent 54%) var(--c);box-shadow:0 3px 10px #2a171066}
+  .marks{display:flex;justify-content:space-between;font-weight:700;font-size:17px}
+  .marks button{font:inherit;color:inherit;background:none;border:0;min-height:44px;padding:4px 2px;cursor:pointer}.marks button:hover{text-decoration:underline;text-underline-offset:6px}
+  .marks [aria-pressed=true]{border-bottom:3px solid var(--c)}
+  .taste b{display:block;font-size:clamp(25px,2.8vw,32px);line-height:1.6;color:var(--c)}
+  section{padding-block:clamp(64px,8vw,110px)}
+  /* お品書き */
+  .menu .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(40px,8vw,110px)}
+  .menu h2{margin-bottom:12px}
+  .menu li{padding:17px 0;border-bottom:1px solid #8FA8B3}
+  .menu li div{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+  .menu h3{font-size:22px;line-height:1.6}.menu p{color:var(--soft);font-size:17px}
+  .blank{font-size:16px;border-bottom:2px dashed currentColor;opacity:.85}
+  /* 席 */
+  .seat{background:var(--river-d)}
+  .seat h2{margin-bottom:34px}
+  .seat ul{display:grid;grid-template-columns:3fr 4fr 6fr;gap:clamp(24px,4vw,54px)}
+  .seat li{display:flex;flex-direction:column}
+  .seat svg{width:100%;height:200px;display:block;margin-bottom:18px}
+  .seat h3{font-size:23px;line-height:1.6}
+  .beans .wrap{max-width:820px}
+  .beans p{font-size:20px;margin-top:14px}
+  /* お店の情報（選んだ焼き加減の色になる） */
+  .info{background:var(--c);color:#fff}
+  .info h2{margin-bottom:22px}
+  .info dl>div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 24px;padding:17px 0;border-top:1px solid #ffffff55}
+  .info dt{font-weight:700}.info dd{margin:0}
+  footer{background:var(--ink);color:#EADFD8;text-align:center;font-size:15px;padding:28px 20px}
+  @media (max-width:820px){nav{display:none}
+    .hero{grid-template-columns:minmax(0,1fr) auto;gap:0 20px;padding-block:0 50px}
+    h1{font-size:min(10.6vw,56px);grid-column:2;grid-row:1;line-height:1.6;margin-top:6px}.lead{grid-column:1;grid-row:1;align-self:end;margin:0}
+    .cup{grid-column:1/-1;grid-row:2;margin:26px -44px 0}
+    .roast .wrap,.menu .wrap{grid-template-columns:minmax(0,1fr)}
+    .seat ul{grid-template-columns:minmax(0,1fr);gap:44px}.seat svg{height:170px}}
+  @media (max-width:560px){.logo{font-size:21px}.info dl>div{grid-template-columns:minmax(0,1fr)}.marks{font-size:16px}}
+  @media (prefers-reduced-motion:reduce){:root{transition:none}.go .ripple{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo-bar">これは<a href="/samples/">すみだAI教室の作例</a>です。「みなも橋珈琲」は架空のお店で、住所・電話番号もありません。</div>
+<header><div class="wrap"><div class="logo">みなも橋珈琲</div><nav aria-label="ページ内のメニュー"><a href="#roast">焼き加減</a><a href="#menu">お品書き</a><a href="#seat">席</a><a href="#info">お店の情報</a></nav></div></header>
+<main>
+  <div class="wrap hero">
+    <div class="cup" id="cup">
+      <svg viewBox="0 0 640 600" role="img" aria-label="真上から見たコーヒーカップ。コーヒーの表面に橋が映っています">
+        <defs>
+          <clipPath id="k"><circle cx="300" cy="300" r="178"/></clipPath>
+          <radialGradient id="sa" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".72" stop-color="#F6F9FA"/><stop offset="1" stop-color="#DCE6EA"/></radialGradient>
+          <radialGradient id="ed"><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset=".95" stop-color="#000" stop-opacity=".22"/><stop offset=".97" stop-color="#E9A968" stop-opacity=".6"/><stop offset="1" stop-color="#E9A968" stop-opacity=".25"/></radialGradient>
+          <linearGradient id="li" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <filter id="wa" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".01 .09" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <filter id="sh" x="-20%" y="-20%" width="150%" height="150%"><feGaussianBlur stdDeviation="16"/></filter>
+        </defs>
+        <ellipse cx="322" cy="326" rx="282" ry="272" fill="#5D7F8E" opacity=".5" filter="url(#sh)"/>
+        <circle cx="300" cy="300" r="284" fill="url(#sa)"/>
+        <circle cx="300" cy="300" r="270" fill="none" stroke="#275A86" stroke-width="5"/><circle cx="300" cy="300" r="260" fill="none" stroke="#275A86" stroke-width="1.5"/>
+        <ellipse cx="316" cy="320" rx="206" ry="202" fill="#7A99A6" opacity=".55" filter="url(#sh)"/>
+        <g transform="rotate(32 300 300)"><path d="M486 268h62a32 32 0 0 1 0 64h-62" fill="none" stroke="#C9D8DE" stroke-width="28"/><path d="M486 268h62a32 32 0 0 1 0 64h-62" fill="none" stroke="#fff" stroke-width="22"/></g>
+        <circle cx="300" cy="300" r="200" fill="#fff"/><circle cx="300" cy="300" r="194" fill="none" stroke="#275A86" stroke-width="4"/><circle cx="300" cy="300" r="184" fill="#DDE6E9"/>
+        <circle cx="300" cy="300" r="178" style="fill:var(--c)"/>
+        <g clip-path="url(#k)">
+          <g filter="url(#wa)" fill="#F6DFC4" opacity=".42">
+            <path fill-rule="evenodd" d="M100 292Q300 236 500 292V400H100ZM128 400V372a42 46 0 0 1 84 0V400ZM240 400V356a60 66 0 0 1 120 0V400ZM388 400V372a42 46 0 0 1 84 0V400Z"/>
+            <path d="M100 268Q300 212 500 268v8Q300 220 100 276Z"/><path d="M120 259h5v24h-5ZM144 254h5v24h-5ZM168 249h5v24h-5ZM192 244h5v24h-5ZM216 241h5v24h-5ZM240 239h5v24h-5ZM264 237h5v24h-5ZM288 236h5v24h-5ZM312 236h5v24h-5ZM336 237h5v24h-5ZM360 239h5v24h-5ZM384 241h5v24h-5ZM408 244h5v24h-5ZM432 249h5v24h-5ZM456 254h5v24h-5ZM480 259h5v24h-5Z"/>
+          </g>
+          <g stroke="#F6DFC4" stroke-width="4" stroke-linecap="round" opacity=".3"><path d="M150 414h96M286 420h120M210 436h70M320 440h64M262 456h90"/></g>
+          <circle class="ripple" cx="300" cy="300" r="172" fill="none" stroke="#fff" stroke-width="5"/>
+          <circle cx="300" cy="300" r="178" fill="url(#li)"/>
+        </g>
+        <circle cx="300" cy="300" r="178" fill="url(#ed)"/>
+      </svg>
+    </div>
+    <h1><span>川のそばで、</span><span>ゆっくり一杯。</span></h1>
+    <p class="lead">橋のたもとの、小さな喫茶店です。豆を店で焼いて、<span class="nb">一杯ずつ</span>淹れています。</p>
+  </div>
+  <div class="roast" id="roast"><div class="wrap">
+    <div><h2 id="rl">焼き加減を選ぶ</h2>
+      <input type="range" id="r" min="0" max="3" step="1" value="1" aria-labelledby="rl">
+      <div class="marks" id="m"><button type="button">浅い</button><button type="button">中くらい</button><button type="button">やや深い</button><button type="button">深い</button></div></div>
+    <p class="taste" id="t" aria-live="polite"></p>
+  </div></div>
+  <section class="menu" id="menu"><div class="wrap">
+    <div><h2>飲みもの</h2><ul>
+      <li><div><h3>みなも橋ブレンド</h3><span class="blank">ここに値段を入れる</span></div><p>焼き加減を4つから選べます</p></li>
+      <li><div><h3>カフェオレ</h3><span class="blank">ここに値段を入れる</span></div><p>やや深い豆と、あたたかい牛乳を半分ずつ</p></li>
+      <li><div><h3>ミルクティー</h3><span class="blank">ここに値段を入れる</span></div><p>小さなポットでお出しします</p></li>
+      <li><div><h3>りんごジュース</h3><span class="blank">ここに値段を入れる</span></div><p>コーヒーが苦手な方と、お子さんに</p></li>
+    </ul></div>
+    <div><h2>軽い食べもの</h2><ul>
+      <li><div><h3>厚切りトースト</h3><span class="blank">ここに値段を入れる</span></div><p>バターか、いちごジャムで</p></li>
+      <li><div><h3>たまごサンド</h3><span class="blank">ここに値段を入れる</span></div><p>たまごを焼いて、熱いうちにはさみます</p></li>
+      <li><div><h3>かためのプリン</h3><span class="blank">ここに値段を入れる</span></div><p>深い焼き加減のコーヒーに合わせて</p></li>
+    </ul></div>
+  </div></section>
+  <section class="seat" id="seat"><div class="wrap"><h2>席のご案内</h2><ul>
+    <li><svg viewBox="0 0 180 200" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><rect x="0" y="40" width="180" height="70" fill="#8A5A35"/><circle cx="90" cy="76" r="24" fill="#fff"/><circle cx="90" cy="76" r="15" style="fill:var(--c)"/><circle cx="90" cy="156" r="27" fill="#275A86"/></svg><h3>窓ぎわのひとり席</h3><p>川に向いた席です。本を一冊持ってどうぞ。</p></li>
+    <li><svg viewBox="0 0 250 200" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><g fill="#275A86"><circle cx="39" cy="150" r="27"/><circle cx="167" cy="38" r="27"/></g><circle cx="103" cy="94" r="70" fill="#8A5A35"/><circle cx="70" cy="122" r="21" fill="#fff"/><circle cx="70" cy="122" r="13" style="fill:var(--c)"/><circle cx="136" cy="66" r="21" fill="#fff"/><circle cx="136" cy="66" r="13" style="fill:var(--c)"/><rect x="112" y="104" width="34" height="26" rx="3" transform="rotate(-24 129 117)" fill="#F3D27A"/></svg><h3>ふたりの丸テーブル</h3><p>小さな声でも話せる近さです。</p></li>
+    <li><svg viewBox="0 0 400 200" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><rect y="62" width="400" height="76" fill="#8A5A35"/><g fill="#275A86"><circle cx="70" cy="27" r="27"/><circle cx="200" cy="27" r="27"/><circle cx="330" cy="27" r="27"/><circle cx="70" cy="173" r="27"/><circle cx="200" cy="173" r="27"/><circle cx="330" cy="173" r="27"/></g><g fill="#fff"><circle cx="70" cy="81" r="15"/><circle cx="200" cy="81" r="15"/><circle cx="330" cy="81" r="15"/><circle cx="70" cy="119" r="15"/><circle cx="200" cy="119" r="15"/><circle cx="330" cy="119" r="15"/></g><g style="fill:var(--c)"><circle cx="70" cy="81" r="9.5"/><circle cx="200" cy="81" r="9.5"/><circle cx="330" cy="81" r="9.5"/><circle cx="70" cy="119" r="9.5"/><circle cx="200" cy="119" r="9.5"/><circle cx="330" cy="119" r="9.5"/></g></svg><h3>奥の大きなテーブル</h3><p>ご近所の集まりや、ご家族で。ひとりで座っても構いません。</p></li>
+  </ul></div></section>
+  <section class="beans"><div class="wrap"><h2>豆を持ち帰る</h2><p>店で焼いた豆を、袋に詰めてお渡しします。おうちの道具を教えてください。粉の細かさを合わせて挽きます。</p></div></section>
+  <section class="info" id="info"><div class="wrap"><h2>お店の情報</h2><dl>
+    <div><dt>住所</dt><dd><span class="blank">ここに住所を入れる</span></dd></div>
+    <div><dt>開いている時間</dt><dd><span class="blank">ここに営業時間を入れる</span></dd></div>
+    <div><dt>お休み</dt><dd><span class="blank">ここに定休日を入れる</span></dd></div>
+    <div><dt>電話</dt><dd><span class="blank">ここに電話番号を入れる</span></dd></div>
+    <div><dt>席の数</dt><dd><span class="blank">ここに席の数を入れる</span></dd></div>
+  </dl></div></section>
+</main>
+<footer>© みなも橋珈琲（架空）　｜　この作例は <a href="/samples/minamobashi-coffee.html">すみだAI教室がAIで作りました（作り方を見る）</a></footer>
+<script>
+{
+  const R = [
+    ['浅い', '#9A5526', 'さわやかな酸味。', '紅茶のように軽い口あたりです。'],
+    ['中くらい', '#6F3717', '酸味と苦味が半分ずつ。', '迷ったら、ここからどうぞ。'],
+    ['やや深い', '#47210F', '苦味のなかに甘い香り。', '牛乳を入れても味が残ります。'],
+    ['深い', '#23100A', 'しっかり苦く、長いあと味。', 'かためのプリンといっしょに。'],
+  ];
+  const r = document.getElementById('r'), t = document.getElementById('t'), cup = document.getElementById('cup'), marks = [...document.querySelectorAll('#m button')];
+  function show(i, move) {
+    const [n, c, a, b] = R[i];
+    document.documentElement.style.setProperty('--c', c);
+    r.value = i; r.setAttribute('aria-valuetext', n);
+    marks.forEach((m, k) => m.setAttribute('aria-pressed', k === i));
+    t.innerHTML = `<b>${a}</b>${b}`;
+    if (move) { cup.classList.remove('go'); void cup.offsetWidth; cup.classList.add('go'); }
+  }
+  r.oninput = () => show(+r.value, true);
+  marks.forEach((m, k) => m.onclick = () => show(k, true));
+  show(1);
+}
+</script>
+</body>
+</html>
