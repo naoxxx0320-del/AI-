@@ -37,7 +37,7 @@ body{width:1200px;height:630px;overflow:hidden;position:relative;background:#C79
 .maku{position:absolute;left:0;top:0;right:0;height:26px;background:#46256A}
 .in{position:absolute;inset:70px 70px 48px;display:flex;flex-direction:column;align-items:flex-start}
 .pill{font-size:28px;color:#fff;background:#46256A;border-radius:6px;padding:6px 24px}
-h1{font-weight:900;margin-top:28px;line-height:1.38;max-width:840px;word-break:auto-phrase;text-wrap:balance;line-break:strict}
+h1{font-weight:900;margin-top:28px;line-height:1.38;max-width:800px;word-break:auto-phrase;text-wrap:balance;line-break:strict}
 .sub{margin-top:12px;font-size:38px;color:#7E1A0B}
 .foot{margin-top:auto;display:flex;align-items:baseline;gap:22px}
 .fd,.name{font-family:Sumoji;font-weight:400;-webkit-text-stroke:.026em}.name{font-size:52px;line-height:1.1}
