@@ -5,7 +5,7 @@ import { courseEventsSection } from '../../lib/events';
 import { relatedSection } from '../../lib/posts';
 
 // 日程が決まっている回があるときだけ、申し込みの案内の前に開催日を出す
-const body = raw.replace('<section class="cta-band"', relatedSection(['nise-keisatsu-sagi', 'kisei-oya-denwa', 'sagi-mail-mikata'], false) + courseEventsSection('anshin') + '<section class="cta-band"');
+const body = raw.replace('<section class="cta-band"', relatedSection(['line-nottori', 'support-sagi', 'nise-keisatsu-sagi', 'sagi-mail-mikata', 'kisei-oya-denwa', 'ai-kakanai-joho'], false) + courseEventsSection('anshin') + '<section class="cta-band"');
 
 const meta = {
   "title": "シニア向けスマホ・AIの安全講座｜すみだAI教室",

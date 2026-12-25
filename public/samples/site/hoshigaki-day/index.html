@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デイサービス ほしがきの家（架空）｜作例｜すみだAI教室</title>
+<meta name="description" content="すみだAI教室がAIで作ったデイサービスのサイトの作例です。ほしがきの家は架空の施設です。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  :root{color-scheme:light;--sun:#FFDD66;--leaf:#1F4A33;--leaf-d:#143324;--ink:#1D2A1F;--soft:#47553F;--kaki:#E8751A;--wood:#D9A868;--wood-d:#5B3A20}
+  *{box-sizing:border-box;margin:0;min-width:0}
+  html{font-size:20px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}html.big{font-size:24px}
+  body{font-family:"BIZ UDPGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-size:1rem;line-height:1.85;color:var(--ink);background:#fff;word-break:auto-phrase;overflow-wrap:break-word}
+  main{overflow-x:clip}a{color:inherit}ul,ol{list-style:none;padding:0}button{font:inherit;color:inherit}
+  :focus-visible{outline:4px solid var(--leaf);outline-offset:3px}
+  .demo-bar{background:#fff;color:#5A4500;text-align:center;font-size:15px;line-height:1.7;padding:9px 16px}.demo-bar a{font-weight:700}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}.nb{display:inline-block}
+  h1,h2,h3{line-height:1.45;font-weight:700}h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:1.1rem;color:var(--leaf)}
+  header{background:var(--leaf);color:#fff}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px 24px;padding-block:14px;flex-wrap:wrap}
+  .logo{font-weight:700;font-size:1.15rem;line-height:1.4}.logo small{display:block;font-size:.8rem;font-weight:400}
+  .size{border:2px solid #fff;background:none;border-radius:6px;min-height:50px;padding:4px 18px;font-weight:700;cursor:pointer}.size:hover{background:#fff;color:var(--leaf)}
+  /* 軒先と縁側 */
+  .house{background:linear-gradient(#FFE587,var(--sun))}
+  .eaves{height:34px;background:repeating-linear-gradient(90deg,#7B5230 0 26px,transparent 26px 84px) 0 100%/100% 16px no-repeat,linear-gradient(var(--wood-d),#4A2E18) 0 0/100% 20px no-repeat}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,4vw,60px);align-items:center}
+  .txt{padding-block:34px}
+  h1{font-size:min(10.4vw,clamp(1.65rem,3.4vw,2.5rem));color:var(--leaf-d)}h1 span{display:block}
+  .hero p{margin:.9rem 0 1.4rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:10px 32px;border-radius:8px;background:var(--leaf);color:#fff;font-weight:700;font-size:1.05rem;text-decoration:none}.btn:hover{background:var(--leaf-d)}
+  .strings{display:grid;grid-template-columns:repeat(5,1fr);margin-top:-16px;align-self:start}
+  .st{background:none;border:0;padding:0 0 26px;cursor:pointer;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
+  .st svg{width:100%;max-width:104px;height:auto;display:block}
+  .st b{background:#FFF7E2;border:3px solid var(--wood-d);border-radius:6px;min-width:3.4em;padding:5px 8px;line-height:1.5;margin-top:-4px;position:relative}
+  .st:hover b{background:#fff}.st[aria-pressed=true] b{background:var(--leaf);border-color:var(--leaf);color:#fff}
+  .st:nth-child(1){color:#F79A3A}.st:nth-child(2){color:#F28A28}.st:nth-child(3){color:#E8751A}.st:nth-child(4){color:#DB6213}.st:nth-child(5){color:#C64D10}.st b{color:var(--ink)}
+  .sway{animation:s 1.5s ease-out}@keyframes s{0%,100%{transform:rotate(0)}20%{transform:rotate(5deg)}45%{transform:rotate(-3.5deg)}70%{transform:rotate(1.8deg)}}
+  .engawa{background:repeating-linear-gradient(90deg,#0000 0 178px,#8A5A2C2E 178px 181px),linear-gradient(#E9C08A,var(--wood));border-bottom:18px solid #A8753C;box-shadow:inset 0 8px 0 #F3D3A2}
+  .engawa .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;padding-block:34px 36px;min-height:210px}
+  .now{background:#FFF9EA;border-radius:8px;padding:20px 26px;max-width:36em}
+  .now b{display:block;font-size:clamp(1.35rem,2.8vw,1.8rem);line-height:1.5;margin-bottom:.3rem}
+  .engawa svg{width:250px;height:auto;display:block}
+  section{padding-block:clamp(60px,8vw,104px)}
+  /* できること */
+  .can ul{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(30px,6vw,80px)}
+  .can li{padding:22px 0;border-top:3px solid var(--sun)}
+  .can h3{font-size:1.3rem}
+  /* 連絡帳 */
+  .note{background:#E4EFD9}.note .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:34px clamp(34px,6vw,80px);align-items:center}
+  .book{background:#fff;border-radius:4px 14px 14px 4px;border-left:20px solid var(--kaki);padding:24px 28px 30px;box-shadow:0 18px 34px -20px #1F4A3399}
+  .book h3{font-size:1.2rem;text-align:center;margin-bottom:8px}
+  .book dl>div{border-bottom:2px solid #B9CBA9;padding:14px 0 10px}.book dt{font-weight:700;font-size:.9rem;color:var(--soft)}.book dd{margin:0;min-height:1.9em}
+  /* はじめるまで */
+  .step ol{counter-reset:n;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .step li{counter-increment:n;position:relative;padding-top:74px}
+  .step li::before{content:counter(n);position:absolute;top:0;left:0;width:56px;height:56px;border-radius:46% 46% 50% 50%;background:var(--kaki);color:#1D1206;font-weight:700;font-size:1.3rem;display:grid;place-items:center}
+  .step li:not(:last-child)::after{content:"";position:absolute;top:27px;left:68px;right:-16px;border-top:3px dashed var(--kaki)}
+  .step h3{font-size:1.15rem}.step p{font-size:.95rem}
+  .vow{background:var(--sun)}.vow li{font-size:clamp(1.15rem,2.5vw,1.45rem);font-weight:700;line-height:1.6;padding:18px 0;border-bottom:2px solid #1F4A3344}.vow li:first-child{border-top:2px solid #1F4A3344}
+  .info dl>div{display:grid;grid-template-columns:13em minmax(0,1fr);gap:4px 24px;padding:17px 0;border-top:2px solid #C9D6BE}.info dl>div:last-child{border-bottom:2px solid #C9D6BE}
+  .info dt{font-weight:700}.info dd{margin:0}.blank{color:var(--soft);border-bottom:2px dashed var(--soft)}
+  footer{background:var(--leaf-d);color:#DCE8D8;text-align:center;font-size:15px;padding:28px 20px}
+  @media (max-width:860px){.note .wrap{grid-template-columns:minmax(0,1fr)}.house{display:flex;flex-direction:column}.hero{display:contents}.txt{width:calc(100% - 40px);margin-inline:auto;padding-block:30px 44px}
+    .eaves{order:1}.strings{order:2;width:min(520px,100% - 40px);margin-inline:auto}.engawa{order:3}
+    .engawa svg{display:none}.engawa .wrap{grid-template-columns:minmax(0,1fr);min-height:270px;align-items:start;padding-block:26px 30px}.now{padding:18px 20px}
+    .step ol{grid-template-columns:minmax(0,1fr);gap:26px}.step li{padding:0 0 0 78px;min-height:64px}.step li:not(:last-child)::after{top:64px;bottom:-20px;left:27px;right:auto;border-top:0;border-left:3px dashed var(--kaki)}}
+  @media (max-width:600px){.can ul,.info dl>div{grid-template-columns:minmax(0,1fr)}.btn{width:100%}.st b{min-width:0;width:calc(100% - 8px);padding:5px 0;font-size:.95rem}.size{padding:4px 12px;font-size:17px}}
+  @media (prefers-reduced-motion:reduce){.sway{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo-bar">これは<a href="/samples/">すみだAI教室の作例</a>です。「ほしがきの家」は架空の施設で、住所・電話番号もありません。</div>
+<header><div class="wrap"><div class="logo"><small>デイサービス</small>ほしがきの家</div><button class="size" type="button" id="size" aria-pressed="false">文字を大きくする</button></div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="g" cx=".34" cy=".26" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#6B1F00" stop-opacity=".38"/></radialGradient>
+  <g id="k"><path d="M0-25C25-31 40-14 37 8 34 31 15 45 0 50-15 45-34 31-37 8-40-14-25-31 0-25Z" fill="currentColor"/><path d="M0-25C25-31 40-14 37 8 34 31 15 45 0 50-15 45-34 31-37 8-40-14-25-31 0-25Z" fill="url(#g)"/>
+    <path d="M-16-12Q-22 12-8 36M14-12Q21 12 9 35" fill="none" stroke="#7A2A00" stroke-opacity=".28" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M0-19C-8-14-19-12-27-17-20-23-14-28-6-29L-5-38H5L6-29C14-28 20-23 27-17 19-12 8-14 0-19Z" fill="#6A6B35"/><path d="M-13-38H13" stroke="#5B3A20" stroke-width="6" stroke-linecap="round"/></g>
+  <symbol id="s" viewBox="0 0 100 336"><path d="M50 0V326" stroke="#F8F0DC" stroke-width="5"/><path d="M50 0V326" stroke="#A98C5C" stroke-width="1.5" stroke-dasharray="5 4"/><use href="#k" x="50" y="78"/><use href="#k" x="50" y="172"/><use href="#k" x="50" y="266"/></symbol>
+</defs></svg>
+<main>
+  <div class="house">
+    <div class="eaves"></div>
+    <div class="wrap hero">
+      <div class="txt"><h1><span>今日も、</span><span>縁側で会いましょう。</span></h1><p>朝お迎えに行って、夕方お送りする、小さなデイサービスです。お風呂とごはんと、おしゃべりの時間があります。</p><a class="btn" href="#step">見学までの流れを見る</a></div>
+      <div class="strings" id="st" role="group" aria-label="一日のすごし方を選ぶ"></div>
+    </div>
+    <div class="engawa"><div class="wrap"><p class="now" id="now" aria-live="polite"></p>
+      <svg viewBox="0 0 250 120" aria-hidden="true"><path d="M8 82Q4 60 26 58H132Q154 60 150 82 154 104 132 106H26Q4 104 8 82Z" fill="#1F4A33"/><path d="M8 82Q4 60 26 58H132Q154 60 150 82" fill="none" stroke="#3C7352" stroke-width="5"/><circle cx="79" cy="78" r="5" fill="#FFDD66"/><path d="M176 62H234L229 100Q228 108 220 108H190Q182 108 181 100Z" fill="#fff"/><path d="M178 76H232L230 88H180Z" fill="#5E8C6A"/><ellipse cx="205" cy="62" rx="29" ry="7" fill="#DDE7D5"/><ellipse cx="205" cy="63" rx="23" ry="4.5" fill="#9DB45A"/><path d="M196 46Q188 36 196 26T196 8M214 46Q206 36 214 26T214 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg></div></div>
+  </div>
+  <section class="can"><div class="wrap"><h2>ここでできること</h2><ul>
+    <li><h3>送り迎え</h3><p>玄関の前まで、車でうかがいます。</p></li>
+    <li><h3>お風呂</h3><p>おひとりずつ、職員がそばについて入ります。</p></li>
+    <li><h3>お昼ごはん</h3><p>やわらかさや大きさを、おひとりずつ合わせます。</p></li>
+    <li><h3>体をほぐす時間</h3><p>いすに座ったまま、できる分だけ動かします。</p></li>
+    <li><h3>手仕事</h3><p>編みもの、折り紙、秋には干し柿づくりも。</p></li>
+    <li><h3>何もしない時間</h3><p>縁側でお茶を飲むだけの日があっても構いません。</p></li>
+  </ul></div></section>
+  <section class="note"><div class="wrap"><div><h2>ご家族と、<span class="nb">連絡帳でつながります</span></h2><p>その日の様子を、毎回ひとことずつ書いてお渡しします。おうちでの様子も、書いて持たせてください。</p></div>
+    <div class="book"><h3>きょうの連絡帳</h3><dl><div><dt>お昼ごはん</dt><dd></dd></div><div><dt>楽しんでいたこと</dt><dd></dd></div><div><dt>気づいたこと</dt><dd></dd></div><div><dt>おうちから</dt><dd></dd></div></dl></div></div></section>
+  <section class="step" id="step"><div class="wrap"><h2>はじめるまで</h2><ol>
+    <li><h3>電話で相談</h3><p>ご家族だけのお電話でも構いません。</p></li>
+    <li><h3>見学</h3><p>お昼ごはんの時間に来ると、いつもの様子が分かります。</p></li>
+    <li><h3>お試しの日</h3><p>一日すごして、合うかどうかを確かめます。</p></li>
+    <li><h3>通いはじめる</h3><p>曜日と、お迎えの場所を一緒に決めます。</p></li>
+  </ol></div></section>
+  <section class="vow"><div class="wrap"><h2>約束していること</h2><ul><li>いやがることを、無理にすすめません。</li><li>名前でお呼びします。子どもに話すような言い方はしません。</li><li>「必ず元気になります」とは言いません。気づいたことを、正直にお伝えします。</li></ul></div></section>
+  <section class="info"><div class="wrap"><h2>施設の情報</h2><dl>
+    <div><dt>住所</dt><dd><span class="blank">ここに住所を入れる</span></dd></div>
+    <div><dt>電話</dt><dd><span class="blank">ここに電話番号を入れる</span></dd></div>
+    <div><dt>開いている曜日と時間</dt><dd><span class="blank">ここに曜日と時間を入れる</span></dd></div>
+    <div><dt>一日の定員</dt><dd><span class="blank">ここに人数を入れる</span></dd></div>
+    <div><dt>料金</dt><dd><span class="blank">ここに料金を入れる</span></dd></div>
+    <div><dt>事業所の番号</dt><dd><span class="blank">ここに指定を受けた番号を入れる</span></dd></div>
+    <div><dt>介護保険のこと</dt><dd><span class="blank">役所の最新の案内を確かめて、ここに入れる</span></dd></div>
+  </dl></div></section>
+</main>
+<footer>© ほしがきの家（架空）　｜　この作例は <a href="/samples/hoshigaki-day.html">すみだAI教室がAIで作りました（作り方を見る）</a></footer>
+<script>
+{
+  const D = [
+    ['朝', 'お迎えに行きます。', '「おはようございます」から一日が始まります。着いたら、まず温かいお茶をどうぞ。'],
+    ['午前', 'お風呂と、体をほぐす時間。', '順番を待つあいだは、新聞を読んだり、おしゃべりをしたり。'],
+    ['昼', 'みんなでお昼ごはん。', '台所からにおいがしてきたら、もうすぐです。食べたあとは、ひと休みします。'],
+    ['午後', '好きなことをする時間。', '編みもの、折り紙、歌、昼寝。何をするかは、ご自分で決めてください。'],
+    ['夕方', 'おうちまでお送りします。', '連絡帳をかばんに入れて、玄関の前まで。「また来てくださいね」。'],
+  ];
+  const box = document.getElementById('st'), now = document.getElementById('now');
+  const btns = D.map(([n], i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'st';
+    b.innerHTML = `<svg viewBox="0 0 100 336" aria-hidden="true"><use href="#s"/></svg><b>${n}</b>`;
+    b.onclick = () => show(i, true); box.append(b); return b;
+  });
+  function show(i, move) {
+    btns.forEach((b, k) => { b.setAttribute('aria-pressed', k === i); b.classList.remove('sway'); });
+    if (move) { void btns[i].offsetWidth; btns[i].classList.add('sway'); }
+    now.innerHTML = `<b>${D[i][0]}：${D[i][1]}</b>${D[i][2]}`;
+  }
+  show(0);
+  const s = document.getElementById('size');
+  s.onclick = () => { const on = document.documentElement.classList.toggle('big'); s.setAttribute('aria-pressed', on); s.textContent = on ? '文字をもとに戻す' : '文字を大きくする'; };
+}
+</script>
+</body>
+</html>
