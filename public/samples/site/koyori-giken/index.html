@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>こより技研（架空）｜作例｜すみだAI教室</title>
+<meta name="description" content="すみだAI教室がAIで作った小さなIT会社のサイトの作例です。こより技研は架空の会社です。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  :root{color-scheme:light;--blue:#1A36D6;--blue-d:#0F2199;--ink:#141B3C;--soft:#4B5478;--pink:#FFD6DE;--yel:#FFF1A6;--line:#A9B6F2}
+  *{box-sizing:border-box;margin:0;min-width:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-size:18px;line-height:1.85;color:var(--ink);background:#fff;word-break:auto-phrase;overflow-wrap:break-word}
+  main{overflow-x:clip}a{color:inherit}ul,ol{list-style:none;padding:0}button{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .demo-bar{background:#FFF3C4;color:#5A4500;text-align:center;font-size:15px;line-height:1.7;padding:9px 16px}.demo-bar a{font-weight:700}
+  .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+  h1,h2,h3{line-height:1.4;font-weight:800}
+  h2{font-size:clamp(28px,4vw,46px);color:var(--blue);margin-bottom:28px}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:20px}
+  .logo{font-weight:800;font-size:24px;color:var(--blue)}
+  nav a{margin-left:28px;text-decoration:none;font-weight:700;font-size:17px;padding:8px 0;display:inline-block}nav a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:7px}
+  .hero{padding-block:14px 0}
+  h1{font-size:clamp(43px,7.2vw,94px);line-height:1.16;letter-spacing:-.02em;color:var(--blue)}h1 span{display:block}
+  .lead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 50px;align-items:center;margin:20px 0 40px}.lead p{max-width:33em;font-size:19px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:10px 34px;background:var(--blue);color:#fff;font-weight:700;font-size:19px;text-decoration:none}.btn:hover{background:var(--blue-d)}
+  /* 複写式の伝票 */
+  .desk{background:linear-gradient(#fff 0 110px,var(--blue) 110px)}
+  .slips{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr) minmax(0,4fr);gap:22px;align-items:start}
+  .slip{border:2px solid var(--blue);padding:0 0 20px;color:var(--blue-d);box-shadow:0 16px 30px -18px #0009;position:relative}
+  .slip::before{content:"";display:block;height:20px;background:radial-gradient(circle at 50% 50%,var(--hole,#fff) 0 4.5px,#0000 5px) 0 0/26px 20px;border-bottom:2px dashed var(--line)}
+  .s1{background:#fff;--hole:#C9D2FA}.s2{background:var(--pink);--hole:#fff}.s3{background:var(--yel);--hole:#fff}
+  .slip h2{font-size:22px;padding:14px 20px 10px;margin:0;color:var(--blue-d)}.slip h2 small{display:block;font-size:15px;font-weight:700}
+  .row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;border-top:1px solid var(--line);padding:11px 20px;font-weight:700}
+  .step{display:grid;grid-template-columns:52px 2.7em 52px;align-items:center;text-align:center}
+  .step button{width:52px;height:52px;border:2px solid var(--blue);background:#fff;font-size:26px;font-weight:800;line-height:1;cursor:pointer}.step button:hover{background:var(--blue);color:#fff}
+  .num{font-variant-numeric:tabular-nums;font-weight:800;font-size:28px;line-height:1.3}
+  .slip .row:last-of-type{border-bottom:1px solid var(--line)}
+  .memo{padding:14px 20px 0;font-size:17px;color:var(--ink)}
+  .cap{color:#fff;font-size:19px;padding:26px 0 60px;font-weight:700}
+  .hit{animation:h .7s ease-out}@keyframes h{0%{background:var(--blue);color:#fff}100%{background:#0000}}
+  section{padding-block:clamp(64px,8vw,110px)}
+  .form{border:2px solid var(--blue)}
+  .form>div,.form>li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);border-top:1px solid var(--line)}.form>:first-child{border-top:0}
+  .form dt,.form h3{padding:18px 22px;border-right:1px solid var(--line);font-size:19px;font-weight:800;color:var(--blue-d);background:#F3F5FF;margin:0;line-height:1.6}.form dd,.form p{margin:0;padding:18px 22px}
+  .words{background:var(--yel)}.words .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:26px 60px}
+  .words li{display:grid;grid-template-columns:1fr 1.5fr;gap:6px 20px;align-items:baseline;border-bottom:2px solid var(--ink);padding:14px 0}.words li>span{display:flex;justify-content:space-between;gap:8px;font-size:17px}.words li>span::after{content:"→";color:var(--blue);font-weight:800}.words b{font-size:clamp(20px,2.4vw,27px);line-height:1.5}
+  .way ol{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid var(--blue)}.way li{padding:20px 22px 26px;border-left:1px solid var(--line)}.way li:first-child{border-left:0}
+  .way i{font-style:normal;font-weight:800;font-size:44px;line-height:1.2;color:var(--blue);display:block}.way h3{font-size:21px;margin:6px 0}
+  .no{background:var(--pink)}.no p{font-size:clamp(22px,3.1vw,36px);font-weight:800;line-height:1.6;max-width:26em}
+  .blank{color:var(--soft);border-bottom:2px dashed var(--soft)}
+  footer{background:var(--ink);color:#D9DEF5;text-align:center;font-size:15px;padding:28px 20px}
+  @media (max-width:900px){nav{display:none}.slips{grid-template-columns:1fr 1fr;gap:14px}.s1{grid-column:1/-1}.lead{grid-template-columns:minmax(0,1fr)}.words .wrap{grid-template-columns:minmax(0,1fr)}
+    .way ol{grid-template-columns:1fr 1fr}.way li:nth-child(3){border-left:0}.way li:nth-child(n+3){border-top:1px solid var(--line)}}
+  @media (max-width:560px){.btn{width:100%}.lead{margin-bottom:36px}.slip h2{font-size:19px;padding:12px 12px 8px}.s1 h2{padding-inline:16px}.row{padding:10px 12px;font-size:16px}.s1 .row{padding-inline:16px;font-size:18px}.num{font-size:24px}.memo{padding:12px 12px 0;font-size:15px;line-height:1.7}
+    .form>div,.form>li{grid-template-columns:minmax(0,1fr)}.form dt,.form h3{border-right:0;padding:12px 16px}.form dd,.form p{padding:12px 16px 16px}.way ol{grid-template-columns:minmax(0,1fr)}.way li{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:8px}.way li:first-child{border-top:0}.way i{grid-row:1/3}}
+  @media (prefers-reduced-motion:reduce){.hit{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo-bar">これは<a href="/samples/">すみだAI教室の作例</a>です。「こより技研」は架空の会社で、住所・電話番号もありません。</div>
+<header><div class="wrap"><div class="logo">こより技研</div><nav aria-label="ページ内のメニュー"><a href="#can">頼めること</a><a href="#words">言葉</a><a href="#way">進め方</a><a href="#info">会社の情報</a></nav></div></header>
+<main>
+  <div class="wrap hero"><h1><span>一度書けば、</span><span>みんなに届く。</span></h1>
+    <div class="lead"><p>小さなお店や事務所の「書き写し」をなくす道具を作っています。紙の伝票も、壁の当番表も、いまの使い方のまま画面に移します。</p><a class="btn" href="#way">頼み方を見る</a></div></div>
+  <div class="desk"><div class="wrap">
+    <div class="slips">
+      <div class="slip s1" role="group" aria-labelledby="t1"><h2 id="t1"><small>1枚目</small>注文を受ける人</h2><div id="rows"></div><p class="memo">数を変えてみてください。ほかの2枚も一緒に変わります。</p></div>
+      <div class="slip s2" aria-live="polite"><h2><small>2枚目</small>つくる人へ</h2><div class="row"><span>ごはん</span><span class="num" id="rice"></span></div><div class="row"><span>揚げもの</span><span class="num" id="fry"></span></div><p class="memo" id="m2"></p></div>
+      <div class="slip s3" aria-live="polite"><h2><small>3枚目</small>届ける人へ</h2><div class="row"><span>お弁当の箱</span><span class="num" id="box"></span></div><div class="row"><span>お茶</span><span class="num" id="tea"></span></div><p class="memo" id="m3"></p></div>
+    </div>
+    <p class="cap">お弁当屋さんの例です。こういう道具を、お店に合わせて作ります。</p>
+  </div></div>
+  <section id="can"><div class="wrap"><h2>頼めること</h2><ul class="form">
+    <li><h3>注文と伝票</h3><p>電話で受けた注文を一度入れると、厨房と配達の紙がそろいます。</p></li>
+    <li><h3>当番と予定</h3><p>壁の当番表を、みんなのスマホからも見られるようにします。</p></li>
+    <li><h3>在庫の数</h3><p>棚の数を数えて入れると、足りないものが先頭に並びます。</p></li>
+    <li><h3>古い表の引っこし</h3><p>前の担当の方が作った、だれも直せない表を引き受けます。</p></li>
+  </ul></div></section>
+  <section class="words" id="words"><div class="wrap"><div><h2>カタカナは、言いかえます</h2><p>打ち合わせで分からない言葉が出たら、その場で止めてください。</p></div><ul>
+    <li><span>クラウド</span><b>ネットの上の置き場所</b></li><li><span>バックアップ</span><b>控え</b></li><li><span>セキュリティ</span><b>戸じまり</b></li><li><span>リリース</span><b>使いはじめの日</b></li></ul></div></section>
+  <section class="way" id="way"><div class="wrap"><h2>頼んでから、使いはじめるまで</h2><ol>
+    <li><i>1</i><h3>仕事場を見る</h3><p>半日ほど横にいて、書き写しの数を数えます。</p></li>
+    <li><i>2</i><h3>紙で試す</h3><p>画面の絵を紙に描いて、指で押してもらいます。</p></li>
+    <li><i>3</i><h3>1つだけ使う</h3><p>まず1か所だけで使い、前の紙も残しておきます。</p></li>
+    <li><i>4</i><h3>直して広げる</h3><p>使いにくいところを直してから、全体に広げます。</p></li>
+  </ol></div></section>
+  <section class="no"><div class="wrap"><h2>作らないほうがいい、と言うこともあります</h2><p>紙のほうが早い仕事もあります。そのときは「いまのままで」とお伝えします。</p></div></section>
+  <section id="info"><div class="wrap"><h2>会社の情報</h2><dl class="form">
+    <div><dt>住所</dt><dd><span class="blank">ここに住所を入れる</span></dd></div>
+    <div><dt>電話</dt><dd><span class="blank">ここに電話番号を入れる</span></dd></div>
+    <div><dt>できた年</dt><dd><span class="blank">ここに設立の年を入れる</span></dd></div>
+    <div><dt>働いている人</dt><dd><span class="blank">ここに人数を入れる</span></dd></div>
+    <div><dt>はじめの相談の料金</dt><dd><span class="blank">ここに料金を入れる</span></dd></div>
+    <div><dt>預かった情報の扱い</dt><dd><span class="blank">決めた内容を、ここに入れる</span></dd></div>
+  </dl></div></section>
+</main>
+<footer>© こより技研（架空）　｜　この作例は <a href="/samples/koyori-giken.html">すみだAI教室がAIで作りました（作り方を見る）</a></footer>
+<script>
+{
+  const items = [['幕の内弁当', 12], ['のり弁当', 5], ['お茶', 15]], $ = id => document.getElementById(id), box = $('rows'), PER = 10;
+  const outs = items.map(([n], i) => {
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = `<span>${n}</span><span class="step"><button type="button" aria-label="${n}を1つ減らす">−</button><output class="num"></output><button type="button" aria-label="${n}を1つ増やす">＋</button></span>`;
+    const [a, b] = row.querySelectorAll('button');
+    a.onclick = () => { items[i][1] = Math.max(0, items[i][1] - 1); draw(); }; b.onclick = () => { items[i][1] = Math.min(99, items[i][1] + 1); draw(); };
+    box.append(row); return row.querySelector('output');
+  });
+  function set(el, v) { if (el.textContent === v) return; const first = !el.textContent; el.textContent = v; if (!first) { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); } }
+  function draw() {
+    const [m, n, t] = items.map(x => x[1]), all = m + n;
+    outs.forEach((o, i) => o.textContent = items[i][1]);
+    set($('rice'), all + '食'); set($('fry'), m + n * 2 + '個'); set($('box'), Math.ceil(all / PER) + '箱'); set($('tea'), t + '本');
+    $('m2').textContent = '幕の内に1個、のり弁に2個で数えています。';
+    $('m3').textContent = `1箱に${PER}個まで。${all % PER ? `さいごの箱は${all % PER}個です。` : all ? 'ちょうど入ります。' : ''}`;
+  }
+  draw();
+}
+</script>
+</body>
+</html>

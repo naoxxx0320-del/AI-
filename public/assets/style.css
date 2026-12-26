@@ -640,7 +640,8 @@ a.c-card{text-decoration:none;color:var(--ink);display:flex;flex-direction:colum
 .big-tel+.sub{margin-top:0}
 .site-footer{--ink:#fff;--ink-soft:#EADFD2;--ink-faint:#CDBDAC;--accent-ink:#fff;--line:#4B3A2C;background:#1D130C;color:#fff;border-top:0}
 .foot-brand{font-size:1.7rem}
-.biz-band{background:var(--pur);color:#fff}
+.biz-band{background:var(--pur);color:#fff;border-radius:6px;padding:clamp(28px,4.5vw,56px) clamp(18px,4vw,52px)}
+.biz-band .sec-head h2{color:#fff}.biz-band .sec-head p{color:#E9DFF6}
 
 /* ---- 記事 ---- */
 .article h2{border-bottom:0;padding:0 0 0 16px;border-left:0;position:relative;font-size:1.6rem;line-height:1.45;margin-top:2.2em}
