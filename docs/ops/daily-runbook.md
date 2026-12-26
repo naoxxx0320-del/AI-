@@ -35,7 +35,7 @@ GitHub の操作（プルリクエストの作成・CIの確認・マージ）�
 3. 検索での見え方：`docs/ops/queries.md` の検索語から3つ選び（毎日ずらす）、WebSearch で検索して、sumida-ai.jp が結果に出たかを1行ずつ追記する。WebSearch は Google の順位そのものではないので、傾向を見る参考にとどめる。`site:sumida-ai.jp` で出なくても、Google に未登録とは言い切れない（Google での状態は Search Console で運営者に見てもらう。手順は `docs/ops/drafts/2026-12-16-search-console.md`）。
 4. 曜日ごとの追加作業（日本時間）：
    - **月曜**：他の教室と話題の調査。WebSearch で「シニア AI講座」「墨田区 スマホ教室」「高齢者 生成AI 講座」などを調べ、`docs/ops/competitors.md` に新しくわかったことと示唆を追記する。季節の話題（年末年始、確定申告、詐欺の新しい手口など）を `docs/ops/blog-plan.md` の候補に足す。
-   - **木曜**：本番の2ページ（トップと、その週に変えたページ）を Lighthouse（スマホ想定）で測り、結果をログに書く。`npx -y lighthouse@13.6.0 <URL> --form-factor=mobile --only-categories=performance,accessibility,seo,best-practices --chrome-flags="--headless --no-sandbox" --output=json --output-path=<scratchpad>/lh.json`（Chrome は `CHROME_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` などを `ls /opt/pw-browsers` で確かめて指定）。
+   - **木曜**：本番の2ページ（トップと、その週に変えたページ）を Lighthouse（スマホ想定）で測り、結果をログに書く。`npx -y lighthouse@13.6.0 <URL> --form-factor=mobile --only-categories=performance,accessibility,seo,best-practices --chrome-flags="--headless --no-sandbox" --output=json --output-path=<scratchpad>/lh.json`（Chrome は `CHROME_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` などを `ls /opt/pw-browsers` で確かめて指定）。あわせて、全ページの見やすさの検査（文字と背景の色の差など）をする：`npm i --no-save axe-core && npm run build && node scripts/ops/check_a11y.cjs`（1分以内）。
    - **毎月1日**：先月のログをまとめて `docs/ops/monthly/YYYY-MM.md` を作り、改善候補リストの優先順位を見直す。
 
 ### 2. Plan（計画）
@@ -59,7 +59,7 @@ GitHub の操作（プルリクエストの作成・CIの確認・マージ）�
   5. 作例サイト・説明ページ・一覧を、明るい・暗い表示、375・768・1440pxで確かめる。`samples-plan.md` の「公開済み」に移す
 - 固定のページの見出し（h1・h2、`class="fd"`）は筆の書体。新しい漢字が増えると `check_site.py` が「筆の見出しにない文字」と知らせる（記事・作例のページはゴシックなので関係しない）。そのときは `pip install fonttools brotli && python3 scripts/ops/make_font.py` で書体を作り直し、もう一度ビルドする。
 - 見た目の軸は「土俵」（2026-12-23 運営者が選択）。土俵の土色・水引幕の紫・房の朱・木札の色・墨。見せ場はトップの土俵ひとつに絞り、ほかのページは紫の幕と土色の見出しだけで静かにする。見出しの上に小さなラベルを足さない。力士の名前、日本相撲協会の印、特定の建物の形は使わない。申し込みのボタンはどのページでも朱色。トップの会話の見本は `public/assets/dohyo.js`（お薬・お金などの線引きを必ず入れる）。
-- 改善は小さく、1つずつ。見た目を変えるときは、明るい表示・暗い表示、画面幅375・768・1440pxで確かめる。
+- 改善は小さく、1つずつ。見た目を変えるときは、明るい表示・暗い表示、画面幅375・768・1440pxで確かめる。`style.css` を変えた日は `check_a11y.cjs` も実行する（2026-12-27：暗い表示で見出しが読めない所が4日間残っていた）。
 - サイトマップの `lastmod` は、本文を変えたページだけ今日の日付にする。
 
 ### 4. 公開
