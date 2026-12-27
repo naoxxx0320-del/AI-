@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>かぎしっぽ不動産（架空）｜作例｜すみだAI教室</title>
+<meta name="description" content="すみだAI教室がAIで作った町の不動産屋のサイトの作例です。かぎしっぽ不動産は架空の会社です。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  :root{color-scheme:light;--night:#0D2234;--night2:#16354B;--lamp:#FFC45A;--ink:#14283A;--soft:#4C5F6E;--line:#C6D2DA;--pale:#EDF2F5}
+  *{box-sizing:border-box;margin:0;min-width:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:"BIZ UDPGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-size:18px;line-height:1.9;color:var(--ink);background:#fff;word-break:auto-phrase;overflow-wrap:break-word}
+  main{overflow-x:clip}a{color:inherit}ul{list-style:none;padding:0}button{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid #E07A1F;outline-offset:3px}
+  .demo-bar{background:#FFF3C4;color:#5A4500;text-align:center;font-size:15px;line-height:1.7;padding:9px 16px}.demo-bar a{font-weight:700}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  h1,h2,h3{line-height:1.45;font-weight:700}h2{font-size:clamp(28px,3.8vw,42px);margin-bottom:26px}
+  /* 夕暮れの町 */
+  .dusk{background:linear-gradient(#0F2C43,#28546A 46%,#8E9B8D 72%,#F0B26A 94%);color:#fff}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:20px}
+  .logo{display:flex;align-items:center;gap:8px;font-size:23px;font-weight:700}.logo svg{width:44px;height:44px;--cat:#fff;--eye:#0F2C43}
+  nav a{margin-left:28px;text-decoration:none;font-size:17px;padding:8px 0;display:inline-block}nav a:hover{text-decoration:underline;text-underline-offset:7px}
+  .say{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px clamp(30px,6vw,90px);align-items:end;padding-top:26px}
+  h1{font-size:clamp(38px,5.6vw,74px)}h1 span{display:block}
+  .say p{max-width:25em;padding-bottom:12px}
+  .town{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;margin-top:-10px;gap:clamp(2px,1vw,14px)}
+  .hs{background:none;border:0;padding:0;cursor:pointer;display:block;line-height:0}
+  .hs svg{width:100%;height:auto;display:block;overflow:visible}
+  .hs .b{fill:var(--h,#17354B)}.hs .r{fill:#0A1B2A}.hs .d{fill:#0A1B2A}.hs .w{fill:#294A60;transition:fill .35s}
+  .hs:hover .w{fill:#8A7A52}.hs[aria-pressed=true] .w{fill:var(--lamp)}
+  .hs .cat{opacity:0;transition:opacity .35s}.hs[aria-pressed=true] .cat{opacity:1}
+  .hs:focus-visible{outline-color:var(--lamp)}
+  .nb{display:inline-block}
+  .road{background:var(--night);color:#fff;border-top:10px solid #071622}
+  .card{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,3fr);gap:26px clamp(24px,4vw,56px);padding-block:36px 54px}
+  .card h2{color:var(--lamp);font-size:clamp(25px,2.9vw,34px);margin:0 0 6px;grid-column:1/-1}
+  .card h3{font-size:18px;color:#CFE0EA;margin-bottom:4px}.card p{font-size:20px;line-height:1.75}
+  .card .bad{border-left:3px solid var(--lamp);padding-left:20px}
+  .blank{border-bottom:2px dashed currentColor;font-size:17px;opacity:.9}
+  section{padding-block:clamp(64px,8vw,108px)}
+  .who li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 44px;padding:24px 0;border-top:1px solid var(--line);align-items:baseline}.who li:last-child{border-bottom:1px solid var(--line)}
+  .who h3{font-size:clamp(22px,2.6vw,29px)}
+  .look{background:var(--pale)}.look .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:26px 70px}
+  .look label{display:grid;grid-template-columns:34px minmax(0,1fr);gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:60px}
+  .look input{width:30px;height:30px;margin:3px 0 0;accent-color:var(--night2)}.look b{display:block;font-size:20px;line-height:1.6}
+  .look output{display:inline-block;margin-top:18px;font-size:22px;font-weight:700;background:var(--lamp);padding:6px 18px}
+  .vow{background:var(--night);color:#fff}.vow li{font-size:clamp(21px,2.7vw,31px);font-weight:700;line-height:1.6;padding:20px 0;border-top:1px solid #38566B}.vow li:last-child{border-bottom:1px solid #38566B}
+  .info dl>div{display:grid;grid-template-columns:12em minmax(0,1fr);gap:4px 24px;padding:17px 0;border-top:1px solid var(--line)}.info dl>div:last-child{border-bottom:1px solid var(--line)}
+  .info dt{font-weight:700}.info dd{margin:0;color:var(--soft)}
+  footer{background:#071622;color:#D5E1E9;text-align:center;font-size:15px;padding:28px 20px}
+  @media (max-width:860px){nav{display:none}.say{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:10px}.say p{padding:0}.town{margin-top:14px}.card{grid-template-columns:1fr 1fr}.card .cost{grid-column:1/-1}.look .wrap{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:560px){.wrap{width:calc(100% - 36px)}.town{width:calc(100% - 12px)}.card{grid-template-columns:minmax(0,1fr);gap:18px;padding-block:28px 44px}.card p{font-size:18px}.who li,.info dl>div{grid-template-columns:minmax(0,1fr)}.logo{font-size:21px}}
+  @media (prefers-reduced-motion:reduce){.hs .w,.hs .cat{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo-bar">これは<a href="/samples/">すみだAI教室の作例</a>です。「かぎしっぽ不動産」は架空の会社で、物件・住所・電話番号もありません。</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="cat"><path d="M12-6C30-4 37-10 37-24V-38" fill="none" stroke="#FFC45A" stroke-width="7" stroke-linecap="round"/><circle cx="37" cy="-50" r="10" fill="none" stroke="#FFC45A" stroke-width="7"/><path d="M37-27H47M37-17H45" stroke="#FFC45A" stroke-width="6" stroke-linecap="round"/><path d="M-19 0C-25-22-15-40-9-46-16-54-16-66-12-76L-4-68H5L13-76C17-66 16-54 10-46 20-38 24-16 20 0Z" style="fill:var(--cat,#061019)"/><g style="fill:var(--eye,#FFC45A)"><circle cx="-4.500" cy="-57" r="2.600"/><circle cx="6" cy="-57" r="2.600"/></g></g></defs></svg>
+<main>
+  <div class="dusk">
+    <header><div class="wrap"><div class="logo"><svg viewBox="-28 -80 80 84" aria-hidden="true"><use href="#cat"/></svg>かぎしっぽ不動産</div><nav aria-label="ページ内のメニュー"><a href="#who">ご相談</a><a href="#look">内見の見どころ</a><a href="#info">店の情報</a></nav></div></header>
+    <div class="wrap say"><h1><span>困るところも、</span><span>先に言います。</span></h1><p>歩いて行ける町の中だけを扱う、小さな不動産屋です。気になる家の明かりを、つけてみてください。</p></div>
+    <div class="wrap town" id="town" role="group" aria-label="家を選ぶ"></div>
+  </div>
+  <div class="road"><div class="wrap card" id="card" aria-live="polite"></div></div>
+  <section class="who" id="who"><div class="wrap"><h2>こんなご相談を受けています</h2><ul>
+    <li><h3>部屋を探している</h3><p>条件がまとまっていなくても構いません。いまの住まいの困りごとから聞きます。</p></li>
+    <li><h3>家を貸したい</h3><p>直す所と、直さなくてよい所を、家を見ながら一緒に決めます。</p></li>
+    <li><h3>親の家をどうするか迷っている</h3><p>売る、貸す、残す。急いで決めなくてよいように、順番を書き出します。</p></li>
+  </ul></div></section>
+  <section class="look" id="look"><div class="wrap"><div><h2>内見の日に、<span class="nb">見るところ</span></h2><p>スマホで開いて、見た所に印をつけてください。うちの物件でなくても使えます。</p><output id="cnt"></output></div>
+    <div id="list"></div></div></section>
+  <section class="vow"><div class="wrap"><h2>約束していること</h2><ul><li>「今日決めないと、なくなります」とは言いません。</li><li>困るところを書かない物件は、<span class="nb">載せません。</span></li><li>契約の前に、分からない言葉がなくなるまで説明します。</li></ul></div></section>
+  <section class="info" id="info"><div class="wrap"><h2>店の情報</h2><dl>
+    <div><dt>住所</dt><dd><span class="blank">ここに住所を入れる</span></dd></div>
+    <div><dt>電話</dt><dd><span class="blank">ここに電話番号を入れる</span></dd></div>
+    <div><dt>開いている時間</dt><dd><span class="blank">ここに時間と休みの日を入れる</span></dd></div>
+    <div><dt>宅建業の免許番号</dt><dd><span class="blank">ここに免許の番号を入れる</span></dd></div>
+    <div><dt>入っている協会</dt><dd><span class="blank">ここに団体の名前を入れる</span></dd></div>
+    <div><dt>仲介の手数料</dt><dd><span class="blank">ここに料金を入れる</span></dd></div>
+  </dl></div></section>
+</main>
+<footer>© かぎしっぽ不動産（架空）　｜　この作例は <a href="/samples/kagishippo-fudosan.html">すみだAI教室がAIで作りました（作り方を見る）</a></footer>
+<script>
+{
+  const w = (x, y, a, b) => `<rect class="w" x="${x}" y="${y}" width="${a}" height="${b}"/>`, d = (x, y, a, b) => `<rect class="d" x="${x}" y="${y}" width="${a}" height="${b}"/>`;
+  const grid = (xs, ys, a, b) => ys.map(y => xs.map(x => w(x, y, a, b)).join('')).join(''), cat = (x, y) => `<use class="cat" href="#cat" x="${x}" y="${y}"/>`;
+  const H = [
+    { n: '瓦屋根の二階建て', h: '#1B3B52', good: '台所に朝日が入ります。縁側もあります。', bad: '階段が急です。冬は廊下が冷えます。',
+      s: `<path class="b" d="M14 170H186V330H14Z"/><path class="r" d="M-4 176 100 104 204 176Z"/>${w(32, 192, 56, 36)}${w(112, 192, 56, 36)}${w(32, 254, 88, 62)}${d(134, 254, 36, 76)}${cat(92, 110)}` },
+    { n: '元お店の一階', h: '#234A5E', good: '通りに面した広い土間があります。小さな店も開けます。', bad: '夕方まで人通りが多く、話し声が聞こえます。',
+      s: `<path class="b" d="M8 134H192V330H8Z"/><path class="r" d="M2 122H198V138H2ZM4 236H196L188 258H12Z"/>${w(28, 158, 60, 50)}${w(112, 158, 60, 50)}${w(22, 268, 104, 56)}${d(138, 268, 38, 62)}${cat(140, 122)}` },
+    { n: '角の三階アパート', h: '#17354B', good: '角の部屋なので、窓が二つの向きにあります。', bad: 'エレベーターがありません。ごみ置き場は道の向かいです。',
+      s: `<path class="b" d="M10 66H190V330H10Z"/><path class="r" d="M2 56H198V70H2Z"/>${grid([26, 82, 138], [88, 168], 38, 48)}${w(26, 248, 38, 48)}${w(82, 248, 38, 48)}${d(138, 248, 38, 82)}${cat(60, 56)}` },
+    { n: '庭のある平屋', h: '#2A5164', good: '階段がなく、庭に小さな畑をつくれます。', bad: '駅まで坂があります。庭の草取りは借りる人の仕事です。',
+      s: `<path class="b" d="M12 226H176V330H12Z"/><path class="r" d="M-4 232 34 178H154L192 232Z"/>${w(28, 248, 76, 52)}${d(120, 248, 38, 82)}<path class="r" d="M186 330V286H190V330ZM188 292C166 288 166 252 188 244 210 252 210 288 188 292Z"/>${cat(88, 178)}` },
+    { n: '細長いマンション', h: '#1F4258', good: '上の階は風が通り、遠くまで見えます。', bad: '部屋が細長く、大きな家具は置き場所に迷います。',
+      s: `<path class="b" d="M34 14H166V330H34Z"/><path class="r" d="M28 4H172V18H28Z"/>${grid([52, 108], [34, 84, 134, 184, 234], 40, 32)}${w(52, 286, 40, 32)}${d(108, 282, 40, 48)}${cat(94, 4)}` },
+  ];
+  const town = document.getElementById('town'), card = document.getElementById('card');
+  const btns = H.map((h, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'hs'; b.style.setProperty('--h', h.h); b.setAttribute('aria-label', h.n + 'の明かりをつける');
+    b.innerHTML = `<svg viewBox="0 -82 200 412" aria-hidden="true">${h.s}</svg>`; b.onclick = () => show(i); town.append(b); return b;
+  });
+  function show(i) {
+    btns.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); const h = H[i];
+    card.innerHTML = `<h2>${h.n}</h2><div><h3>いいところ</h3><p>${h.good}</p></div><div class="bad"><h3>困るところ</h3><p>${h.bad}</p></div><div class="cost"><h3>家賃と広さ</h3><p><span class="blank">ここに家賃を入れる</span><br><span class="blank">ここに広さを入れる</span></p></div>`;
+  }
+  show(0);
+  const L = [['日当たり', '昼と夕方で変わります。できれば時間を変えて2回。'], ['音', '窓を閉めて1分、だまって聞いてみます。'], ['水', '台所とお風呂の蛇口を、最後まで開けてみます。'], ['電話の電波', '部屋の奥と、お風呂場でも確かめます。'], ['ごみ置き場', 'きれいに使われているかで、住む人の様子が分かります。'], ['夜の帰り道', '駅から一度、暗くなってから歩いてみます。']];
+  const list = document.getElementById('list'), cnt = document.getElementById('cnt');
+  list.innerHTML = L.map(([a, b]) => `<label><input type="checkbox"><span><b>${a}</b>${b}</span></label>`).join('');
+  const count = () => { const n = list.querySelectorAll(':checked').length; cnt.textContent = n === L.length ? '全部見ました' : n ? `あと${L.length - n}か所です` : `見るところは${L.length}か所です`; };
+  list.onchange = count; count();
+}
+</script>
+</body>
+</html>
