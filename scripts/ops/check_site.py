@@ -136,6 +136,7 @@ _need = set()
 for _p in (ROOT / 'dist').rglob('*.html'):
     _t = _p.read_text(encoding='utf-8')
     if '<body class="fude"' not in _t: continue
+    _t = re.sub(r'<a class="post-card.*?</a>', '', _t, flags=re.S)  # 記事のカードの題はゴシック
     _hit = re.findall(r'<h[12][^>]*>(.*?)</h[12]>', _t, re.S)
     _hit += [x[1] for x in re.findall(r'<(\w+)[^>]*class="[^"]*\bfd\b[^"]*"[^>]*>(.*?)</\1>', _t, re.S)]
     _need |= {c for c in re.sub(r'<[^>]+>|&[a-z#0-9]+;', '', ''.join(_hit)) if not c.isspace()}
