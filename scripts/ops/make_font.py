@@ -17,6 +17,7 @@ def fude_chars(dist=DIST):
     for p in dist.rglob('*.html'):
         t = p.read_text(encoding='utf-8')
         if '<body class="fude"' not in t: continue
+        t = re.sub(r'<a class="post-card.*?</a>', '', t, flags=re.S)  # 記事のカードの題はゴシック
         hit = re.findall(r'<h[12][^>]*>(.*?)</h[12]>', t, re.S)
         hit += [x[1] for x in re.findall(r'<(\w+)[^>]*class="[^"]*\bfd\b[^"]*"[^>]*>(.*?)</\1>', t, re.S)]
         c |= set(html.unescape(re.sub(r'<[^>]+>', '', ''.join(hit))))

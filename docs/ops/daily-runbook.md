@@ -50,12 +50,13 @@ GitHub の操作（プルリクエストの作成・CIの確認・マージ）�
 ### 3. Do（実行）
 
 - 記事は `.claude/agents/blog-writer.md` の決まりに従う（既存記事との重複確認、例文、注意点、まとめ、関連記事2本、講座への一文、Article と BreadcrumbList、`blog/index` とカテゴリページへのカード追加、サイトマップ、既存記事からのリンク）。公的な出典は、この環境で開ける `www.caa.go.jp`、`www.npa.go.jp` などで中身を確かめたものだけをリンクする。開けなかったページは「確認できなかった」とログに書き、リンクしない。
+- 本文を書いたら `python3 scripts/ops/add_post.py 記事.json` で登録する（ページ、一覧とカテゴリのカードと本数、構造化データ、既存の記事からのリンク、サイトマップをまとめて直す。JSONの書き方はファイルの先頭）。
 - 記事を足したら `node scripts/ops/make_og.cjs` でSNS共有用の画像（`public/assets/og/<記事>.jpg`）を作り、記事の `og.image` と Article の `image` をその画像にする。画像は目で見て、題が枠からはみ出していないか確かめる。
 - **作例を1つ作る（毎日）**：運営者の依頼（2026-12-21）。`docs/ops/samples-plan.md` の決まりに従い、候補の上から1つ。
   1. まずプロンプト（指示文）を書く。シニアや小さな会社の人がそのまま使える言葉で、載せる内容・見た目・決まりごと（実績や声を作らない、空欄で出す）を入れる
   2. そのプロンプトどおりに `public/samples/site/<slug>/index.html`（HTML1枚、写真なし）を作る。いちばん上に架空の帯、`noindex` を入れる
   3. 画面で見て、直したいところを1〜2個、ふつうの言葉の依頼として直す。直した依頼と理由を記録する
-  4. `src/data/samples.json` に1件足す（prompt・revisions は実際に使ったものだけ）。`node scripts/ops/make_sample_thumb.cjs` でサムネイルを作る。サイトマップに `/samples/<slug>.html` を足し、`/samples/` の lastmod を今日にする
+  4. `python3 scripts/ops/add_sample.py 作例.json` で `src/data/samples.json` とサイトマップに登録する（prompt・revisions は実際に使ったものだけ）。`node scripts/ops/make_sample_thumb.cjs` でサムネイルを作る
   5. 作例サイト・説明ページ・一覧を、明るい・暗い表示、375・768・1440pxで確かめる。`samples-plan.md` の「公開済み」に移す
 - 固定のページの見出し（h1・h2、`class="fd"`）は筆の書体。新しい漢字が増えると `check_site.py` が「筆の見出しにない文字」と知らせる（記事・作例のページはゴシックなので関係しない）。そのときは `pip install fonttools brotli && python3 scripts/ops/make_font.py` で書体を作り直し、もう一度ビルドする。
 - 見た目の軸は「土俵」（2026-12-23 運営者が選択）。土俵の土色・水引幕の紫・房の朱・木札の色・墨。見せ場はトップの土俵ひとつに絞り、ほかのページは紫の幕と土色の見出しだけで静かにする。見出しの上に小さなラベルを足さない。力士の名前、日本相撲協会の印、特定の建物の形は使わない。申し込みのボタンはどのページでも朱色。トップの会話の見本は `public/assets/dohyo.js`（お薬・お金などの線引きを必ず入れる）。
@@ -64,7 +65,7 @@ GitHub の操作（プルリクエストの作成・CIの確認・マージ）�
 
 ### 4. 公開
 
-1. `npm run verify` と `python3 -I scripts/ops/check_site.py --local-only` が通ること。変えたページは Playwright で画面を撮って自分の目で確かめる（横スクロールなし、文字のつぶれなし）。
+1. `npm run verify` と `python3 -I scripts/ops/check_site.py --local-only` が通ること。変えたページは `node scripts/ops/shot.cjs <保存先> <ページ>…`（暗い表示は `--dark`）で画面を撮って自分の目で確かめる（文字のつぶれなし）。全ページの横はみ出しは `node scripts/ops/shot.cjs --overflow` で調べる。
 2. その日のログ `docs/ops/log/YYYY-MM-DD.md` を同じプルリクエストに含める。
 3. コミットして作業ブランチに push し、`main` 向けのプルリクエストを作る（題名は日本語で「何をしたか」）。
 4. CI（Deploy site to GitHub Pages の build）が通るのを待つ。失敗したら原因を直して push する。2回直しても通らなければマージせず、ログと最後の報告に書く。

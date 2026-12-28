@@ -497,7 +497,9 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .fude :is(h1,h2),.fd,.brand-name,.foot-brand{font-family:var(--fude);font-weight:400;letter-spacing:0;
   -webkit-text-stroke:.026em currentColor;line-height:1.22}
 .fude .sec-head h2,.fude .sec-head h1,.how h2,.host h2,.tori h2,.kin h2{font-size:clamp(2rem,5.2vw,4.3rem);text-wrap:balance}
-.fude :is(.card,.article,.post-card,.p-card) h2{font-size:clamp(1.8rem,3vw,2.3rem)}
+.fude :is(.card,.article,.p-card) h2{font-size:clamp(1.8rem,3vw,2.3rem)}
+/* 記事のカードの題は長く、「QR」などの英字も入るので、読みやすいゴシックにする */
+.fude .post-card h2{font-family:inherit;font-weight:700;font-size:1.22rem;line-height:1.6;-webkit-text-stroke:0}
 .tate{writing-mode:vertical-rl;white-space:nowrap}
 .sec-head p{font-size:1.06rem}
 
@@ -647,6 +649,10 @@ a.c-card{text-decoration:none;color:var(--ink);display:flex;flex-direction:colum
 .article h2{border-bottom:0;padding:0 0 0 16px;border-left:0;position:relative;font-size:1.6rem;line-height:1.45;margin-top:2.2em}
 .article h2::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:5px;background:var(--clay)}
 .article strong{color:inherit}
+/* 用語辞典：言葉、意味、たとえを見分けやすく */
+.term{padding:20px 0 22px;border-top:1px solid var(--line)}.term:last-child{border-bottom:1px solid var(--line)}
+.term dt{font-weight:700;font-size:1.22rem;line-height:1.6}.term dd{margin:4px 0 0}
+.term .rei{display:block;margin-top:12px;padding:12px 18px;border-radius:6px;background:var(--paper-2)}
 .rel-links{padding-bottom:30px}
 
 /* ---- フォーム ---- */
