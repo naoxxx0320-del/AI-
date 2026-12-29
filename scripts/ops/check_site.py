@@ -142,6 +142,15 @@ for _p in (ROOT / 'dist').rglob('*.html'):
     _need |= {c for c in re.sub(r'<[^>]+>|&[a-z#0-9]+;', '', ''.join(_hit)) if not c.isspace()}
 _miss = ''.join(sorted(_need - _font - set('〜※｜→')))
 if _miss: problems.append(f'筆の見出しにない文字がある: {_miss}（python3 scripts/ops/make_font.py を実行する）')
+# ページで使っているのに、見た目の決まりがない class（作り替えのときの消し忘れ・書き忘れを見つける）
+_css = set(re.findall(r'\.(-?[A-Za-z_][\w-]*)', re.sub(r'/\*.*?\*/', '', (ROOT / 'public/assets/style.css').read_text(encoding='utf-8'), flags=re.S)))
+_ok = {'cat-anshin', 'cat-hajimete', 'cat-kurashi', 'cat-shigoto', 'cat-tsukuru', 'hp', 'online', 'visit', 'num', 'n'}  # 確かめて、なくても困らないもの
+_no = {}
+for _p in (ROOT / 'dist').rglob('*.html'):
+    if 'samples/site' in _p.as_posix(): continue
+    for _m in re.findall(r'class="([^"]*)"', _p.read_text(encoding='utf-8')):
+        for _c in set(_m.split()) - _css - _ok: _no.setdefault(_c, _p.relative_to(ROOT / 'dist').as_posix())
+for _c, _p in sorted(_no.items()): notes.append(f'見た目の決まりがない class「{_c}」（/{_p} など）。画面で崩れていないか確かめる')
 notes.append(f'開催日: これからの予定 {len(future)}件、終了 {len(past)}件（終了分は表示から自動で外れる。データからの削除は任意）')
 if not future: notes.append('開催日が1件もない。運営者から日程をもらえたら src/data/events.json に登録する')
 

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>けしごむ塾（架空）｜作例｜すみだAI教室</title>
+<meta name="description" content="すみだAI教室がAIで作った町の学習塾のサイトの作例です。けしごむ塾は架空の塾です。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  :root{color-scheme:light;--lead:#2A2D38;--soft:#545A6B;--red:#D8291F;--grid:#CDE7DF;--mint:#E3F3EE;--mint-d:#0E5F50;
+    --kyo:"YuKyokasho Yoko","YuKyokasho","UD Digi Kyokasho NP-B","UD Digi Kyokasho NK-B","BIZ UDPGothic","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif}
+  *{box-sizing:border-box;margin:0;min-width:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:"BIZ UDPGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-size:18px;line-height:1.9;color:var(--lead);background:#fff;word-break:auto-phrase;overflow-wrap:break-word}
+  main{overflow-x:clip}a{color:inherit}ul,ol{list-style:none;padding:0}button{font:inherit;color:inherit}.nb{display:inline-block}
+  :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  .demo-bar{background:#FFF3C4;color:#5A4500;text-align:center;font-size:15px;line-height:1.7;padding:9px 16px}.demo-bar a{font-weight:700}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  h1,h2,h3{line-height:1.45;font-weight:700}h1,h2,.logo{font-family:var(--kyo)}h2{font-size:clamp(28px,3.8vw,42px);margin-bottom:24px}
+  .grid{background:linear-gradient(var(--grid) 1.500px,#0000 1.500px) 0 0/100% 34px,linear-gradient(90deg,var(--grid) 1.500px,#0000 1.500px) 0 0/34px 100%,#fff}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:20px}
+  .logo{font-size:25px;font-weight:700;background:#fff;padding:0 8px;margin-left:-8px}
+  nav a{margin-left:24px;text-decoration:none;font-size:17px;padding:8px 6px;display:inline-block;background:#fff}nav a:hover{text-decoration:underline;text-underline-offset:7px}
+  .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:30px clamp(30px,5vw,70px);align-items:center;padding-block:26px 80px}
+  h1{font-size:clamp(38px,4.900vw,66px)}h1 span{display:table;background:#fff;padding:0 8px;margin-left:-8px}
+  .hero .p{background:#fff;padding:8px;margin:14px 0 0 -8px;max-width:27em}
+  /* 計算の練習帳 */
+  .book{background:#fff;border:3px solid var(--lead);border-radius:4px 16px 16px 4px;box-shadow:10px 12px 0 #2A2D3822}
+  .book .q{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--lead);padding:10px 20px;font-weight:700}
+  .paper{touch-action:pan-y;display:block;width:100%;height:auto;cursor:grab;user-select:none;-webkit-user-select:none}
+  .paper.can{touch-action:none}
+  .paper .ink{fill:none;stroke:#4A4D59;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+  .maru{fill:none;stroke:var(--red);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+  .ok .maru{animation:m 1.2s ease-out forwards}@keyframes m{to{stroke-dashoffset:0}}
+  .talk{border-top:3px solid var(--lead);padding:16px 20px 20px;min-height:176px}
+  .talk p{font-weight:700;font-size:19px;line-height:1.7;margin-bottom:12px}
+  .talk div{display:flex;gap:12px;flex-wrap:wrap}
+  .talk button{min-height:56px;min-width:86px;padding:4px 22px;border:3px solid var(--lead);background:#fff;font-weight:700;font-size:21px;cursor:pointer}.talk button:hover{background:var(--lead);color:#fff}
+  section{padding-block:clamp(64px,8vw,108px)}
+  .day{background:var(--mint)}.day ol{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:n}
+  .day li{counter-increment:n}.day li::before{content:counter(n);font-family:var(--kyo);font-size:62px;line-height:1.1;font-weight:700;color:var(--mint-d);display:block}
+  .day h3{font-size:21px;margin:4px 0}
+  .pen .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:30px clamp(30px,6vw,80px);align-items:center}
+  .steps{padding:34px;border:3px solid var(--lead);font-size:clamp(25px,3.2vw,36px);line-height:68px;font-family:var(--kyo);font-weight:700}
+  .steps span{display:table;position:relative;line-height:1.5;margin-bottom:22px;padding:0 6px;background:#fff}
+  .steps .good{text-decoration:underline wavy var(--red) 3px;text-underline-offset:9px}
+  .steps small{display:block;color:var(--red);font-size:19px;line-height:1.6;background:#fff;padding:2px 6px}
+  .home{background:var(--lead);color:#fff}.home p{font-size:18px;max-width:34em}.home .ask{font-family:var(--kyo);font-weight:700;font-size:clamp(25px,3.7vw,44px);line-height:1.6;margin-bottom:18px;max-width:none}
+  .vow li{font-size:clamp(20px,2.500vw,28px);font-weight:700;line-height:1.6;padding:18px 0;border-bottom:2px solid var(--grid)}.vow li:first-child{border-top:2px solid var(--grid)}
+  .info{padding-top:0}.info dl>div{display:grid;grid-template-columns:12em minmax(0,1fr);gap:4px 24px;padding:17px 0;border-top:2px solid var(--grid)}.info dl>div:last-child{border-bottom:2px solid var(--grid)}
+  .info dt{font-weight:700}.info dd{margin:0}.blank{color:var(--soft);border-bottom:2px dashed var(--soft)}
+  footer{background:var(--lead);color:#DDE0E8;text-align:center;font-size:15px;padding:28px 20px;border-top:1px solid #545A6B}
+  @media (max-width:860px){nav{display:none}.hero,.pen .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding-block:6px 60px}.day ol{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.day ol{grid-template-columns:minmax(0,1fr);gap:18px}.day li{display:grid;grid-template-columns:56px minmax(0,1fr)}.day li::before{grid-row:1/3}.info dl>div{grid-template-columns:minmax(0,1fr)}.steps{padding:22px 18px}.talk{padding:14px 16px 18px;min-height:206px}.talk button{padding:4px 14px;min-width:74px}}
+  @media (prefers-reduced-motion:reduce){.ok .maru{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo-bar">これは<a href="/samples/">すみだAI教室の作例</a>です。「けしごむ塾」は架空の塾で、住所・電話番号もありません。</div>
+<main>
+  <div class="grid">
+    <header><div class="wrap"><div class="logo">けしごむ塾</div><nav aria-label="ページ内のメニュー"><a href="#day">授業の流れ</a><a href="#pen">赤ペンの決まり</a><a href="#home">ご家族へ</a><a href="#info">塾の情報</a></nav></div></header>
+    <div class="wrap hero">
+      <div><h1><span>間違えて、</span><span>消して、</span><span>もう一回。</span></h1><p class="p">小学生と中学生のための、町の小さな塾です。間違えた問題を持ってきてください。そこから始めます。</p></div>
+      <div class="book" id="book"><div class="q"><span id="no"></span><span>けいさん</span></div>
+        <svg class="paper" id="paper" viewBox="0 0 640 250" role="img" aria-labelledby="say"><defs><pattern id="gp" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#CDE7DF" stroke-width="2"/></pattern>
+          <mask id="ms" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="250"><rect width="640" height="250" fill="#fff"/><path id="rub" fill="none" stroke="#000" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/></mask></defs>
+          <rect width="640" height="250" fill="url(#gp)"/><g id="exp" class="ink"></g><g mask="url(#ms)"><g id="ans" class="ink"></g></g><g id="kasu" fill="#8A8D98"></g>
+          <path id="maru" class="maru" pathLength="1"/>
+          <g id="era" style="display:none"><g transform="rotate(-24)"><rect x="-30" y="-22" width="62" height="44" rx="7" fill="#fff" stroke="#2A2D38" stroke-width="4"/><path d="M-2-22H32V22H-2Z" fill="#D8291F" stroke="#2A2D38" stroke-width="4"/></g></g></svg>
+        <div class="talk" aria-live="polite"><p id="say"></p><div id="act"></div></div></div>
+    </div>
+  </div>
+  <section class="day" id="day"><div class="wrap"><h2>一回の授業の流れ</h2><ol>
+    <li><h3>間違いを持ってくる</h3><p>学校のテストでも、宿題でも構いません。</p></li>
+    <li><h3>どこで間違えたか探す</h3><p>答えではなく、途中の式を一緒に見ます。</p></li>
+    <li><h3>消して、解き直す</h3><p>間違えた所から先だけを消します。</p></li>
+    <li><h3>一問だけ作って帰る</h3><p>自分で問題を作れたら、分かったしるしです。</p></li>
+  </ol></div></section>
+  <section class="pen" id="pen"><div class="wrap"><div><h2>赤ペンは、<span class="nb">合っている所に引きます</span></h2><p>×だけを付けて返すことはしません。どこまで合っていたかが分かると、次に見る所が一つに決まります。</p></div>
+    <div class="steps grid" role="img" aria-label="途中まで合っている計算の例。3x+5=20、3x=15 に赤い波線、x=4 は間違い"><span class="good">3x ＋ 5 ＝ 20</span><span class="good">3x ＝ 15</span><small>ここまで合っています</small><span>x ＝ 4</span></div></div></section>
+  <section class="home" id="home"><div class="wrap"><h2>ご家族へ</h2><p class="ask">「何点だった？」より、<br>「どこを消した？」</p><p>帰ってきたら、そう聞いてみてください。消した所を話せたら、その日はそれで十分です。</p></div></section>
+  <section class="vow"><div class="wrap"><h2>約束していること</h2><ul><li>「必ず成績が上がります」とは言いません。</li><li>点数や順位を、教室に貼り出しません。</li><li>合わないと思ったら、やめる相談もお受けします。</li></ul></div></section>
+  <section class="info" id="info"><div class="wrap"><h2>塾の情報</h2><dl>
+    <div><dt>学年と教科</dt><dd><span class="blank">ここに学年と教科を入れる</span></dd></div>
+    <div><dt>曜日と時間</dt><dd><span class="blank">ここに曜日と時間を入れる</span></dd></div>
+    <div><dt>一回の人数</dt><dd><span class="blank">ここに人数を入れる</span></dd></div>
+    <div><dt>月謝と教材費</dt><dd><span class="blank">ここに料金を入れる</span></dd></div>
+    <div><dt>先生の紹介</dt><dd><span class="blank">ここに本当の経歴を入れる</span></dd></div>
+    <div><dt>住所と電話</dt><dd><span class="blank">ここに住所と電話番号を入れる</span></dd></div>
+  </dl></div></section>
+</main>
+<footer>© けしごむ塾（架空）　｜　この作例は <a href="/samples/keshigomu-juku.html">すみだAI教室がAIで作りました（作り方を見る）</a></footer>
+<script>
+{
+  // えんぴつの字（1文字は 60×90 の枠の中の線）
+  const G = { 0: 'M30 6C8 6 6 84 30 84S52 6 30 6Z', 1: 'M16 24 34 8V84', 2: 'M10 26C12 2 50 2 48 28 46 48 14 66 8 84H52', 3: 'M10 14C26 0 52 8 46 28 43 38 32 42 24 42 40 42 54 52 50 68 46 88 16 90 6 74', 4: 'M40 84V8L6 58H54', 5: 'M48 8H16L12 40C28 30 52 38 52 60 52 86 20 90 8 74', 6: 'M44 8C18 22 8 44 8 62 8 90 50 92 52 64 52 42 20 40 10 60', 7: 'M8 10H52C36 32 26 56 24 84', 8: 'M30 42C6 34 8 6 30 6S54 34 30 42C2 50 4 84 30 84S58 50 30 42Z', 9: 'M50 28C50 4 10 2 10 28 10 50 46 50 50 26 50 50 44 70 34 84', '×': 'M12 28 48 64M48 28 12 64', '＋': 'M30 24V70M7 47H53', '÷': 'M7 47H53M30 24V25M30 69V70', '＝': 'M8 36H52M8 58H52' };
+  const Q = [
+    { q: '7×8＝', bad: 54, ok: 56, pick: [54, 56, 63], hint: '7×7は49。そこに、もう1つ7を足すと？' },
+    { q: '13＋29＝', bad: 32, ok: 42, pick: [32, 42, 52], hint: '3と9で12。くり上がった1を、忘れていませんか。' },
+    { q: '60÷5＝', bad: 11, ok: 12, pick: [11, 12, 15], hint: '5が10こで50。のこりの10には、5がいくつ？' },
+  ];
+  const $ = id => document.getElementById(id), W = 64, Y = 82;
+  let n = 0, x0 = 0, can = false, path = '', hit;
+  const write = (s, x) => [...String(s)].map((c, i) => `<path transform="translate(${x + i * W} ${Y}) rotate(${(i * 37 % 7) - 3} 30 45)" d="${G[c]}"/>`).join('');
+  const act = list => { $('act').replaceChildren(...list.map(([t, f]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; return b; })); };
+  function ask(v) {   // 間違えた答えが書いてあるところ
+    const q = Q[n]; path = ''; hit = new Set(); $('rub').setAttribute('d', ''); $('kasu').innerHTML = ''; $('book').classList.remove('ok');
+    x0 = (640 - (q.q.length + String(q.ok).length) * W) / 2; $('no').textContent = `もんだい ${n + 1}`;
+    $('exp').innerHTML = write(q.q, x0); x0 += q.q.length * W; $('ans').innerHTML = write(v, x0);
+    $('say').textContent = 'おしい。答えを、けしごむでこすって消してみてください。'; act([['ボタンで消す', erased]]); can = true;
+    $('era').style.display = ''; $('era').setAttribute('transform', `translate(${Math.min(596, x0 + W * 2 + 44)} ${Y + 106})`);  // けしごむは、はじめから答えのそばに置いておく $('paper').classList.add('can');
+  }
+  function erased() {
+    can = false; $('paper').classList.remove('can'); $('era').style.display = 'none'; $('ans').innerHTML = '';
+    $('say').textContent = Q[n].hint; act(Q[n].pick.map(v => [v, () => v === Q[n].ok ? right() : ask(v)]));
+  }
+  function right() {
+    $('rub').setAttribute('d', ''); $('kasu').innerHTML = ''; $('ans').innerHTML = write(Q[n].ok, x0); $('book').classList.add('ok');
+    const last = n === Q.length - 1; $('say').textContent = last ? '花丸です。3問とも、自分で直せました。' : '花丸です。間違えたから、分かりました。'; act([[last ? 'はじめから' : 'つぎの問題', () => { n = (n + 1) % Q.length; ask(Q[n].bad); }]]);
+    const cx = x0 + W, cy = Y + 44; let d = ''; for (let a = 0; a <= 720; a += 5) { const t = a * Math.PI / 180, r = a < 360 ? 76 + a / 60 : 84 + 18 * Math.abs(Math.sin(t * 4)); d += `${a ? 'L' : 'M'}${(cx + r * Math.cos(t)).toFixed(1)} ${(cy + r * Math.sin(t)).toFixed(1)}`; } $('maru').setAttribute('d', d);
+  }
+  const p = $('paper'); let down = false;
+  const pos = e => { const r = p.getBoundingClientRect(); return [(e.clientX - r.left) * 640 / r.width, (e.clientY - r.top) * 250 / r.height]; };
+  function rub(e) {
+    const [x, y] = pos(e); path += `${path && down ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; $('rub').setAttribute('d', path + 'l.1 0');
+    $('era').style.display = ''; $('era').setAttribute('transform', `translate(${x} ${y})`);
+    // 答えの場所を 6×4 のます目に分け、どれだけこすったかを数える
+    for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { const gx = x0 + (i + .5) * W * 2 / 6, gy = Y + (j + .5) * 23; if (Math.hypot(gx - x, gy - y) < 32) hit.add(i * 4 + j); }
+    if (Math.random() < .3) $('kasu').insertAdjacentHTML('beforeend', `<ellipse cx="${x + Math.random() * 50 - 25}" cy="${y + 34 + Math.random() * 18}" rx="${3 + Math.random() * 5}" ry="2" transform="rotate(${Math.random() * 40 - 20} ${x} ${y})"/>`);
+    if (hit.size >= 18) { down = false; erased(); }
+  }
+  p.onpointerdown = e => { if (!can) return; down = false; p.setPointerCapture(e.pointerId); rub(e); down = can; };
+  p.onpointermove = e => { if (can && down) rub(e); };
+  p.onpointerup = p.onpointercancel = () => { down = false; };
+  ask(Q[0].bad);
+}
+</script>
+</body>
+</html>

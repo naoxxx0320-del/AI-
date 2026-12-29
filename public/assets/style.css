@@ -649,6 +649,15 @@ a.c-card{text-decoration:none;color:var(--ink);display:flex;flex-direction:colum
 .article h2{border-bottom:0;padding:0 0 0 16px;border-left:0;position:relative;font-size:1.6rem;line-height:1.45;margin-top:2.2em}
 .article h2::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:5px;background:var(--clay)}
 .article strong{color:inherit}
+/* 講師のことば：最後に署名 */
+.t-quote{margin-inline:0}.t-quote .mark{display:none}.t-quote cite{display:block;margin-top:1.6em;text-align:right;font-style:normal;font-weight:700}
+/* コースのページ：向いている方と、持ち物。印で見分ける */
+.fit-col{border-top:4px solid var(--accent);padding-top:20px}.fit-col.no{border-color:var(--ink-faint)}
+.fit-col ul,.bring-list{list-style:none;padding:0;margin:0}
+.fit-col li,.bring-list li{position:relative;padding:6px 0 6px 32px}
+.fit-col li::before,.bring-list li::before{position:absolute;left:0;font-weight:700;color:var(--accent-ink)}
+.fit-col.yes li::before{content:"○"}.fit-col.no li::before{content:"→";color:var(--ink-soft)}.bring-list li::before{content:"□"}
+.next-list{list-style:none;padding:0}
 /* 用語辞典：言葉、意味、たとえを見分けやすく */
 .term{padding:20px 0 22px;border-top:1px solid var(--line)}.term:last-child{border-bottom:1px solid var(--line)}
 .term dt{font-weight:700;font-size:1.22rem;line-height:1.6}.term dd{margin:4px 0 0}
