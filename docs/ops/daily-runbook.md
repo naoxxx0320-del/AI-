@@ -56,7 +56,7 @@ GitHub の操作（プルリクエストの作成・CIの確認・マージ）�
   1. まずプロンプト（指示文）を書く。シニアや小さな会社の人がそのまま使える言葉で、載せる内容・見た目・決まりごと（実績や声を作らない、空欄で出す）を入れる
   2. そのプロンプトどおりに `public/samples/site/<slug>/index.html`（HTML1枚、写真なし）を作る。いちばん上に架空の帯、`noindex` を入れる
   3. 画面で見て、直したいところを1〜2個、ふつうの言葉の依頼として直す。直した依頼と理由を記録する
-  4. `python3 scripts/ops/add_sample.py 作例.json` で `src/data/samples.json` とサイトマップに登録する（prompt・revisions は実際に使ったものだけ）。`node scripts/ops/make_sample_thumb.cjs` でサムネイルを作る
+  4. `python3 scripts/ops/add_sample.py 作例.json` で `src/data/samples.json` とサイトマップに登録する（prompt・revisions は実際に使ったものだけ。さわって動く作例には play を入れる）。`node scripts/ops/make_sample_thumb.cjs` でサムネイルを作る
   5. 作例サイト・説明ページ・一覧を、明るい・暗い表示、375・768・1440pxで確かめる。`samples-plan.md` の「公開済み」に移す
 - 固定のページの見出し（h1・h2、`class="fd"`）は筆の書体。新しい漢字が増えると `check_site.py` が「筆の見出しにない文字」と知らせる（記事・作例のページはゴシックなので関係しない）。そのときは `pip install fonttools brotli && python3 scripts/ops/make_font.py` で書体を作り直し、もう一度ビルドする。
 - 見た目の軸は「土俵」（2026-12-23 運営者が選択）。土俵の土色・水引幕の紫・房の朱・木札の色・墨。見せ場はトップの土俵ひとつに絞り、ほかのページは紫の幕と土色の見出しだけで静かにする。見出しの上に小さなラベルを足さない。力士の名前、日本相撲協会の印、特定の建物の形は使わない。申し込みのボタンはどのページでも朱色。トップの会話の見本は `public/assets/dohyo.js`（お薬・お金などの線引きを必ず入れる）。

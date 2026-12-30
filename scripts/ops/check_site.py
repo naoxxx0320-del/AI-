@@ -139,6 +139,10 @@ for _p in (ROOT / 'dist').rglob('*.html'):
     _t = re.sub(r'<a class="post-card.*?</a>', '', _t, flags=re.S)  # 記事のカードの題はゴシック
     _hit = re.findall(r'<h[12][^>]*>(.*?)</h[12]>', _t, re.S)
     _hit += [x[1] for x in re.findall(r'<(\w+)[^>]*class="[^"]*\bfd\b[^"]*"[^>]*>(.*?)</\1>', _t, re.S)]
+    # 筆の 1 と 7、Q と A は見分けにくい。数や英字は <span class="cnt"> に入れてゴシックにする
+    for _h in _hit:
+        _plain = re.sub(r'<[^>]+>', '', re.sub(r'<span class="cnt">.*?</span>', '', _h, flags=re.S))
+        if re.search(r'[17QR]', _plain): notes.append(f'/{_p.relative_to(ROOT / "dist").as_posix()}: 筆の見出しに読みまちがえやすい字がある「{_plain.strip()[:40]}」')
     _need |= {c for c in re.sub(r'<[^>]+>|&[a-z#0-9]+;', '', ''.join(_hit)) if not c.isspace()}
 _miss = ''.join(sorted(_need - _font - set('〜※｜→')))
 if _miss: problems.append(f'筆の見出しにない文字がある: {_miss}（python3 scripts/ops/make_font.py を実行する）')
