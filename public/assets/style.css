@@ -338,6 +338,7 @@ details.faq .a{padding:0 22px 20px 66px;color:var(--ink-soft);font-size:1rem;max
 .post-card h2,.post-card h3{font-size:1.12rem;line-height:1.55}
 .post-card .excerpt{color:var(--ink-soft);font-size:.95rem}
 .post-card time{font-size:.84rem;color:var(--ink-faint)}
+.post-card .play{font-size:.95rem;line-height:1.7}.post-card .play b{display:block;color:var(--accent-ink)}
 .post-card .more{margin-top:auto;font-weight:700;color:var(--accent-ink);font-size:.92rem}
 .cat-intro{padding:clamp(28px,4vw,42px) 0 0}
 .cat-intro strong{color:var(--accent-ink)}
@@ -498,6 +499,8 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
   -webkit-text-stroke:.026em currentColor;line-height:1.22}
 .fude .sec-head h2,.fude .sec-head h1,.how h2,.host h2,.tori h2,.kin h2{font-size:clamp(2rem,5.2vw,4.3rem);text-wrap:balance}
 .fude :is(.card,.article,.p-card) h2{font-size:clamp(1.8rem,3vw,2.3rem)}
+/* 筆の 1 は 7 に見えるので、見出しの中の数はゴシックで小さく添える */
+.fude h2 .cnt{font-family:system-ui,"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-weight:700;font-size:.45em;-webkit-text-stroke:0;margin-left:.5em;vertical-align:.12em}
 /* 記事のカードの題は長く、「QR」などの英字も入るので、読みやすいゴシックにする */
 .fude .post-card h2{font-family:inherit;font-weight:700;font-size:1.22rem;line-height:1.6;-webkit-text-stroke:0}
 .tate{writing-mode:vertical-rl;white-space:nowrap}

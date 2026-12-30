@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>かたつむり整体院（架空）｜作例｜すみだAI教室</title>
+<meta name="description" content="すみだAI教室がAIで作った町の整体院のサイトの作例です。かたつむり整体院は架空のお店です。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  :root{color-scheme:light;--ame:#DCE6F0;--ai:#2C4A86;--ajisai:#7C93D6;--ha:#3F7A4B;--ha-d:#24513A;--kara:#C58A52;--kara-d:#7A4B26;--ink:#1F2A3D;--soft:#4F5B70;
+    --maru:"Hiragino Maru Gothic ProN","Hiragino Maru Gothic Pro","BIZ UDPGothic","Yu Gothic Medium","Noto Sans JP",Meiryo,sans-serif}
+  *{box-sizing:border-box;margin:0;min-width:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:var(--maru);font-size:19px;line-height:2;color:var(--ink);background:#fff;word-break:auto-phrase;overflow-wrap:break-word}
+  main{overflow-x:clip}a{color:inherit}ul,ol{list-style:none;padding:0}button{font:inherit;color:inherit}.nb{display:inline-block}
+  :focus-visible{outline:3px solid var(--ai);outline-offset:4px}
+  .demo-bar{background:#FFF3C4;color:#5A4500;text-align:center;font-size:15px;line-height:1.7;padding:9px 16px}.demo-bar a{font-weight:700}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  h1,h2,h3{line-height:1.5;font-weight:700}h2{font-size:clamp(28px,3.7vw,41px);margin-bottom:28px}
+  /* 読んだ分だけ進む、小さなかたつむり */
+  .trail{position:sticky;top:0;z-index:5;height:40px;background:var(--ame);border-bottom:6px solid var(--ha);overflow:hidden}
+  .trail svg{position:absolute;bottom:-1px;left:0;width:54px;height:34px}
+  header{background:var(--ame)}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:18px 0}
+  .logo{font-size:24px;font-weight:700}
+  nav a{margin-left:26px;text-decoration:none;font-size:17px;padding:8px 0;display:inline-block}nav a:hover{text-decoration:underline;text-underline-offset:7px}
+  .hero{background:linear-gradient(var(--ame),#EEF3F8);overflow:clip;border-bottom:26px solid var(--ha)}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:auto 1fr;gap:0 clamp(20px,3vw,46px)}
+  .say{padding-top:40px}h1{font-size:clamp(38px,4.900vw,64px)}h1 span{display:block}.say>p{margin:14px 0 26px;max-width:24em}
+  .big{align-self:end;grid-column:2;grid-row:1/3;padding-top:30px}.big svg{display:block;width:100%;height:auto;overflow:visible}
+  .breath{background:#fff;border-radius:26px;padding:20px 26px 24px;max-width:460px;align-self:start;margin-bottom:56px}
+  .breath p{font-weight:700;font-size:clamp(20px,2.200vw,25px);line-height:1.6;min-height:3.2em}
+  .breath small{display:block;font-size:16px;line-height:1.7;margin-top:10px;color:var(--soft)}
+  .btn{border:0;border-radius:30px;min-height:60px;padding:8px 32px;background:var(--ai);color:#fff;font-weight:700;font-size:19px;cursor:pointer;margin-top:10px}.btn:hover{background:#1D3363}
+  #uzu{stroke-dasharray:1;stroke-dashoffset:.28}
+  .in #uzu{stroke-dashoffset:0;transition:stroke-dashoffset 4s ease-in-out}.out #uzu{stroke-dashoffset:.72;transition:stroke-dashoffset 6s ease-in-out}
+  #kara{transform-origin:330px 250px}.in #kara{transform:scale(1.05);transition:transform 4s ease-in-out}.out #kara{transform:scale(.97);transition:transform 6s ease-in-out}
+  section{padding-block:clamp(66px,8vw,112px)}
+  .flow ol{display:grid;grid-template-columns:repeat(4,1fr);gap:0 30px;position:relative;padding-bottom:70px}
+  .flow li:nth-child(2){transform:translateY(46px)}.flow li:nth-child(3){transform:translateY(14px)}.flow li:nth-child(4){transform:translateY(64px)}
+  .flow li::before{content:"";display:block;width:22px;height:22px;border-radius:50%;border:9px solid var(--ajisai);margin-bottom:14px}
+  .flow h3{font-size:22px}.flow p{font-size:18px;line-height:1.9}
+  .first{background:var(--ai);color:#fff}.first .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px clamp(30px,6vw,80px)}
+  .first li{font-size:clamp(20px,2.400vw,26px);font-weight:700;line-height:1.6;padding:17px 0;border-top:1px solid #7C93D6}.first li:last-child{border-bottom:1px solid #7C93D6}
+  .no{background:#EDF4E8}.no li{padding:22px 0;border-bottom:2px solid #BFD6B8}.no li:first-child{border-top:2px solid #BFD6B8}.no h3{font-size:clamp(22px,2.700vw,30px);color:var(--ha-d)}
+  .info dl>div{display:grid;grid-template-columns:12em minmax(0,1fr);gap:4px 24px;padding:16px 0;border-top:1px solid #C5D1DF}.info dl>div:last-child{border-bottom:1px solid #C5D1DF}
+  .info dt{font-weight:700}.info dd{margin:0}.blank{color:var(--soft);border-bottom:2px dashed var(--soft)}
+  footer{background:var(--ha-d);color:#E1EEDC;text-align:center;font-size:15px;padding:28px 20px}
+  @media (max-width:860px){nav{display:none}.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.say{padding-top:8px}.say>p{margin-bottom:0}.big{grid-column:1;grid-row:auto;order:2;width:min(400px,92%);margin-inline:auto;padding-top:6px}.breath{order:3;max-width:none;margin:0 0 34px}
+    .flow ol{grid-template-columns:minmax(0,1fr);gap:30px;padding:0}.flow li{transform:none!important;padding-left:56px;position:relative}.flow li::before{position:absolute;left:0;top:4px}.first .wrap{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:520px){body{font-size:18px}.info dl>div{grid-template-columns:minmax(0,1fr)}.btn{width:100%}.breath{padding:18px 20px 22px}}
+  @media (prefers-reduced-motion:reduce){.in #uzu,.out #uzu,.in #kara,.out #kara{transition:none;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo-bar">これは<a href="/samples/">すみだAI教室の作例</a>です。「かたつむり整体院」は架空のお店で、住所・電話番号もありません。</div>
+<div class="trail" aria-hidden="true"><svg id="chibi" viewBox="0 0 108 68"><path d="M6 66H92C104 66 106 54 100 46L96 26" fill="none" stroke="#E9C79B" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M97 28 90 12M97 28 105 12" stroke="#E9C79B" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="36" r="28" fill="#C58A52"/><path d="M50 36C54 30 62 36 58 44 52 54 38 48 38 36 38 20 58 14 68 28" fill="none" stroke="#7A4B26" stroke-width="5" stroke-linecap="round"/></svg></div>
+<header><div class="wrap"><div class="logo">かたつむり整体院</div><nav aria-label="ページ内のメニュー"><a href="#flow">一回の進み方</a><a href="#first">先に病院へ</a><a href="#no">約束</a><a href="#info">店の情報</a></nav></div></header>
+<main>
+  <div class="hero" id="hero"><div class="wrap">
+    <div class="say"><h1><span>ゆっくりで、</span><span>いいんです。</span></h1><p>急がない、町の小さな整体院です。お話を聞く時間も、横になる時間も、たっぷりとっています。</p></div>
+    <div class="breath"><p id="msg" aria-live="polite">かたつむりと一緒に、1分だけ息をしてみませんか。</p><button class="btn" type="button" id="go">はじめる</button><small>苦しくなったら、すぐにやめてください。</small></div>
+    <div class="big"><svg viewBox="0 0 760 520" role="img" aria-label="葉の上をゆっくり進む、大きなかたつむり">
+      <g stroke="#A9BBD6" stroke-width="5" stroke-linecap="round"><path d="M40 60v34M150 20v34M680 60v34M560 120v34M30 230v34M100 150v34M740 260v34M560 20v34"/></g>
+      <path d="M60 520C40 500 52 478 84 474L590 460C640 458 662 428 660 390L656 292" fill="none" stroke="#E9C79B" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M648 288 612 206M664 288 704 210" stroke="#E9C79B" stroke-width="17" stroke-linecap="round"/><circle cx="609" cy="198" r="15" fill="#1F2A3D"/><circle cx="707" cy="202" r="15" fill="#1F2A3D"/><path d="M664 330Q677 343 688 334" fill="none" stroke="#7A4B26" stroke-width="6" stroke-linecap="round"/>
+      <g id="kara"><circle cx="330" cy="250" r="212" fill="#C58A52"/><circle cx="330" cy="250" r="212" fill="none" stroke="#7A4B26" stroke-width="12"/><path id="uzu" pathLength="1" fill="none" stroke="#7A4B26" stroke-width="17" stroke-linecap="round"/><path d="M176 172Q212 98 286 76" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".45"/></g></svg></div>
+  </div></div>
+  <section class="flow" id="flow"><div class="wrap"><h2>一回の進み方</h2><ol>
+    <li><h3>お話を聞く</h3><p>いつから、どんなときに気になるか。急がずに聞きます。</p></li>
+    <li><h3>立った姿を見る</h3><p>肩の高さや、歩き方を一緒に見ます。</p></li>
+    <li><h3>ゆっくりほぐす</h3><p>力の強さは、そのつど確かめます。寝てしまっても構いません。</p></li>
+    <li><h3>家でできることを一つ</h3><p>たくさんは覚えられないので、一つだけお伝えします。</p></li>
+  </ol></div></section>
+  <section class="first" id="first"><div class="wrap"><div><h2>こんなときは、<span class="nb">先に病院へ</span></h2><p>整体は、病気やけがの治療ではありません。次のようなときは、お医者さんに診てもらってから来てください。</p></div><ul>
+    <li>手や足がしびれる、力が入りにくい</li><li>転んだり、ぶつけたりしたあと</li><li>急に強く痛みだした</li><li>熱がある、体がだるい</li><li>治療中の病気がある、妊娠している</li></ul></div></section>
+  <section class="no" id="no"><div class="wrap"><h2>約束していること</h2><ul>
+    <li><h3>「治ります」とは言いません。</h3><p>できることと、できないことを、はじめにお話しします。</p></li>
+    <li><h3>痛いときは、すぐ止めます。</h3><p>「がまんしてください」とは言いません。手を上げるだけで伝わります。</p></li>
+    <li><h3>その日に、回数券をすすめません。</h3><p>次に来るかどうかは、おうちに帰ってから決めてください。</p></li></ul></div></section>
+  <section class="info" id="info"><div class="wrap"><h2>店の情報</h2><dl>
+    <div><dt>料金と時間</dt><dd><span class="blank">ここに料金と一回の時間を入れる</span></dd></div>
+    <div><dt>開いている日</dt><dd><span class="blank">ここに曜日と時間を入れる</span></dd></div>
+    <div><dt>担当する人の資格</dt><dd><span class="blank">ここに本当に持っている資格を入れる</span></dd></div>
+    <div><dt>住所</dt><dd><span class="blank">ここに住所を入れる</span></dd></div>
+    <div><dt>予約の電話</dt><dd><span class="blank">ここに電話番号を入れる</span></dd></div>
+  </dl></div></section>
+</main>
+<footer>© かたつむり整体院（架空）　｜　この作例は <a href="/samples/katatsumuri-seitai.html">すみだAI教室がAIで作りました（作り方を見る）</a></footer>
+<script>
+{
+  const $ = id => document.getElementById(id), hero = $('hero'), msg = $('msg'), go = $('go');
+  let d = ''; for (let a = 0; a <= 1260; a += 10) { const r = 8 + a / 1260 * 172, t = (a - 60) * Math.PI / 180; d += `${a ? 'L' : 'M'}${(330 + r * Math.cos(t)).toFixed(1)} ${(250 + r * Math.sin(t)).toFixed(1)}`; } $('uzu').setAttribute('d', d);  // 殻のうず巻き
+  let timer = 0, left = 0;
+  const step = inhale => {   // 4秒で吸って、6秒で吐く。6回でちょうど1分
+    if (inhale && !left) return stop('おつかれさまでした。1分たちました。');
+    hero.classList.toggle('in', inhale); hero.classList.toggle('out', !inhale);
+    msg.textContent = inhale ? `吸って…（あと${left}回）` : '吐いて……'; if (inhale) left--;
+    timer = setTimeout(() => step(!inhale), inhale ? 4000 : 6000);
+  };
+  function stop(t) { clearTimeout(timer); timer = 0; hero.classList.remove('in', 'out'); msg.textContent = t; go.textContent = 'もう一度'; }
+  go.onclick = () => { if (timer) return stop('ここでおしまいにしました。'); left = 6; go.textContent = 'やめる'; step(true); };
+  const c = $('chibi'), walk = () => { const h = document.documentElement, m = h.scrollHeight - innerHeight; c.style.transform = `translateX(${(m > 0 ? scrollY / m : 0) * (innerWidth - 60)}px)`; };
+  addEventListener('scroll', walk, { passive: true }); addEventListener('resize', walk); walk();
+}
+</script>
+</body>
+</html>

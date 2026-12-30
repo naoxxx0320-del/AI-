@@ -43,14 +43,14 @@ const meta = {
     </nav>
     <h1><span class="nb">AIで作った</span><span class="nb">サイトの作例</span></h1>
     <p class="lead">AIに頼んで作ったコーポレートサイトを、業種ごとに1つずつ公開しています。<strong>使った指示文（プロンプト）と、あとから直してもらったところ</strong>もそのまま載せています。まねして、ご自分のサイトづくりに使ってください。</p>
-    <p class="note mt-md">作例の会社・住所・電話番号はすべて架空です。</p>
+    <p class="note mt-md">作例の会社・住所・電話番号はすべて架空です。「さわって動く」と書いてある{samples.filter((s) => s.play).length}件は、開いて試せます。</p>
   </div>
 </div>
 
 <section aria-labelledby="samples-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="samples-title">新しい順に {samples.length} 件</h2>
+      <h2 id="samples-title">新しい順 <span class="cnt">全{samples.length}件</span></h2>
     </div>
     <div class="grid-3">
       {samples.map((s) => (
@@ -59,6 +59,7 @@ const meta = {
           <span class="cat cat-tsukuru">{s.industry}</span>
           <h3>{s.name}（架空）</h3>
           <p class="excerpt">{s.summary}</p>
+          {s.play && <p class="play"><b>さわって動く</b>{s.play}</p>}
           <time datetime={s.date}>{fmtDate(s.date)}</time>
           <span class="more">作り方とプロンプトを見る →</span>
         </a>

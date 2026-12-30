@@ -12,6 +12,8 @@ export type Sample = {
   industry: string;
   summary: string;
   point: string;
+  /** さわって動く作例だけ：何をすると、どうなるか（1文） */
+  play?: string;
   prompt: string;
   revisions: { ask: string; why: string }[];
   colors: string[];
