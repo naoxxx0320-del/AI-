@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ひともじ活版所（架空）｜作例｜すみだAI教室</title>
+<meta name="description" content="すみだAI教室がAIで作った町の印刷所のサイトの作例です。ひともじ活版所は架空の会社です。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  :root{color-scheme:light;--sumi:#17181B;--sumi2:#26282D;--shu:#D93A1E;--shu-d:#B22A12;--kami:#F7F7F4;--namari:#A9AEB5;--soft:#565A62;--line:#C9CBCF;
+    --min:"Hiragino Mincho ProN","Yu Mincho","BIZ UDPMincho","Noto Serif JP","Noto Serif CJK JP",serif}
+  *{box-sizing:border-box;margin:0;min-width:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-size:18px;line-height:1.9;color:var(--sumi);background:#fff;word-break:auto-phrase;overflow-wrap:break-word}
+  main{overflow-x:clip}a{color:inherit}ul,ol{list-style:none;padding:0}button,input{font:inherit;color:inherit}.nb{display:inline-block}
+  :focus-visible{outline:3px solid var(--shu);outline-offset:3px}
+  .demo-bar{background:#FFF3C4;color:#5A4500;text-align:center;font-size:15px;line-height:1.7;padding:9px 16px}.demo-bar a{font-weight:700}
+  .wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+  h1,h2,h3{line-height:1.45;font-weight:700}h1,h2,.logo{font-family:var(--min)}h2{font-size:clamp(29px,3.900vw,44px);margin-bottom:26px}
+  .top{background:var(--sumi);color:#fff}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:20px}
+  .logo{font-size:25px;letter-spacing:.08em}
+  nav a{margin-left:28px;text-decoration:none;font-size:17px;padding:8px 0;display:inline-block}nav a:hover{text-decoration:underline;text-underline-offset:7px}
+  .hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:30px clamp(30px,5vw,70px);align-items:start;padding-block:30px 70px}
+  h1{font-size:clamp(38px,3.700vw,52px)}h1 span{display:block}.hero .p{margin-top:16px;color:#D9DBDF}
+  /* 活字を組んで刷る */
+  .press label{display:block;font-weight:700;margin-bottom:8px}
+  .press .in{display:flex;gap:12px;flex-wrap:wrap}
+  .press input[type=text]{flex:1 1 220px;min-height:58px;padding:6px 16px;border:2px solid var(--namari);background:#fff;color:var(--sumi);font-size:22px;font-family:var(--min)}
+  .go{min-height:58px;padding:6px 34px;border:0;background:var(--shu-d);color:#fff;font-weight:700;font-size:20px;cursor:pointer}.go:hover{background:#8F1F0B}
+  .bed{position:relative;margin-top:18px;background:linear-gradient(#3A3D44,#2B2D33);border:3px solid #5A5E66;padding:26px 22px;height:clamp(150px,21vw,240px);display:grid;place-items:center;overflow:hidden}
+  .katsuji{display:flex;transform:scaleX(-1);background:#1E2024;padding:6px;gap:3px}
+  .katsuji b{--s:min(calc((100vw - 110px)/var(--n)),calc(560px/var(--n)),104px);width:var(--s);height:var(--s);display:grid;place-items:center;font-family:var(--min);font-size:calc(var(--s)*.78);line-height:1;color:#3B3F46;background:linear-gradient(135deg,#D7DBE0,#A4A9B1 55%,#7F848C);box-shadow:inset 0 0 0 2px #6C717A;transition:color .25s}
+  .katsuji.inked b{color:var(--ink)}
+  .sheet{position:absolute;inset:10px 14px;background:var(--kami);display:grid;place-items:center;transform:translateY(-112%);transition:transform .7s cubic-bezier(.3,.9,.3,1);box-shadow:0 10px 22px #0008}
+  .sheet.down{transform:none}
+  .sheet span{font-family:var(--min);font-weight:700;color:var(--ink);line-height:1.2;white-space:nowrap;font-size:min(calc((100vw - 110px)/var(--n)*.86),calc(560px/var(--n)*.86),90px);text-shadow:0 1px 0 #fff,0 -1px 0 #0003}
+  .press .say{margin-top:14px;font-size:17px;color:#E7E8EB;min-height:3.6em}
+  .iro{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;margin-top:14px}.iro label{display:flex;align-items:center;gap:9px;margin:0;min-height:44px;cursor:pointer;font-weight:400}.iro input{width:24px;height:24px;accent-color:var(--shu)}
+  section{padding-block:clamp(66px,8vw,112px)}
+  .size ul{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto auto;gap:0 28px}.size li{display:grid;grid-row:span 3;grid-template-rows:subgrid}
+  .size li div{--u:clamp(.9px,.22vw,2.300px);align-self:end;width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));background:var(--kami);border:2px solid var(--sumi);display:grid;place-items:center;text-align:center;font-family:var(--min);font-weight:700;font-size:clamp(15px,1.800vw,22px);line-height:1.4}
+  .size .on{background:var(--shu-d);color:#fff;border-color:var(--shu-d)}.size h3{font-size:21px;border-top:3px solid var(--sumi);margin-top:14px;padding-top:12px}
+  .make{background:var(--kami)}.make ol{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+  .make li b{display:grid;place-items:center;width:86px;height:86px;font-family:var(--min);font-size:56px;line-height:1;color:#fff;background:var(--sumi);margin-bottom:14px}.make li:last-child b{background:var(--shu-d)}
+  .make h3{font-size:21px}
+  .not .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(30px,6vw,80px)}
+  .not li{padding:18px 0;border-top:1px solid var(--line);font-size:clamp(20px,2.300vw,25px);font-weight:700;line-height:1.6}.not li:last-child{border-bottom:1px solid var(--line)}.not li span{display:block;font-size:18px;font-weight:400;color:var(--soft)}
+  .read{background:var(--shu-d);color:#fff}.read p{font-family:var(--min);font-weight:700;font-size:clamp(25px,3.500vw,42px);line-height:1.7}
+  .info dl>div{display:grid;grid-template-columns:12em minmax(0,1fr);gap:4px 24px;padding:17px 0;border-top:1px solid var(--line)}.info dl>div:last-child{border-bottom:1px solid var(--line)}
+  .info dt{font-weight:700}.info dd{margin:0}.blank{color:var(--soft);border-bottom:2px dashed var(--soft)}
+  footer{background:var(--sumi);color:#D9DBDF;text-align:center;font-size:15px;padding:28px 20px}
+  @media (max-width:880px){nav{display:none}.hero,.not .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding-block:6px 54px}.make ol{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.go{width:100%}.info dl>div{grid-template-columns:minmax(0,1fr)}.size ul{gap:0 12px}.size p{font-size:16px;line-height:1.7}.make li b{width:70px;height:70px;font-size:44px}.bed{padding:20px 10px}}
+  @media (prefers-reduced-motion:reduce){.sheet,.katsuji b{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo-bar">これは<a href="/samples/">すみだAI教室の作例</a>です。「ひともじ活版所」は架空の会社で、住所・電話番号もありません。</div>
+<main>
+  <div class="top">
+    <header><div class="wrap"><div class="logo">ひともじ活版所</div><nav aria-label="ページ内のメニュー"><a href="#size">刷れるもの</a><a href="#make">できるまで</a><a href="#not">向かないもの</a><a href="#info">会社の情報</a></nav></div></header>
+    <div class="wrap hero">
+      <div><h1><span>一文字ずつ、</span><span>押しています。</span></h1><p class="p">鉛の活字を並べて、インクをのせて、紙に押す。昔ながらの刷り方で、名刺やはがきを作る町の印刷所です。</p></div>
+      <form class="press" id="press"><label for="moji">お名前や、ひとことを入れてください（8文字まで）</label>
+        <div class="in"><input type="text" id="moji" maxlength="8" value="謹賀新年" autocomplete="off"><button class="go" type="submit" id="go">刷る</button></div>
+        <div class="iro" role="radiogroup" aria-label="インクの色"><label><input type="radio" name="iro" value="#17181B" checked>墨</label><label><input type="radio" name="iro" value="#C92F14">朱</label></div>
+        <div class="bed" id="bed"><div class="katsuji" id="katsuji" aria-hidden="true"></div><div class="sheet" id="sheet"><span id="print"></span></div></div>
+        <p class="say" id="say" aria-live="polite"></p></form>
+    </div>
+  </div>
+  <section class="size" id="size"><div class="wrap"><h2>刷れるもの</h2><ul>
+    <li><div class="on" aria-hidden="true" style="--w:91;--h:55">名刺</div><h3>名刺</h3><p><span class="nb">91×55ミリ。</span>活版のへこみが、指でいちばんよく分かります。</p></li>
+    <li><div aria-hidden="true" style="--w:100;--h:148">はがき</div><h3>はがき</h3><p><span class="nb">100×148ミリ。</span>年賀状、引っこしのお知らせ、お礼状に。</p></li>
+    <li><div aria-hidden="true" style="--w:120;--h:235">長形3号<br>の封筒</div><h3>封筒</h3><p><span class="nb">120×235ミリ。</span>お店や会社の名前と住所を入れます。</p></li></ul></div></section>
+  <section class="make" id="make"><div class="wrap"><h2>できるまで</h2><ol>
+    <li><b aria-hidden="true">拾</b><h3>拾う</h3><p>棚から、使う活字を一つずつ取り出します。</p></li>
+    <li><b aria-hidden="true">組</b><h3>組む</h3><p>文字の間に薄い板をはさみ、すき間をそろえます。</p></li>
+    <li><b aria-hidden="true">読</b><h3>読み合わせる</h3><p>ためし刷りを、お客さんと一緒に声に出して読みます。</p></li>
+    <li><b aria-hidden="true">刷</b><h3>刷る</h3><p>一枚ずつ、力を見ながら押していきます。</p></li></ol></div></section>
+  <section class="not" id="not"><div class="wrap"><div><h2>活版に<span class="nb">向かないもの</span></h2><p>ふつうの印刷のほうがきれいに、早くできるものもあります。そのときは、そうお伝えします。</p></div><ul>
+    <li>写真をきれいに見せたいとき<span>活版は、文字と線が得意です。</span></li><li>あしたまでに、たくさんほしいとき<span>一枚ずつ押すので、時間がかかります。</span></li><li>色をたくさん使いたいとき<span>一色ごとに、刷り直すことになります。</span></li></ul></div></section>
+  <section class="read"><div class="wrap"><p>刷ってからでは、直せません。<br><span class="nb">だから、お名前と日付と電話番号は、</span><span class="nb">必ず二人で、二回読みます。</span></p></div></section>
+  <section class="info" id="info"><div class="wrap"><h2>会社の情報</h2><dl>
+    <div><dt>値段と枚数</dt><dd><span class="blank">ここに値段と、何枚からかを入れる</span></dd></div>
+    <div><dt>できあがるまで</dt><dd><span class="blank">ここに日数を入れる</span></dd></div>
+    <div><dt>選べる紙</dt><dd><span class="blank">ここに紙の名前を入れる</span></dd></div>
+    <div><dt>住所と電話</dt><dd><span class="blank">ここに住所と電話番号を入れる</span></dd></div>
+    <div><dt>できた年</dt><dd><span class="blank">ここに創業の年を入れる</span></dd></div>
+  </dl></div></section>
+</main>
+<footer>© ひともじ活版所（架空）　｜　この作例は <a href="/samples/hitomoji-kappan.html">すみだAI教室がAIで作りました（作り方を見る）</a></footer>
+<script>
+{
+  const $ = id => document.getElementById(id), moji = $('moji'), k = $('katsuji'), sheet = $('sheet'), say = $('say');
+  let done = false;
+  const text = () => [...moji.value.replace(/\s/g, '')].slice(0, 8);
+  function kumu() {   // 活字を並べる（裏返しの字になる）
+    const t = text(); done = false; sheet.classList.remove('down'); k.classList.remove('inked'); $('go').textContent = '刷る';
+    $('bed').style.setProperty('--n', Math.max(t.length, 1)); k.replaceChildren(...t.map(c => { const b = document.createElement('b'); b.textContent = c; return b; }));
+    say.textContent = t.length ? '活字は、裏返しの字です。紙に押すと、正しい向きになります。' : '文字を入れると、活字が並びます。';
+  }
+  moji.oninput = kumu;
+  document.querySelectorAll('[name=iro]').forEach(r => r.onchange = () => $('bed').style.setProperty('--ink', r.value));
+  $('press').onsubmit = e => {
+    e.preventDefault(); const t = text(); if (!t.length) { moji.focus(); return; }
+    if (done) return kumu();
+    k.classList.add('inked'); $('print').textContent = t.join(''); done = true; $('go').textContent = '紙を取る';
+    setTimeout(() => sheet.classList.add('down'), 280); say.textContent = `「${t.join('')}」を刷りました。入れた文字は、どこにも送っていません。`;
+  };
+  $('bed').style.setProperty('--ink', '#17181B'); kumu();
+}
+</script>
+</body>
+</html>

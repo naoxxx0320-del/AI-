@@ -1,0 +1,22 @@
+---
+import Base, { type Props } from '../../layouts/Base.astro';
+import body from '../../bodies/blog/nise-douga-toushi.html?raw';
+
+const meta = {
+  "title": "有名人の投資動画は詐欺かも【ニセ動画とAI】｜すみだAI教室",
+  "description": "有名人や総理が「投資でもうかる」と話す動画や広告は、ニセモノかもしれません。口の動きや読み方の不自然さ、話の中身で見分ける5つ、断り方、払ってしまったときの手順を、警察庁の資料をもとにまとめました。",
+  "canonical": "https://sumida-ai.jp/blog/nise-douga-toushi.html",
+  "og": {
+    "type": "article",
+    "title": "有名人が「投資でもうかる」と話す動画は疑う【ニセ動画とAI】",
+    "description": "顔も声も本人なのに、ニセモノ。動画の出来ばえではなく、話の中身で見分ける5つのポイントをまとめました。",
+    "url": "https://sumida-ai.jp/blog/nise-douga-toushi.html",
+    "image": "https://sumida-ai.jp/assets/og/nise-douga-toushi.jpg"
+  },
+  "jsonld": [
+    "{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"EducationalOrganization\",\n      \"@id\": \"https://sumida-ai.jp/#org\",\n      \"name\": \"すみだAI教室\",\n      \"alternateName\": [\n        \"AIプロジェクトチーム\",\n        \"墨田区のAI教室\"\n      ],\n      \"url\": \"https://sumida-ai.jp/\",\n      \"description\": \"シニア（高齢者）向けのオンライン・出張AI教室。専門用語を使わず、ゆっくり、何度でも教えます。\",\n      \"areaServed\": [\n        {\n          \"@type\": \"AdministrativeArea\",\n          \"name\": \"東京都墨田区\"\n        }\n      ],\n      \"telephone\": \"+81-80-4885-5430\",\n      \"email\": \"naoxxx0320@gmail.com\"\n    },\n    {\n      \"@type\": \"BreadcrumbList\",\n      \"itemListElement\": [\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 1,\n          \"name\": \"ホーム\",\n          \"item\": \"https://sumida-ai.jp/\"\n        },\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 2,\n          \"name\": \"ブログ\",\n          \"item\": \"https://sumida-ai.jp/blog/\"\n        },\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 3,\n          \"name\": \"安心・安全\",\n          \"item\": \"https://sumida-ai.jp/blog/c/anshin.html\"\n        },\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 4,\n          \"name\": \"有名人のニセ動画\",\n          \"item\": \"https://sumida-ai.jp/blog/nise-douga-toushi.html\"\n        }\n      ]\n    },\n    {\n      \"@type\": \"Article\",\n      \"headline\": \"有名人が「投資でもうかる」と話す動画は疑う【ニセ動画とAI】\",\n      \"description\": \"有名人の動画や写真を無断で使った投資詐欺の手口と、警察庁が示す見分け方、AIで作られた動画が増える中での考え方を解説。\",\n      \"articleSection\": \"安心・安全\",\n      \"datePublished\": \"2027-01-01\",\n      \"dateModified\": \"2027-01-01\",\n      \"inLanguage\": \"ja\",\n      \"image\": \"https://sumida-ai.jp/assets/og/nise-douga-toushi.jpg\",\n      \"author\": {\n        \"@id\": \"https://sumida-ai.jp/#org\"\n      },\n      \"publisher\": {\n        \"@id\": \"https://sumida-ai.jp/#org\"\n      },\n      \"mainEntityOfPage\": \"https://sumida-ai.jp/blog/nise-douga-toushi.html\",\n      \"citation\": [\n        \"https://www.npa.go.jp/bureau/safetylife/sos47/case/sns-romance/investment/\",\n        \"https://www.npa.go.jp/bureau/safetylife/sos47/new-topics/260213/02.html\",\n        \"https://www.npa.go.jp/bureau/safetylife/sos47/new-topics/261224/01.html\",\n        \"https://www.npa.go.jp/bureau/safetylife/sos47/assets/img/new-topics/detail/251202/01/02.pdf\",\n        \"https://www.npa.go.jp/bureau/safetylife/sos47/assets/img/new-topics/detail/250902/01/02.pdf\"\n      ]\n    }\n  ]\n}"
+  ],
+  "path": "/blog/nise-douga-toushi.html"
+} satisfies Props;
+---
+<Base {...meta}><Fragment set:html={body} /></Base>
