@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>となりまわりの会（架空）｜作例｜すみだAI教室</title>
+<meta name="description" content="すみだAI教室がAIで作った地域の助け合いの会のサイトの作例です。となりまわりの会は架空の団体です。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  :root{color-scheme:light;--ao:#0A7478;--ao-d:#07565A;--ki:#FFC83A;--shu:#D2342A;--ink:#12302F;--soft:#46605F;--line:#BFDAD9;--mizu:#E3F4F3;
+    --maru:"Hiragino Maru Gothic ProN","Hiragino Maru Gothic Pro","BIZ UDPGothic","Yu Gothic Medium","Noto Sans JP",Meiryo,sans-serif}
+  *{box-sizing:border-box;margin:0;min-width:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:"BIZ UDPGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-size:18px;line-height:1.9;color:var(--ink);background:#fff;word-break:auto-phrase;overflow-wrap:break-word}
+  main{overflow-x:clip}a{color:inherit}ul,ol{list-style:none;padding:0}button{font:inherit;color:inherit}.nb{display:inline-block}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:3px}.top :focus-visible{outline-color:#fff}
+  .demo-bar{background:#FFF3C4;color:#5A4500;text-align:center;font-size:15px;line-height:1.7;padding:9px 16px}.demo-bar a{font-weight:700}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  h1,h2,h3{line-height:1.5;font-weight:700}h1,h2,.logo{font-family:var(--maru)}h2{font-size:clamp(28px,3.700vw,41px);margin-bottom:26px;color:var(--ao-d)}
+  .top{background:var(--ao);color:#fff}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:20px}
+  .logo{font-size:24px;font-weight:700}
+  nav a{margin-left:26px;text-decoration:none;font-size:17px;padding:8px 0;display:inline-block}nav a:hover{text-decoration:underline;text-underline-offset:7px}
+  .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:30px clamp(30px,5vw,76px);align-items:center;padding-block:20px 76px}
+  h1{font-size:clamp(39px,4.800vw,62px)}h1 span{display:block}.hero .p{margin-top:16px;max-width:25em}
+  /* 回覧板 */
+  .ban{background:var(--ki);border-radius:16px;padding:46px 20px 20px;position:relative;color:var(--ink);box-shadow:0 22px 34px -18px #03292bcc}
+  .ban::before{content:"";position:absolute;top:-12px;left:50%;width:170px;height:44px;margin-left:-85px;border-radius:10px 10px 6px 6px;background:linear-gradient(#E4E9EA,#9FAAAD);box-shadow:0 4px 8px #0004}
+  .ban::after{content:"";position:absolute;top:-2px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--ao)}
+  .kami{background:#fff;padding:24px clamp(16px,2.500vw,28px) 24px;transition:transform .45s ease}
+  .kami.okuru{transform:translateX(14px) rotate(1.200deg)}
+  .kami h2{font-size:25px;margin:0 0 4px;text-align:center;letter-spacing:.3em;text-indent:.3em;color:var(--ink)}
+  .kami .say{min-height:7.300em;padding:12px 0;border-block:2px solid var(--line);margin-bottom:14px}.kami .say b{display:block;font-size:20px;line-height:1.6}
+  .han{display:grid;grid-template-columns:repeat(6,1fr);border:2px solid var(--ink)}
+  .han button{border:0;border-left:1px solid var(--ink);background:#fff;padding:0;cursor:pointer;display:grid;grid-template-rows:auto 1fr;min-height:112px}.han li:first-child button{border-left:0}
+  .han button{width:100%}.han small{display:block;border-bottom:1px solid var(--ink);padding:3px 2px;font-size:14px;line-height:1.5;text-align:center;font-weight:700;background:var(--mizu);min-height:3.200em;display:grid;place-items:center}
+  .han i{display:grid;place-items:center;font-style:normal;font-family:var(--maru);color:var(--soft);font-size:15px}
+  .han button:hover{background:#FFF8E0}.han .tugi button{background:#FFF3C6}
+  .han [aria-pressed=true] i{width:58px;height:58px;margin:auto;border:4px solid var(--shu);border-radius:50%;color:var(--shu);font-size:27px;font-weight:700;transform:rotate(-9deg);animation:pon .28s ease-out}
+  @keyframes pon{0%{transform:scale(1.700) rotate(-9deg);opacity:0}100%{transform:rotate(-9deg);opacity:1}}
+  .ato{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}.ato button{border:0;background:none;text-decoration:underline;text-underline-offset:5px;cursor:pointer;min-height:44px;padding:0 4px;font-weight:700}
+  section{padding-block:clamp(64px,8vw,108px)}
+  .call ul{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(30px,6vw,76px)}.call li{padding:20px 0;border-top:2px solid var(--line);font-size:clamp(20px,2.300vw,25px);font-weight:700;line-height:1.6}
+  .tel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 34px;align-items:center;margin-top:30px;background:var(--ki);padding:22px clamp(18px,3vw,34px)}.tel b{font-family:var(--maru);font-size:clamp(25px,3vw,34px);line-height:1.4}.tel .blank{color:var(--ink);border-color:var(--ink);font-weight:700}
+  .time{background:var(--mizu)}.time li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:4px 34px;align-items:baseline;padding:22px 0;border-top:2px solid #A9D3D1}.time li:last-child{border-bottom:2px solid #A9D3D1}
+  .time b{font-family:var(--maru);font-size:clamp(31px,4.200vw,50px);line-height:1.3;color:var(--ao-d)}
+  .cant .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(30px,6vw,76px)}.cant li{padding:17px 0;border-top:1px solid var(--line)}.cant li:last-child{border-bottom:1px solid var(--line)}.cant li b{display:block;font-size:20px;line-height:1.7}
+  .okane{background:var(--ki)}.okane h2{color:var(--ink)}.okane dl{background:#fff;padding:8px clamp(18px,3vw,36px)}
+  dl>div{display:grid;grid-template-columns:12em minmax(0,1fr);gap:4px 24px;padding:17px 0;border-top:1px solid var(--line)}dl>div:first-child{border-top:0}
+  dt{font-weight:700}dd{margin:0}.blank{color:var(--soft);border-bottom:2px dashed var(--soft)}
+  footer{background:var(--ao-d);color:#DDF0EF;text-align:center;font-size:15px;padding:28px 20px}
+  @media (max-width:900px){nav{display:none}.hero,.cant .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding-block:4px 54px}.ban{margin-top:22px}}
+  @media (max-width:560px){.han{grid-template-columns:repeat(3,1fr)}.han li:nth-child(4) button{border-left:0}.han li:nth-child(n+4) button{border-top:2px solid var(--ink)}.han small{min-height:0}.ban{padding:42px 12px 12px}.call ul,.time li,dl>div,.tel{grid-template-columns:minmax(0,1fr)}.kami .say{min-height:10.400em}.ato{font-size:16px;gap:0}}
+  @media (prefers-reduced-motion:reduce){.kami{transition:none}.han [aria-pressed=true] i{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo-bar">これは<a href="/samples/">すみだAI教室の作例</a>です。「となりまわりの会」は架空の団体で、住所・電話番号もありません。</div>
+<main>
+  <div class="top">
+    <header><div class="wrap"><div class="logo">となりまわりの会</div><nav aria-label="ページ内のメニュー"><a href="#call">呼んでください</a><a href="#time">手伝う</a><a href="#cant">できないこと</a><a href="#okane">お金のこと</a></nav></div></header>
+    <div class="wrap hero">
+      <div><h1><span>ちょうどいい、</span><span>おせっかい。</span></h1><p class="p">電球ひとつ、ごみ袋ひとつから手を貸し合う、ご近所の会です。どんなことをしているか、回覧板を回して見てください。</p></div>
+      <div class="ban"><div class="kami" id="kami"><h2>回覧</h2><p class="say" id="say" aria-live="polite"></p><ul class="han" id="han"></ul><div class="ato"><span id="ato"></span><button type="button" id="mou">はじめから回す</button></div></div></div>
+    </div>
+  </div>
+  <section class="call" id="call"><div class="wrap"><h2>こんなときに、呼んでください</h2><ul><li>電球に手が届かない</li><li>重いごみを、下まで運べない</li><li>届いた書類の字が小さくて読めない</li><li>雪の日に、買い物へ行けない</li><li>引っこしてきたばかりで、ごみの日が分からない</li><li>とくに用はないけれど、だれかと話したい</li></ul><div class="tel"><b>呼び方</b><p>電話一本で大丈夫です。<span class="blank">ここに電話番号を入れる</span><br>電話が苦手な方は、黄色い腕章の人に声をかけてください。</p></div></div></section>
+  <section class="time" id="time"><div class="wrap"><h2>あいた時間で、手伝えます</h2><ul>
+    <li><b>10分</b><p>回覧板に、ひとこと書いて回す。道で会った人に「こんにちは」と言う。</p></li>
+    <li><b>1時間</b><p>電球の取りかえや、買い物の荷物運び。二人一組でうかがいます。</p></li>
+    <li><b>半日</b><p>月に一度のお茶の会の準備。お湯をわかす係が、いつも足りません。</p></li></ul></div></section>
+  <section class="cant" id="cant"><div class="wrap"><div><h2>できないことも<span class="nb">あります</span></h2><p>無理をすると続かないので、はじめにお伝えしています。</p></div><ul>
+    <li><b>介護や、けがの手当て</b>地域包括支援センターや、病院をご案内します。</li><li><b>お金を立てかえること、預かること</b>会の人が「お金を貸して」「通帳を預かる」と言うことはありません。</li><li><b>急いで助けが必要なとき</b>火事と救急は119番、事件と事故は110番へ、先に電話してください。</li></ul></div></section>
+  <section class="okane" id="okane"><div class="wrap"><h2>お金のこと</h2><dl>
+    <div><dt>会費</dt><dd><span class="blank">ここに会費を入れる</span></dd></div>
+    <div><dt>去年、入ったお金</dt><dd><span class="blank">ここに決算の数字を入れる</span></dd></div>
+    <div><dt>去年、使ったお金</dt><dd><span class="blank">ここに何にいくら使ったかを入れる</span></dd></div>
+    <div><dt>寄付のしかた</dt><dd><span class="blank">ここに方法を入れる</span></dd></div></dl></div></section>
+  <section id="info"><div class="wrap"><h2>会の情報</h2><dl>
+    <div><dt>代表する人</dt><dd><span class="blank">ここに名前を入れる</span></dd></div>
+    <div><dt>団体の種類と番号</dt><dd><span class="blank">ここにNPO法人などの種類と番号を入れる</span></dd></div>
+    <div><dt>集まる場所と日</dt><dd><span class="blank">ここに場所と曜日を入れる</span></dd></div>
+    <div><dt>電話</dt><dd><span class="blank">ここに電話番号を入れる</span></dd></div></dl></div></section>
+</main>
+<footer>© となりまわりの会（架空）　｜　この作例は <a href="/samples/tonarimawari.html">すみだAI教室がAIで作りました（作り方を見る）</a></footer>
+<script>
+{
+  const H = [
+    ['角の家', '角', '電球の取りかえ、承ります。', '背の高い人が二人います。脚立も会のものがあります。'],
+    ['花屋', '花', '花だんの水やりを、交代でしています。', '夏は朝の早い時間に。当番は、来られる人だけ。'],
+    ['犬のいる家', '犬', '散歩のついでに、見回りをしています。', '雨戸が閉まったままの家があれば、声をかけます。'],
+    ['自転車屋', '輪', 'パンクの直し方を、教える会をします。', '子どもも大人も。手が黒くなるので、よごれてもいい服で。'],
+    ['二階の家', '二', '重いごみを、下まで運びます。', '前の日までに、ひとこと知らせてください。'],
+    ['新しい家', '新', '引っこしてきた人に、町のことを伝えます。', 'ごみの日と、回覧板を回す順番を、いっしょに確かめます。'],
+  ];
+  const $ = id => document.getElementById(id), done = new Set();
+  const btns = H.map(([n, k], i) => {
+    const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<small>${n}</small><i>印</i>`;
+    b.onclick = () => { done.add(i); draw(i); $('kami').classList.add('okuru'); setTimeout(() => $('kami').classList.remove('okuru'), 260); }; li.append(b); $('han').append(li); return b;
+  });
+  const HAJIME = '<b>「印」を押すと、その家からのひとことが読めます。</b>読んだら、つぎの家へ回してください。';
+  // いちばん長いひとことに高さを合わせておく（押すたびに「印」の場所が動かないように）
+  function takasa() {
+    const c = $('say').cloneNode(); c.removeAttribute('id'); c.removeAttribute('aria-live'); c.setAttribute('aria-hidden', 'true');
+    c.style.cssText = `position:absolute;visibility:hidden;min-height:0;width:${$('say').offsetWidth}px`; $('say').after(c);
+    const m = Math.max(...[HAJIME, ...H.map(h => `<b>${h[2]}</b>${h[3]}`)].map(t => { c.innerHTML = t; return c.offsetHeight; }));
+    c.remove(); $('say').style.minHeight = m + 'px';
+  }
+  function draw(i) {
+    const next = H.findIndex((_, k) => !done.has(k)), all = next < 0;
+    btns.forEach((b, k) => { const on = done.has(k); b.setAttribute('aria-pressed', on); const t = on ? H[k][1] : '印'; if (b.lastChild.textContent !== t) b.lastChild.textContent = t; b.parentNode.classList.toggle('tugi', k === next); });
+    $('say').innerHTML = i == null ? HAJIME : `<b>${H[i][2]}</b>${H[i][3]}`;
+    $('mou').style.visibility = done.size ? 'visible' : 'hidden';  // 場所は空けておき、高さを変えない
+    $('ato').textContent = all ? 'ひとまわりしました' : `つぎは、${H[next][0]}へ`;
+  }
+  $('mou').onclick = () => { done.clear(); draw(); };
+  draw(); takasa(); addEventListener('resize', takasa); document.fonts?.ready.then(takasa);
+}
+</script>
+</body>
+</html>
